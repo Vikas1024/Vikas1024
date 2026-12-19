@@ -48,19 +48,23 @@ These projects demonstrate the areas where I spend time building, experimenting,
 
 ### 1. Hachi — Agent framework engineering & QA infrastructure
 
-[![Hachi](https://img.shields.io/badge/Project-Hachi-181717?style=flat&logo=github)](https://github.com/Vikas1024/hachi)
+[![Hachi](https://img.shields.io/badge/Project-Hachi-181717?style=flat&logo=github)](https://github.com/OpenGigantic/hachi)
 
-Hands-on engineering and quality work in an open-source agent framework. Focus areas include integrations, gateway/API behavior, reliability, and test infrastructure.
+Hands-on engineering and quality contributions to an open-source agent framework. Several contributions have been merged into the upstream project.
 
-- Built and tested GitHub and GitLab provider integration capabilities.
-- Worked on repository and project access flows, provider APIs, and integration boundaries.
-- Added and hardened QA-oriented API routes and associated test coverage.
-- Investigated reliability edge cases, concurrency behavior, race conditions, and repeatability.
-- Used automated checks, formatting, type checks, and test suites to validate changes.
+**Selected merged upstream contributions**
 
-**Engineering signal:** agent-platform integration, backend/API engineering, reliability testing, and quality infrastructure — not just testing an agent from the outside.
+- [Native GitHub and GitLab integrations](https://github.com/OpenGigantic/hachi/pull/750) — OAuth2 connectors, repository/project read tools, approval-gated GitHub write tools, and provider-aware tool registration. The PR's validation recorded 107 focused integration tests and 5,242 full-suite tests passing.
+- [Agent execution and resource reliability](https://github.com/OpenGigantic/hachi/pull/757) — loop guards, tool-call limits, cancellation/timeouts, memory-write locking, SQLite cleanup, and background-task lifecycle fixes. The PR's full-suite validation recorded 5,191 passing tests.
+- [Gateway and filesystem security hardening](https://github.com/OpenGigantic/hachi/pull/755) — session ownership enforcement, path and symlink protections, bounded file reads, and safer configuration validation. The PR's full-suite validation recorded 5,210 passing tests.
+- [LLM tool-call metadata preservation](https://github.com/OpenGigantic/hachi/pull/751) — preserved provider-specific Gemini metadata across multi-turn tool-call flows, with regression coverage.
+- [Gateway session lifecycle race fixes](https://github.com/OpenGigantic/hachi/pull/469) — addressed close/reload/registration races and added regression tests.
+- [SQLite concurrency and crash-recovery tests](https://github.com/OpenGigantic/hachi/pull/633) — tested concurrent writes, crash recovery, and database integrity.
+- [Required CI quality gate](https://github.com/OpenGigantic/hachi/pull/638) and [GitHub Pages QA dashboard](https://github.com/OpenGigantic/hachi/pull/702) — strengthened CI enforcement and test-result visibility.
 
-*Python · FastAPI · TypeScript · React · GitHub API · GitLab API · OAuth · pytest · Vitest · MCP*
+**Engineering signal:** upstream contributions across integrations, agent execution, security boundaries, storage reliability, CI enforcement, and QA observability.
+
+*Python · FastAPI · TypeScript · React · GitHub API · GitLab API · OAuth · SQLite · pytest · Vitest · MCP*
 
 ### 2. AI Support Quality Gate — Testing AI-assisted workflows
 
@@ -122,6 +126,17 @@ Reusable automation patterns spanning UI and service-level validation.
 - CI execution and useful failure artifacts such as traces, screenshots, videos, and reports.
 
 *Playwright · Selenium · Appium · WebdriverIO · TypeScript · JavaScript · Python · Java · REST Assured*
+
+## Verified engineering contributions
+
+Selected upstream work demonstrates implementation beyond test scripting:
+
+- **Agent integrations:** delivered native GitHub/GitLab integration work merged upstream, including OAuth flows and a broad tool surface.
+- **Reliability and security:** contributed fixes for agent loop safeguards, resource cleanup, session ownership, filesystem path protections, and concurrency defects.
+- **Quality infrastructure:** contributed a required CI quality gate, test dashboard, and storage crash-recovery coverage.
+- **Research implementation:** built and merged the V5 predictive autoscaler controller and follow-up recovery/capacity hardening in the research repository ([implementation PR](https://github.com/Vikas1024/ai-predictive-autoscaler/pull/1), [hardening PR](https://github.com/Vikas1024/ai-predictive-autoscaler/pull/2)).
+
+The test counts above are the results recorded in the respective pull requests at merge time; they describe repository-wide validation runs, not tests authored solely by me.
 
 ## Technology landscape
 

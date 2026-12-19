@@ -188,7 +188,7 @@ The test counts above are the results recorded in the respective pull requests a
 ## Experience & education
 
 - **11+ years** in quality engineering, automation, test architecture, and technical leadership.
-- Led QA teams and delivery quality across enterprise programs.
+- **InfoBeans — Senior QA Lead / Tech QA Architect:** directly led a **15-member QA team** supporting DHL enterprise programmes, with responsibility for QA direction, delivery quality, and team execution.
 - **M.Tech, Cloud Computing** — IIT Patna *(in progress; expected 2026)*.
 - **B.Tech, Aerospace Engineering** — Hindustan Aviation Academy, Bengaluru.
 

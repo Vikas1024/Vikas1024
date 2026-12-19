@@ -2,11 +2,11 @@
 
 # Vikas Bhat
 
-**Quality Engineering Architect · Senior QA Lead**
+### Quality Engineering Architect · AI & Agentic Quality Engineering · Automation Platform Builder
 
-I design quality systems that teams can release on: Playwright automation, API and async validation, Kubernetes-based execution, and reviewable evaluation of AI-assisted workflows.
+**I build the engineering systems that make complex software trustworthy — from scalable automation platforms and cloud-native test infrastructure to quality gates for AI-assisted and agentic applications.**
 
-**Playwright · TypeScript · Python · API contracts · Kubernetes · CI quality gates · LLM evaluation · MCP**
+11+ years across quality engineering, test architecture, automation, and technical leadership. Hands-on with Playwright, TypeScript, Python, Java, Kubernetes, API ecosystems, LLM evaluation, and MCP-based integrations.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/vikas-bhat-727b2556)
 [![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:aerovikas24@gmail.com)
@@ -16,174 +16,189 @@ I design quality systems that teams can release on: Playwright automation, API a
 
 ---
 
-## Currently
+## Engineering identity
 
-- **Building:** maintainable UI and API automation, failure classification, and test reporting that separates product defects from environment and harness issues.
-- **Deepening:** evaluation of nondeterministic outputs — datasets, rubrics, human review — plus agentic QA workflows and Model Context Protocol (MCP) integrations.
-- **Open to:** senior quality engineering, test architecture, SDET leadership, and AI evaluation roles where quality is designed into delivery.
+I work at the intersection of **quality engineering, software architecture, automation infrastructure, and applied AI**.
 
----
+My focus is not simply automating test cases. It is engineering systems that help teams answer harder questions:
 
-## About
+- Can we trust this release, and what evidence supports that decision?
+- Are failures caused by the product, test code, data, infrastructure, or asynchronous behavior?
+- Can an AI-generated answer be evaluated against explicit, reviewable criteria?
+- Can agents interact with external systems without weakening permission, reliability, or audit boundaries?
+- Can cloud workloads be observed, measured, and operated safely?
 
-Quality engineering leader with **11+ years** across automation engineering, test architecture, cloud test operations, and team leadership. I treat quality as an engineering capability: trustworthy assertions, fast feedback in CI, and evidence a release owner can act on.
+I combine architecture and leadership with hands-on implementation. I design the approach, work in the code, challenge weak assumptions, and build feedback loops that make quality measurable.
 
-- Design UI, API, integration, and end-to-end automation that stays maintainable as the product changes.
-- Build reusable frameworks, contract checks, and validation layers with explicit pass/fail criteria.
-- Run cloud-hosted and containerized execution, including Kubernetes workloads and environment lifecycle automation.
-- Turn runs into diagnostics: failure categories, history, and a clear split between product, data, environment, and test issues.
-- Apply AI where outcomes stay measurable — prompt and response checks, evaluation workflows, and human review of model output.
-- Set risk-based strategy, engineering standards, and mentoring so quality is shared across the delivery team.
+## Core capabilities
 
----
-
-## What I engineer
-
-| Focus | What teams get |
+| Domain | What I bring |
 |---|---|
-| **Automation architecture** | Playwright-first UI automation, reusable abstractions, stable setup, and suites that survive product change |
-| **API and service quality** | Contract and schema checks, auth boundaries, negative paths, async lifecycle validation, and timeout alignment |
-| **CI/CD quality gates** | Automated checks in the pipeline, release-readiness evidence, and regression scoped to delivery risk |
-| **Test observability** | Centralized reporting, failure classification, retention of run history, and root-cause triage from logs, events, and run state |
-| **AI quality** | Prompt and output validation, representative datasets, scoring criteria, and agent/MCP workflows kept reviewable and reproducible |
-| **Quality leadership** | Risk-based strategy, testability input, standards, mentoring, and cross-functional release decisions |
+| **Quality engineering leadership** | Quality strategy, risk-based testing, technical direction, team leadership, mentoring, release readiness, and cross-functional alignment |
+| **Automation architecture** | Playwright-first frameworks, TypeScript, Python, Java, reusable fixtures, parallel execution, maintainable abstractions, and diagnostics |
+| **API & distributed-system testing** | REST contracts, schema validation, authentication boundaries, asynchronous workflows, lifecycle checks, negative paths, and data isolation |
+| **AI / LLM quality engineering** | Prompt and response validation, deterministic evaluations, golden datasets, scoring criteria, citation checks, regression gates, and human review |
+| **Agentic AI & integrations** | Agent workflow validation, MCP integrations, GitHub/GitLab provider integrations, tool-boundary testing, and permission-aware execution |
+| **Cloud-native quality platforms** | Docker, Kubernetes, GCP, Prometheus, persistent test results, workload orchestration, observability, and CI/CD |
+| **Engineering effectiveness** | Failure classification, reproducibility, test-data lifecycle, quality metrics, actionable reporting, and engineering standards |
+
+## Selected engineering work
+
+These projects demonstrate the areas where I spend time building, experimenting, and contributing. Research prototypes and assessment projects are labelled as such; they are not presented as production systems.
+
+### 1. Hachi — Agent framework engineering & QA infrastructure
+
+[![Hachi](https://img.shields.io/badge/Project-Hachi-181717?style=flat&logo=github)](https://github.com/Vikas1024/hachi)
+
+Hands-on engineering and quality work in an open-source agent framework. Focus areas include integrations, gateway/API behavior, reliability, and test infrastructure.
+
+- Built and tested GitHub and GitLab provider integration capabilities.
+- Worked on repository and project access flows, provider APIs, and integration boundaries.
+- Added and hardened QA-oriented API routes and associated test coverage.
+- Investigated reliability edge cases, concurrency behavior, race conditions, and repeatability.
+- Used automated checks, formatting, type checks, and test suites to validate changes.
+
+**Engineering signal:** agent-platform integration, backend/API engineering, reliability testing, and quality infrastructure — not just testing an agent from the outside.
+
+*Python · FastAPI · TypeScript · React · GitHub API · GitLab API · OAuth · pytest · Vitest · MCP*
+
+### 2. AI Support Quality Gate — Testing AI-assisted workflows
+
+[![AI Quality Gate](https://img.shields.io/badge/Project-AI_Quality_Gate-6f42c1?style=flat)](https://github.com/Vikas1024/ai-support-quality-gate)
+
+A Playwright and TypeScript reference implementation for evaluating an AI-assisted support-summary workflow through deterministic quality checks.
+
+- Validates generated summaries, source attribution, and citation eligibility.
+- Covers API contracts, browser workflows, insufficient-information states, retries, and failure recovery.
+- Uses isolated fixtures and response queues for repeatable parallel tests.
+- Makes approval eligibility a domain rule and rechecks critical conditions server-side.
+- Includes a regression demonstration that verifies the quality gate catches invalid cross-ticket citations.
+- Runs formatting, type checks, builds, API tests, UI tests, and evaluation checks as a release gate.
+
+**Engineering signal:** measurable AI workflow quality, evidence-backed release decisions, and a clear separation between deterministic checks and claims that require broader human-reviewed evaluation.
+
+*Playwright · TypeScript · API testing · Domain validation · Evaluation datasets · CI/CD*
+
+### 3. AI-Driven Predictive Auto-Scaling — Cloud and ML research
+
+[![Predictive Autoscaler](https://img.shields.io/badge/Research-Predictive_Autoscaling-0A7B83?style=flat)](https://github.com/Vikas1024/ai-predictive-autoscaler)
+
+M.Tech research project at IIT Patna exploring whether workload telemetry and ML forecasts can support proactive Kubernetes resource allocation.
+
+- Built a Kubernetes/Minikube environment with Prometheus telemetry and workload generation.
+- Developed experiment workflows and datasets from CPU, memory, replica, request-rate, and latency signals.
+- Evaluated machine-learning models against a persistence baseline.
+- Implemented an experimental predictive controller with bounded scaling logic and safety checks.
+- Designed shadow-first execution and safeguards against conflicting HPA ownership.
+- Retained experiment metadata, train/test splits, and evaluation reports for reproducibility.
+
+**Research discipline:** predictive scaling remains experimental. Model performance has not established a production advantage; controlled live comparisons and further validation remain necessary.
+
+*Python · scikit-learn · Kubernetes · Prometheus · Docker · Flask · Locust*
+
+### 4. Cloud-native test execution & observability
+
+Engineering work on automated test execution in containerized and Kubernetes environments.
+
+- Orchestrated test workloads and execution environments.
+- Worked with service accounts, RBAC, persistent storage, and SQLite-backed result history.
+- Reconciled test results, dashboards, and retained reports.
+- Investigated pod lifecycle, environment-state, timeout, and worker-level failures.
+- Improved diagnostics so a failed run can be traced to product, data, environment, or harness causes.
+
+**Engineering signal:** quality platforms that operate as software systems, with infrastructure, persistence, observability, and failure analysis.
+
+*Playwright · TypeScript · Docker · Kubernetes · GCP · SQLite · CI/CD*
+
+### 5. Automation frameworks & API quality
+
+[Sycamore automation](https://github.com/Vikas1024/sycamore_automation) · [Python API automation](https://github.com/Vikas1024/api-automation-python) · [Novum Automation Suite](https://github.com/Vikas1024/Novum-Automation-Suite)
+
+Reusable automation patterns spanning UI and service-level validation.
+
+- Page Object Model, reusable fixtures, and layered framework architecture.
+- API abstractions, authentication-aware contexts, contract assertions, and negative scenarios.
+- Multi-environment configuration, isolated test data, and cleanup.
+- CI execution and useful failure artifacts such as traces, screenshots, videos, and reports.
+
+*Playwright · Selenium · Appium · WebdriverIO · TypeScript · JavaScript · Python · Java · REST Assured*
+
+## Technology landscape
+
+**Languages**
+<br/>
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat&logo=mysql&logoColor=white)
+
+**Automation & quality**
+<br/>
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=flat&logo=selenium&logoColor=white)
+![Appium](https://img.shields.io/badge/Appium-EE376D?style=flat&logo=appium&logoColor=white)
+![Pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white)
+![TestNG](https://img.shields.io/badge/TestNG-DC382D?style=flat)
+
+**AI & agentic systems**
+<br/>
+![LLM Evaluation](https://img.shields.io/badge/LLM_Evaluation-6f42c1?style=flat)
+![Agentic AI](https://img.shields.io/badge/Agentic_AI-7B61FF?style=flat)
+![MCP](https://img.shields.io/badge/Model_Context_Protocol-222222?style=flat)
+![GitHub API](https://img.shields.io/badge/GitHub_API-181717?style=flat&logo=github)
+![GitLab](https://img.shields.io/badge/GitLab_Integrations-FC6D26?style=flat&logo=gitlab&logoColor=white)
+
+**Cloud, infrastructure & delivery**
+<br/>
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat&logo=kubernetes&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
+![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=flat&logo=googlecloud&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat&logo=amazonaws&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat&logo=prometheus&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat&logo=jenkins&logoColor=white)
+![Azure DevOps](https://img.shields.io/badge/Azure_DevOps-0078D7?style=flat&logo=azuredevops&logoColor=white)
+
+## How I approach quality
+
+1. **Start with risk.** Identify what can hurt users, data, security, reliability, or delivery.
+2. **Design for testability.** Make contracts, states, boundaries, and failure modes observable.
+3. **Assert behavior, not implementation detail.** Validate outcomes, authorization, lifecycle transitions, and invariants.
+4. **Treat asynchronous behavior explicitly.** Align polling, timeouts, retries, and eventual completion with system behavior.
+5. **Make failures actionable.** Separate product defects from infrastructure, data, configuration, and test-harness problems.
+6. **Keep AI evaluation honest.** Use explicit criteria, representative examples, regression checks, and human review where deterministic checks are insufficient.
+7. **Make quality a team capability.** Establish standards, coach engineers, and connect evidence to release decisions.
+
+## Experience & education
+
+- **11+ years** in quality engineering, automation, test architecture, and technical leadership.
+- Led QA teams and delivery quality across enterprise programs.
+- **M.Tech, Cloud Computing** — IIT Patna *(in progress; expected 2026)*.
+- **B.Tech, Aerospace Engineering** — Hindustan Aviation Academy, Bengaluru.
+
+## What I’m open to
+
+Senior and leadership opportunities where I can combine architecture with implementation:
+
+- Quality Engineering Architect / QA Architect
+- Senior QA Lead / Test Engineering Lead
+- Staff or Principal SDET
+- AI Quality Engineering / Agentic AI Testing Lead
+- Automation Platform / Developer Productivity Engineering
+
+I am particularly interested in product engineering environments building AI-enabled platforms, distributed systems, developer tools, and cloud-native products.
+
+## Connect
+
+I’m interested in conversations about engineering quality into products — especially automation architecture, AI evaluation, agentic systems, and cloud-native reliability.
+
+[LinkedIn](https://linkedin.com/in/vikas-bhat-727b2556) · [Email](mailto:aerovikas24@gmail.com) · [GitHub](https://github.com/Vikas1024)
 
 ---
-
-## Selected work
-
-> Summaries describe engineering capabilities and learning themes. They omit employer, client, product, and infrastructure identifiers.
-
-### 1. Cloud-native test execution and observability
-
-A quality platform pattern for running automated checks, consolidating results, and making failures investigable.
-
-- Kubernetes-based execution and workload orchestration
-- Service-account access and role-based access control (RBAC)
-- Persistent results, consistent dashboards, and report history with retention
-- Failure classes: product, contract, environment/state, test data, timeout, and test harness
-- Diagnosis of pod lifecycle issues, resource pressure, and worker failures
-
-**Signal:** platform engineering, cloud operations, and diagnostics that connect a red run to a cause.
-
-*TypeScript · Playwright · API testing · GCP concepts · Kubernetes · SQLite · Docker · CI/CD*
-
-### 2. API and asynchronous workflow validation
-
-Correctness for services that depend on HTTP contracts, authentication, background work, and eventual completion.
-
-- Exact status codes and response-contract assertions
-- Authenticated versus anonymous request isolation
-- Async lifecycle checks and polling with timeouts matched to expected behavior
-- Content and reference-data comparisons that mean something
-- Repeatable test data: setup, cleanup, and stable reruns
-
-**Signal:** fewer false passes, stronger negative coverage, and lifecycle reasoning beyond “the endpoint returned 200.”
-
-*Playwright · TypeScript · REST · JSON · SQL · CI*
-
-### 3. Kubernetes environment lifecycle automation
-
-Scheduled control of non-production capacity, with a defined path to restore it.
-
-- Sleep/wake workflows on a schedule
-- Save and restore desired replica counts
-- Scaling coordinated with event-driven autoscaling
-- Job completion and post-operation state checks
-- Guards so a partial failure does not re-run blindly
-- Timezone-aware scheduling, including daylight saving
-
-**Signal:** cost-aware cloud operations and automation that is scoped, verified, and recoverable.
-
-*Kubernetes · kubectl · CronJobs · KEDA concepts · Cloud Scheduler concepts · Shell*
-
-### 4. AI-assisted quality engineering
-
-Practice focused on using AI in test design and validation while keeping results measurable and reviewable.
-
-- Prompt and model-response validation against explicit criteria
-- Representative datasets and structured evaluation, with human review in the loop
-- AI-assisted test analysis and failure triage
-- Agentic workflows and MCP integrations under exploration
-- Reproducibility and evidence retained as the basis for a quality decision
-
-**Signal:** evaluation discipline for nondeterministic systems — criteria, datasets, and review — applied to QA workflows.
-
-*Prompt validation · LLM evaluation concepts · Agentic QA · MCP*
-
-### 5. Cross-platform automation
-
-Reusable patterns for web, mobile, and API workflows aimed at continuous feedback.
-
-- Page Object Model and shared utilities
-- Data-driven scenarios and stable setup
-- UI and API flows, including negative paths
-- CI reporting and failure diagnostics
-- Risk-based regression and suite maintainability
-
-*Playwright · Selenium · Appium · WebdriverIO · TypeScript · JavaScript · Python · Java*
-
----
-
-## Stack
-
-| Area | Technologies |
-|---|---|
-| **Automation** | Playwright (primary), Selenium, Appium, WebdriverIO |
-| **Languages** | TypeScript, JavaScript, Python, Java |
-| **API and services** | REST, contract and schema checks, REST Assured, Postman, SoapUI |
-| **Frameworks and reporting** | TestNG, Allure, Extent Reports, TestRail |
-| **CI/CD** | GitHub Actions, Jenkins, GitLab CI, Azure DevOps, Git |
-| **Cloud and runtime** | GCP, AWS, Docker, Kubernetes, kubectl |
-| **Data** | SQL, SQLite, structured test data |
-| **AI quality** | Prompt and response validation, evaluation datasets and rubrics, AI-assisted testing, agentic QA, MCP |
-
----
-
-## Quality bar
-
-- Risk-based strategy: depth follows product and delivery risk
-- Assertions that prove behavior, with contracts, status codes, and negative paths called out
-- Async work validated through its lifecycle, with timeouts aligned to the service
-- Failures classified before they are “fixed” in the suite
-- CI checks that inform release readiness
-- Test data and environment state treated as part of the test
-- Cloud workloads verified after automation, including sleep/wake and scaling changes
-- AI output accepted only against criteria, samples, and human review
-
----
-
-## Leadership
-
-- Quality comes from architecture, testability, automation, observability, and feedback working together.
-- A passing test is useful when the assertion matches the behavior the product must hold.
-- Diagnosis starts from logs, events, run history, and a reproducible case.
-- Operational automation stays scoped, observable, and safe to recover.
-- Standards and mentoring make quality a shared engineering responsibility.
-
----
-
-## Education
-
-- **M.Tech, Cloud Computing** — IIT Patna *(in progress; expected 2026)*
-- **B.Tech, Aerospace Engineering** — Hindustan Aviation Academy, Bengaluru
-
----
-
-## GitHub
 
 <div align="center">
 
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=Vikas1024&show_icons=true&theme=default&hide_border=true)
-
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Vikas1024&layout=compact&theme=default&hide_border=true)
+*Build systems. Prove behavior. Make quality measurable.*
 
 </div>
-
----
-
-## Contact
-
-I work on dependable automation, cloud-native quality platforms, and practical evaluation of AI-assisted testing. If you are hiring or building in **quality engineering, test architecture, automation infrastructure, or AI evaluation**, I am glad to talk.
-
-[LinkedIn](https://linkedin.com/in/vikas-bhat-727b2556) · [Email](mailto:aerovikas24@gmail.com) · [GitHub](https://github.com/Vikas1024)

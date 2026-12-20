@@ -11,9 +11,9 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/vikas-bhat-727b2556)
 [![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:aerovikas24@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-Vikas1024-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Vikas1024)
-[![Portfolio](https://img.shields.io/badge/Portfolio-source-111311?style=for-the-badge&logo=vercel&logoColor=white)](https://github.com/Vikas1024/vikas-portfolio)
+[![Portfolio](https://img.shields.io/badge/Portfolio-live-22c55e?style=for-the-badge&logo=netlify&logoColor=white)](https://ai-qa-with-vikas.netlify.app/)
 
-*Portfolio site: deployment pending. The live URL will replace this source link once hosting is connected.*
+[**Visit the live portfolio →**](https://ai-qa-with-vikas.netlify.app/)
 
 </div>
 
@@ -244,7 +244,8 @@ Interested in product engineering environments building AI-enabled platforms, di
       "Docker, Kubernetes and cloud",
       "CI/CD and release quality gates",
       "Reliability, security and observability"
-    ]
+    ],
+    "website": "https://ai-qa-with-vikas.netlify.app/"
   },
   "projects": [
     {

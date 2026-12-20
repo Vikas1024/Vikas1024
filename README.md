@@ -353,6 +353,7 @@ Interested in product engineering environments building AI-enabled platforms, di
       "value": "10",
       "label": "Merged upstream Hachi PRs"
     }
-  ]
+  ],
+  "recentActivity": []
 }
 PORTFOLIO_DATA:END -->

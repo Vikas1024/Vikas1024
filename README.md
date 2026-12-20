@@ -154,22 +154,22 @@ These repositories were created or extended as part of interview assignments and
 <!-- DAILY_ACTIVITY:START -->
 ## Recent verified project activity
 
-_This section is maintained automatically from public commits and merged pull requests across selected repositories._
+_This section is maintained automatically from public commits, merged pull requests, and completed CI runs._
 
 _Updated 2026-12-20. Verified events from the last 7 days._
 
-- **Vikas1024/vikas-portfolio** · Commit — [Style original portfolio architecture diagrams](https://github.com/Vikas1024/vikas-portfolio/commit/c04eb69220f8a622b1755061f0426805d1036a23)
-- **Vikas1024/vikas-portfolio** · Commit — [Add original engineering architecture visuals](https://github.com/Vikas1024/vikas-portfolio/commit/8179ebf5664e3f0a3a5e8bb576a152dc78f44e99)
-- **Vikas1024/vikas-portfolio** · Commit — [Validate canonical profile sync in portfolio CI](https://github.com/Vikas1024/vikas-portfolio/commit/44282f5adc2506124053e81c504dc7c623e41bc7)
-- **Vikas1024/vikas-portfolio** · Commit — [Add profile synchronization command](https://github.com/Vikas1024/vikas-portfolio/commit/01d9c8d1be556d621926391d1b470dd26ed951b1)
-- **Vikas1024/vikas-portfolio** · Commit — [Document profile-driven content sync and Netlify deployment](https://github.com/Vikas1024/vikas-portfolio/commit/ee2e4d7baa0de512ec6862bb5e9c577cb7d856a9)
-- **Vikas1024/vikas-portfolio** · Commit — [Configure Next.js portfolio for Netlify deployment](https://github.com/Vikas1024/vikas-portfolio/commit/fa93527f9c2eb5f4990aa9434cbea4b01c7e902b)
-- **Vikas1024/vikas-portfolio** · Commit — [Improve portfolio SEO and structured person metadata](https://github.com/Vikas1024/vikas-portfolio/commit/84be381a4fe36b2075e091d2ad48a36d104c139b)
-- **Vikas1024/vikas-portfolio** · Commit — [Add evidence metrics and interview project layouts](https://github.com/Vikas1024/vikas-portfolio/commit/2263d663b67658168ebd1497a99687836868f16c)
-- **Vikas1024/vikas-portfolio** · Commit — [Drive portfolio sections from synchronized profile data](https://github.com/Vikas1024/vikas-portfolio/commit/17f562b70a14646db49c5e0ef152cad47a76902e)
-- **Vikas1024/vikas-portfolio** · Commit — [Correct structured README parsing](https://github.com/Vikas1024/vikas-portfolio/commit/047bf424a67aee15cb89147a2b5cce77d2744ad1)
-- **Vikas1024/vikas-portfolio** · Commit — [Correct structured README parsing](https://github.com/Vikas1024/vikas-portfolio/commit/88c9828882bc6f257efbe259aba63f97e8ea5ef8)
-- **Vikas1024/vikas-portfolio** · Commit — [Fix profile README parser escaping](https://github.com/Vikas1024/vikas-portfolio/commit/26b7c43e8f6ac262761322cdbc9d90b764fb6d87)
+- **OpenGigantic/hachi** · Merged PR — [feat: add native GitHub and GitLab integrations](https://github.com/OpenGigantic/hachi/pull/750)
+- **OpenGigantic/hachi** · Merged PR — [fix(core): harden loop guards, memory locking, and resource cleanup](https://github.com/OpenGigantic/hachi/pull/757)
+- **OpenGigantic/hachi** · Merged PR — [fix(security): harden gateway config, session auth, and file guards](https://github.com/OpenGigantic/hachi/pull/755)
+- **OpenGigantic/hachi** · Merged PR — [fix(llm): preserve Gemini extra_content metadata on tool calls](https://github.com/OpenGigantic/hachi/pull/751)
+- **OpenGigantic/hachi** · Merged PR — [docs(testing): add suite guide](https://github.com/OpenGigantic/hachi/pull/718)
+- **OpenGigantic/hachi** · Merged PR — [fix(gateway): require auth token when building app](https://github.com/OpenGigantic/hachi/pull/721)
+- **OpenGigantic/hachi** · Merged PR — [feat(qa): publish QA dashboard on GitHub Pages](https://github.com/OpenGigantic/hachi/pull/702)
+- **OpenGigantic/hachi** · Merged PR — [test(storage): add SQLite concurrency and crash recovery coverage](https://github.com/OpenGigantic/hachi/pull/633)
+- **Vikas1024/vikas-portfolio** · CI — [Portfolio CI — success](https://github.com/Vikas1024/vikas-portfolio/actions/runs/50581079860)
+- **Vikas1024/vikas-portfolio** · CI — [Portfolio CI — cancelled](https://github.com/Vikas1024/vikas-portfolio/actions/runs/50581072568)
+- **Vikas1024/vikas-portfolio** · CI — [Portfolio CI — cancelled](https://github.com/Vikas1024/vikas-portfolio/actions/runs/50581062858)
+- **Vikas1024/vikas-portfolio** · CI — [Portfolio CI — cancelled](https://github.com/Vikas1024/vikas-portfolio/actions/runs/50581048709)
 <!-- DAILY_ACTIVITY:END -->
 
 ## Technology
@@ -371,6 +371,63 @@ Interested in product engineering environments building AI-enabled platforms, di
       "label": "Merged upstream Hachi PRs"
     }
   ],
-  "recentActivity": []
+  "recentActivity": [
+    {
+      "date": "2026-12-19T17:05:31Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "feat: add native GitHub and GitLab integrations",
+      "url": "https://github.com/OpenGigantic/hachi/pull/750"
+    },
+    {
+      "date": "2026-12-19T16:58:54Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(core): harden loop guards, memory locking, and resource cleanup",
+      "url": "https://github.com/OpenGigantic/hachi/pull/757"
+    },
+    {
+      "date": "2026-12-19T16:58:27Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(security): harden gateway config, session auth, and file guards",
+      "url": "https://github.com/OpenGigantic/hachi/pull/755"
+    },
+    {
+      "date": "2026-12-19T16:57:53Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(llm): preserve Gemini extra_content metadata on tool calls",
+      "url": "https://github.com/OpenGigantic/hachi/pull/751"
+    },
+    {
+      "date": "2026-12-17T21:10:01Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "docs(testing): add suite guide",
+      "url": "https://github.com/OpenGigantic/hachi/pull/718"
+    },
+    {
+      "date": "2026-12-16T19:49:10Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(gateway): require auth token when building app",
+      "url": "https://github.com/OpenGigantic/hachi/pull/721"
+    },
+    {
+      "date": "2026-12-13T21:01:13Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "feat(qa): publish QA dashboard on GitHub Pages",
+      "url": "https://github.com/OpenGigantic/hachi/pull/702"
+    },
+    {
+      "date": "2026-12-13T20:51:35Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "test(storage): add SQLite concurrency and crash recovery coverage",
+      "url": "https://github.com/OpenGigantic/hachi/pull/633"
+    }
+  ]
 }
 PORTFOLIO_DATA:END -->

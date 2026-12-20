@@ -11,7 +11,7 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/vikas-bhat-727b2556)
 [![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:aerovikas24@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-Vikas1024-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Vikas1024)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Explore-111311?style=for-the-badge&logo=vercel&logoColor=white)](https://github.com/Vikas1024/vikas-portfolio)
+[![Portfolio](https://img.shields.io/badge/Portfolio-source-111311?style=for-the-badge&logo=vercel&logoColor=white)](https://github.com/Vikas1024/vikas-portfolio)
 
 </div>
 

@@ -1,6 +1,9 @@
 name: Daily profile README activity update
 
 on:
+  push:
+    branches: [main]
+    paths: [README.md]
   schedule:
     - cron: "10 3 * * *"
   workflow_dispatch:

@@ -79,7 +79,7 @@ jobs:
                 if (runResponse.ok) {
                   const runData = await runResponse.json();
                   for (const run of (runData.workflow_runs || [])) {
-                    if (run.actor?.login !== "Vikas1024" || run.status !== "completed" || !run.conclusion) continue;
+                    if (run.actor?.login !== "Vikas1024" || run.status !== "completed" || !["success", "failure"].includes(run.conclusion)) continue;
                     if (new Date(run.created_at) < since) continue;
                     events.push({
                       date: run.updated_at || run.created_at, repo: fullName,

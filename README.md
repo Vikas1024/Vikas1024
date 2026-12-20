@@ -13,7 +13,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-Vikas1024-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Vikas1024)
 [![Portfolio](https://img.shields.io/badge/Portfolio-source-111311?style=for-the-badge&logo=vercel&logoColor=white)](https://github.com/Vikas1024/vikas-portfolio)
 
-*Website deployment in progress. The live URL will replace this source link after hosting is connected.*
+*Portfolio site: deployment pending. The live URL will replace this source link once hosting is connected.*
 
 </div>
 

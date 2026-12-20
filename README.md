@@ -127,6 +127,7 @@ An early-stage framework for benchmarking machine translations and evaluating qu
 - Deterministic preservation checks for numeric values.
 - Structured LLM-judge scoring for semantic accuracy, completeness, intent preservation, context, and fluency.
 - Aggregation of independent judge scores with variance and score ranges.
+- Versioned JSON baselines, per-dimension regression detection, and JSON/CSV benchmark exports.
 
 **Current status:** foundational modules and tests exist, but provider adapters, dataset validation, regression detection, and report generation are incomplete. This is an active engineering project, not a finished evaluation platform.
 

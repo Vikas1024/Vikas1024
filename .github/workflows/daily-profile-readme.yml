@@ -34,6 +34,7 @@ jobs:
               "Vikas1024/vikas-portfolio"
             ];
             const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+            const sinceDate = since.toISOString().slice(0, 10);
             const events = [];
             const headers = {
               "Accept": "application/vnd.github+json",
@@ -69,6 +70,24 @@ jobs:
                     title: pr.title, url: pr.html_url
                   });
                 }
+
+                const runUrl = "https://api.github.com/repos/" + owner + "/" + repo +
+                  "/actions/runs?per_page=10&created=%3E%3D" + sinceDate;
+                const runResponse = await fetch(runUrl, { headers });
+                if (runResponse.ok) {
+                  const runData = await runResponse.json();
+                  for (const run of (runData.workflow_runs || [])) {
+                    if (run.actor?.login !== "Vikas1024" || run.status !== "completed" || !run.conclusion) continue;
+                    if (new Date(run.created_at) < since) continue;
+                    events.push({
+                      date: run.updated_at || run.created_at, repo: fullName,
+                      kind: "CI", title: (run.name || "Workflow") + " — " + run.conclusion,
+                      url: run.html_url
+                    });
+                  }
+                } else {
+                  core.warning("Could not inspect workflow runs for " + fullName + ": " + runResponse.status);
+                }
               } catch (error) {
                 core.warning("Could not inspect " + fullName + ": " + error.message);
               }
@@ -86,9 +105,9 @@ jobs:
               ? "_Updated " + new Date().toISOString().slice(0, 10) + ". Verified events from the last 7 days._\n\n" +
                 unique.slice(0, 12).map((event) =>
                   "- **" + event.repo + "** · " + event.kind + " — [" +
-                  event.title.replace(/[\r\n]+/g, " ").replace(/\|/g, "\\|") + "](" + event.url + ")"
+                  event.title.replace(/[\r\n]+/g, " ").replace(/[\[\]]/g, "") + "](" + event.url + ")"
                 ).join("\n")
-              : "_No new commits or merged pull requests by Vikas1024 were detected in the last 7 days._";
+              : "_No new commits, merged pull requests, or completed CI runs by Vikas1024 were detected in the last 7 days._";
 
             const owner = context.repo.owner;
             const repo = context.repo.repo;
@@ -96,29 +115,48 @@ jobs:
             const current = Buffer.from(file.data.content, "base64").toString("utf8");
             const start = "<!-- DAILY_ACTIVITY:START -->";
             const end = "<!-- DAILY_ACTIVITY:END -->";
-            if (!current.includes(start) || !current.includes(end)) {
-              core.setFailed("README activity markers are missing; refusing to rewrite unrelated content.");
-              return;
-            }
-            const replacement = start + "\n## Recent verified project activity\n\n" +
-              "_This section is maintained automatically from public commits and merged pull requests across selected repositories._\n\n" +
-              body + "\n" + end;
             const startIndex = current.indexOf(start);
             const endIndex = current.indexOf(end, startIndex + start.length);
             if (startIndex < 0 || endIndex < 0) {
               core.setFailed("README activity markers are malformed; refusing to rewrite unrelated content.");
               return;
             }
+
+            const replacement = start + "\n## Recent verified project activity\n\n" +
+              "_This section is maintained automatically from public commits, merged pull requests, and completed CI runs._\n\n" +
+              body + "\n" + end;
             const updated = current.slice(0, startIndex) + replacement + current.slice(endIndex + end.length);
-            if (updated === current) {
-              core.info("No README changes required.");
+
+            const dataStart = "<!-- PORTFOLIO_DATA:START";
+            const dataEnd = "PORTFOLIO_DATA:END -->";
+            const dataStartIndex = updated.indexOf(dataStart);
+            const dataEndIndex = updated.indexOf(dataEnd, dataStartIndex);
+            if (dataStartIndex < 0 || dataEndIndex < 0) {
+              core.setFailed("Structured portfolio data markers are missing; refusing to rewrite unrelated content.");
+              return;
+            }
+            const jsonStartIndex = updated.indexOf("\n", dataStartIndex) + 1;
+            const manifest = JSON.parse(updated.slice(jsonStartIndex, dataEndIndex).trim());
+            manifest.recentActivity = unique.slice(0, 8).map((event) => ({
+              date: event.date,
+              repo: event.repo,
+              kind: event.kind,
+              title: event.title,
+              url: event.url
+            }));
+            const dataReplacement = dataStart + "\n" + JSON.stringify(manifest, null, 2) + "\n" + dataEnd;
+            const finalContent = updated.slice(0, dataStartIndex) + dataReplacement +
+              updated.slice(dataEndIndex + dataEnd.length);
+
+            if (finalContent === current) {
+              core.info("No README or portfolio data changes required.");
               return;
             }
 
             await github.rest.repos.createOrUpdateFileContents({
               owner, repo, path: "README.md",
               message: "chore(profile): refresh verified project activity",
-              content: Buffer.from(updated, "utf8").toString("base64"),
+              content: Buffer.from(finalContent, "utf8").toString("base64"),
               sha: file.data.sha
             });
-            core.info("Updated README with " + unique.length + " verified events.");
+            core.info("Updated profile README and portfolio feed with " + unique.length + " verified events.");

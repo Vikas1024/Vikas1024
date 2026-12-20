@@ -44,18 +44,20 @@ jobs:
             for (const fullName of repositories) {
               const [owner, repo] = fullName.split("/");
               try {
-                const commitUrl = "https://api.github.com/repos/" + owner + "/" + repo +
-                  "/commits?author=Vikas1024&since=" + encodeURIComponent(since.toISOString()) + "&per_page=20";
-                const commitResponse = await fetch(commitUrl, { headers });
-                if (!commitResponse.ok) throw new Error("Commit API returned " + commitResponse.status);
-                const commits = await commitResponse.json();
-                for (const item of commits) {
-                  const date = item.commit.author?.date || item.commit.committer?.date;
-                  if (!date || new Date(date) < since) continue;
-                  events.push({
-                    date, repo: fullName, kind: "Commit",
-                    title: item.commit.message.split("\n")[0], url: item.html_url
-                  });
+                if (fullName !== "Vikas1024/vikas-portfolio") {
+                  const commitUrl = "https://api.github.com/repos/" + owner + "/" + repo +
+                    "/commits?author=Vikas1024&since=" + encodeURIComponent(since.toISOString()) + "&per_page=20";
+                  const commitResponse = await fetch(commitUrl, { headers });
+                  if (!commitResponse.ok) throw new Error("Commit API returned " + commitResponse.status);
+                  const commits = await commitResponse.json();
+                  for (const item of commits) {
+                    const date = item.commit.author?.date || item.commit.committer?.date;
+                    if (!date || new Date(date) < since) continue;
+                    events.push({
+                      date, repo: fullName, kind: "Commit",
+                      title: item.commit.message.split("\n")[0], url: item.html_url
+                    });
+                  }
                 }
 
                 const pullUrl = "https://api.github.com/repos/" + owner + "/" + repo +
@@ -93,7 +95,11 @@ jobs:
               }
             }
 
-            events.sort((a, b) => new Date(b.date) - new Date(a.date));
+            const priority = { "Merged PR": 0, "CI": 1, "Commit": 2 };
+            events.sort((a, b) =>
+              (priority[a.kind] ?? 9) - (priority[b.kind] ?? 9) ||
+              new Date(b.date) - new Date(a.date)
+            );
             const unique = [];
             const seen = new Set();
             for (const event of events) {

@@ -1,0 +1,136 @@
+name: Daily profile README activity update
+
+on:
+  schedule:
+    - cron: "10 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-profile-readme
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Collect verified repository activity and update README
+        uses: actions/github-script@v7
+        env:
+          PROFILE_SYNC_TOKEN: ${{ secrets.PROFILE_SYNC_TOKEN }}
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const { getOctokit } = require("@actions/github");
+            if (!process.env.PROFILE_SYNC_TOKEN) {
+              core.setFailed("Add PROFILE_SYNC_TOKEN to this repository's Actions secrets. It needs read access to the monitored repositories and Contents write access to vikas-portfolio for dispatch.");
+              return;
+            }
+
+            const source = getOctokit(process.env.PROFILE_SYNC_TOKEN);
+            const repositories = [
+              "OpenGigantic/hachi",
+              "Vikas1024/ai-support-quality-gate",
+              "Vikas1024/ai-predictive-autoscaler",
+              "Vikas1024/ai-translation-eval",
+              "Vikas1024/sycamore_automation",
+              "Vikas1024/vikas-portfolio"
+            ];
+            const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+            const events = [];
+
+            for (const fullName of repositories) {
+              const [owner, repo] = fullName.split("/");
+              try {
+                const commits = await source.rest.repos.listCommits({
+                  owner, repo, author: "Vikas1024",
+                  since: since.toISOString(), per_page: 20
+                });
+                for (const item of commits.data) {
+                  const date = item.commit.author?.date || item.commit.committer?.date;
+                  if (!date || new Date(date) < since) continue;
+                  events.push({
+                    date,
+                    repo: fullName,
+                    kind: "Commit",
+                    title: item.commit.message.split("\n")[0],
+                    url: item.html_url
+                  });
+                }
+
+                const pulls = await source.rest.pulls.list({
+                  owner, repo, state: "closed", sort: "updated",
+                  direction: "desc", per_page: 50
+                });
+                for (const pr of pulls.data) {
+                  if (pr.user?.login !== "Vikas1024" || !pr.merged_at || new Date(pr.merged_at) < since) continue;
+                  events.push({
+                    date: pr.merged_at,
+                    repo: fullName,
+                    kind: "Merged PR",
+                    title: pr.title,
+                    url: pr.html_url
+                  });
+                }
+              } catch (error) {
+                core.warning("Could not inspect " + fullName + ": " + error.message);
+              }
+            }
+
+            events.sort((a, b) => new Date(b.date) - new Date(a.date));
+            const unique = [];
+            const seen = new Set();
+            for (const event of events) {
+              const key = event.kind + "|" + event.url;
+              if (!seen.has(key)) { seen.add(key); unique.push(event); }
+            }
+
+            const body = unique.length
+              ? "_Updated " + new Date().toISOString().slice(0, 10) + ". Verified events from the last 7 days._\n\n" +
+                unique.slice(0, 12).map((event) =>
+                  "- **" + event.repo + "** · " + event.kind + " — [" +
+                  event.title.replace(/[\r\n]+/g, " ").replace(/\|/g, "\\|") + "](" + event.url + ")"
+                ).join("\n")
+              : "_No new commits or merged pull requests by Vikas1024 were detected in the last 7 days._";
+
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const file = await github.rest.repos.getContent({ owner, repo, path: "README.md" });
+            const current = Buffer.from(file.data.content, "base64").toString("utf8");
+            const start = "<!-- DAILY_ACTIVITY:START -->";
+            const end = "<!-- DAILY_ACTIVITY:END -->";
+            if (!current.includes(start) || !current.includes(end)) {
+              core.setFailed("README activity markers are missing; refusing to rewrite unrelated content.");
+              return;
+            }
+            const replacement = start + "\n## Recent verified project activity\n\n" +
+              "_This section is maintained automatically from public commits and merged pull requests across selected repositories._\n\n" +
+              body + "\n" + end;
+            const updated = current.replace(new RegExp(start + "[\\s\\S]*?" + end), replacement);
+            if (updated === current) {
+              core.info("No README changes required.");
+              return;
+            }
+
+            await github.rest.repos.createOrUpdateFileContents({
+              owner, repo, path: "README.md",
+              message: "chore(profile): refresh verified project activity",
+              content: Buffer.from(updated, "utf8").toString("base64"),
+              sha: file.data.sha
+            });
+            core.info("Updated README with " + unique.length + " verified events.");
+
+            try {
+              await source.rest.repos.createDispatchEvent({
+                owner: "Vikas1024",
+                repo: "vikas-portfolio",
+                event_type: "profile-readme-updated",
+                client_payload: { updated_at: new Date().toISOString() }
+              });
+              core.info("Dispatched portfolio content synchronization.");
+            } catch (error) {
+              core.warning("README updated, but portfolio dispatch failed: " + error.message);
+            }

@@ -100,32 +100,37 @@ M.Tech research project at IIT Patna exploring whether workload telemetry and ML
 
 *Python · scikit-learn · Kubernetes · Prometheus · Docker · Flask · Locust*
 
-### 4. Cloud-native test execution & observability
+### 4. Sycamore Automation — UI and API framework
 
-Engineering work on automated test execution in containerized and Kubernetes environments.
+[![Sycamore Automation](https://img.shields.io/badge/Project-Sycamore_Automation-2EAD33?style=flat&logo=playwright)](https://github.com/Vikas1024/sycamore_automation)
 
-- Orchestrated test workloads and execution environments.
-- Worked with service accounts, RBAC, persistent storage, and SQLite-backed result history.
-- Reconciled test results, dashboards, and retained reports.
-- Investigated pod lifecycle, environment-state, timeout, and worker-level failures.
-- Improved diagnostics so a failed run can be traced to product, data, environment, or harness causes.
+A TypeScript and Playwright framework covering browser and API automation.
 
-**Engineering signal:** quality platforms that operate as software systems, with infrastructure, persistence, observability, and failure analysis.
+- Page Object Model and reusable Playwright fixtures.
+- Dedicated API clients, authenticated request contexts, and response assertions.
+- Environment-aware configuration for development and QA.
+- HTML reporting, traces, screenshots, and video on failure.
+- Interactive Selenium downloads exercise separated from the unattended test suite.
 
-*Playwright · TypeScript · Docker · Kubernetes · GCP · SQLite · CI/CD*
+**Engineering signal:** practical framework architecture, reusable test infrastructure, and clear separation between CI-safe tests and manual interactive flows.
 
-### 5. Automation frameworks & API quality
+*Playwright · TypeScript · API testing · Fixtures · Page Objects · CI diagnostics*
 
-[Sycamore automation](https://github.com/Vikas1024/sycamore_automation) · [Python API automation](https://github.com/Vikas1024/api-automation-python) · [Novum Automation Suite](https://github.com/Vikas1024/Novum-Automation-Suite)
+### 5. AI Translation Evaluation — translation quality framework (in progress)
 
-Reusable automation patterns spanning UI and service-level validation.
+[![AI Translation Evaluation](https://img.shields.io/badge/Project-AI_Translation_Evaluation-6f42c1?style=flat)](https://github.com/Vikas1024/ai-translation-eval)
 
-- Page Object Model, reusable fixtures, and layered framework architecture.
-- API abstractions, authentication-aware contexts, contract assertions, and negative scenarios.
-- Multi-environment configuration, isolated test data, and cleanup.
-- CI execution and useful failure artifacts such as traces, screenshots, videos, and reports.
+An early-stage framework for benchmarking machine translations and evaluating quality across multiple dimensions.
 
-*Playwright · Selenium · Appium · WebdriverIO · TypeScript · JavaScript · Python · Java · REST Assured*
+- Typed translation test cases and JSON dataset loading.
+- Provider abstraction with a deterministic mock provider and benchmark runner.
+- Deterministic preservation checks for numeric values.
+- Structured LLM-judge scoring for semantic accuracy, completeness, intent preservation, context, and fluency.
+- Aggregation of independent judge scores with variance and score ranges.
+
+**Current status:** foundational modules and tests exist, but provider adapters, dataset validation, regression detection, and report generation are incomplete. This is an active engineering project, not a finished evaluation platform.
+
+*Python · Pydantic · pytest · OpenAI API · LLM-as-a-judge · Benchmarking*
 
 ## Verified engineering contributions
 

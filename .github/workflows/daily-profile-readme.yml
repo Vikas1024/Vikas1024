@@ -100,7 +100,13 @@ jobs:
             const replacement = start + "\n## Recent verified project activity\n\n" +
               "_This section is maintained automatically from public commits and merged pull requests across selected repositories._\n\n" +
               body + "\n" + end;
-            const updated = current.replace(new RegExp(start + "[\\s\\S]*?" + end), replacement);
+            const startIndex = current.indexOf(start);
+            const endIndex = current.indexOf(end, startIndex + start.length);
+            if (startIndex < 0 || endIndex < 0) {
+              core.setFailed("README activity markers are malformed; refusing to rewrite unrelated content.");
+              return;
+            }
+            const updated = current.slice(0, startIndex) + replacement + current.slice(endIndex + end.length);
             if (updated === current) {
               core.info("No README changes required.");
               return;

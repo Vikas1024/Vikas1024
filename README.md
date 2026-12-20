@@ -428,6 +428,14 @@ Interested in product engineering environments building AI-enabled platforms, di
       "title": "test(storage): add SQLite concurrency and crash recovery coverage",
       "url": "https://github.com/OpenGigantic/hachi/pull/633"
     }
+  ],
+  "experienceHighlights": [
+    {
+      "role": "Senior QA Lead / Tech QA Architect",
+      "company": "InfoBeans",
+      "period": "October 2025 – June 2026",
+      "summary": "Led a 15-member QA team supporting DHL enterprise programmes, with responsibility for QA direction, delivery quality, and team execution."
+    }
   ]
 }
 PORTFOLIO_DATA:END -->

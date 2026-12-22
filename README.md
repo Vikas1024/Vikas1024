@@ -42,6 +42,8 @@ I contribute to the **upstream Hachi framework**. My merged work spans provider 
 
 | Contribution | Engineering scope |
 |---|---|
+| [#793 — Recoverable file lifecycle](https://github.com/OpenGigantic/hachi/pull/793) | Made file metadata and blob transitions recoverable across scanner, storage, and SQLite failures; added rollback and temporary-file cleanup. |
+| [#791 — Bounded-memory file uploads](https://github.com/OpenGigantic/hachi/pull/791) | Replaced full-file RAM buffering with chunked hashing and spooled streams; enforced upload limits and HTTP 413 handling. |
 | [#750 — GitHub/GitLab integrations](https://github.com/OpenGigantic/hachi/pull/750) | OAuth2 connectors, 14 GitHub read tools, 8 approval-gated GitHub write tools, and 6 GitLab read tools. |
 | [#757 — Agent execution reliability](https://github.com/OpenGigantic/hachi/pull/757) | Loop guards, cancellation/timeouts, memory locking, SQLite cleanup, and background-task lifecycle fixes. |
 | [#755 — Gateway and filesystem security](https://github.com/OpenGigantic/hachi/pull/755) | Session ownership, path/symlink protections, bounded file reads, and safer configuration validation. |
@@ -253,10 +255,18 @@ Interested in product engineering environments building AI-enabled platforms, di
       "slug": "hachi",
       "name": "Hachi",
       "category": "Open-source agent framework · upstream contributions",
-      "description": "Engineering contributions across GitHub and GitLab integrations, agent execution reliability, gateway and filesystem security, SQLite recovery, and CI quality infrastructure.",
+      "description": "Engineering contributions across bounded-memory file uploads, recoverable file lifecycle and storage integrity, GitHub/GitLab integrations, agent execution reliability, gateway and filesystem security, and CI quality infrastructure.",
       "stack": "Python · FastAPI · TypeScript · React · OAuth2 · SQLite · pytest",
       "href": "https://github.com/OpenGigantic/hachi",
       "links": [
+        {
+          "label": "Recoverable file lifecycle · PR #793",
+          "href": "https://github.com/OpenGigantic/hachi/pull/793"
+        },
+        {
+          "label": "Bounded-memory file uploads · PR #791",
+          "href": "https://github.com/OpenGigantic/hachi/pull/791"
+        },
         {
           "label": "GitHub/GitLab integrations · PR #750",
           "href": "https://github.com/OpenGigantic/hachi/pull/750"

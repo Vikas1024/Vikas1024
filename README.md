@@ -156,20 +156,20 @@ These repositories were created or extended as part of interview assignments and
 
 _This section is maintained automatically from public commits, merged pull requests, and completed CI runs._
 
-_Updated 2026-12-21. Verified events from the last 7 days._
+_Updated 2026-12-22. Verified events from the last 7 days._
 
+- **OpenGigantic/hachi** · Merged PR — [fix(files): stream uploads through bounded spool without RAM copies](https://github.com/OpenGigantic/hachi/pull/791)
+- **OpenGigantic/hachi** · Merged PR — [fix(files): make file metadata and blob lifecycle failures recoverable](https://github.com/OpenGigantic/hachi/pull/793)
 - **OpenGigantic/hachi** · Merged PR — [feat: add native GitHub and GitLab integrations](https://github.com/OpenGigantic/hachi/pull/750)
 - **OpenGigantic/hachi** · Merged PR — [fix(core): harden loop guards, memory locking, and resource cleanup](https://github.com/OpenGigantic/hachi/pull/757)
 - **OpenGigantic/hachi** · Merged PR — [fix(security): harden gateway config, session auth, and file guards](https://github.com/OpenGigantic/hachi/pull/755)
 - **OpenGigantic/hachi** · Merged PR — [fix(llm): preserve Gemini extra_content metadata on tool calls](https://github.com/OpenGigantic/hachi/pull/751)
 - **OpenGigantic/hachi** · Merged PR — [docs(testing): add suite guide](https://github.com/OpenGigantic/hachi/pull/718)
 - **OpenGigantic/hachi** · Merged PR — [fix(gateway): require auth token when building app](https://github.com/OpenGigantic/hachi/pull/721)
-- **OpenGigantic/hachi** · CI — [CI — success](https://github.com/OpenGigantic/hachi/actions/runs/50659596045)
-- **OpenGigantic/hachi** · CI — [Pull request — success](https://github.com/OpenGigantic/hachi/actions/runs/50659596015)
-- **OpenGigantic/hachi** · CI — [CI — success](https://github.com/OpenGigantic/hachi/actions/runs/50652852735)
-- **OpenGigantic/hachi** · CI — [Pull request — success](https://github.com/OpenGigantic/hachi/actions/runs/50652852635)
-- **Vikas1024/vikas-portfolio** · CI — [Portfolio CI — success](https://github.com/Vikas1024/vikas-portfolio/actions/runs/50586930192)
-- **Vikas1024/vikas-portfolio** · CI — [Portfolio CI — failure](https://github.com/Vikas1024/vikas-portfolio/actions/runs/50586841604)
+- **OpenGigantic/hachi** · CI — [CI — failure](https://github.com/OpenGigantic/hachi/actions/runs/51020335600)
+- **OpenGigantic/hachi** · CI — [CI — failure](https://github.com/OpenGigantic/hachi/actions/runs/51021415128)
+- **OpenGigantic/hachi** · CI — [Pull request — success](https://github.com/OpenGigantic/hachi/actions/runs/51021415258)
+- **OpenGigantic/hachi** · CI — [CI — failure](https://github.com/OpenGigantic/hachi/actions/runs/51019923082)
 <!-- DAILY_ACTIVITY:END -->
 
 ## Technology
@@ -374,6 +374,20 @@ Interested in product engineering environments building AI-enabled platforms, di
   ],
   "recentActivity": [
     {
+      "date": "2026-12-21T20:17:09Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(files): stream uploads through bounded spool without RAM copies",
+      "url": "https://github.com/OpenGigantic/hachi/pull/791"
+    },
+    {
+      "date": "2026-12-21T20:04:33Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(files): make file metadata and blob lifecycle failures recoverable",
+      "url": "https://github.com/OpenGigantic/hachi/pull/793"
+    },
+    {
       "date": "2026-12-19T17:05:31Z",
       "repo": "OpenGigantic/hachi",
       "kind": "Merged PR",
@@ -414,20 +428,6 @@ Interested in product engineering environments building AI-enabled platforms, di
       "kind": "Merged PR",
       "title": "fix(gateway): require auth token when building app",
       "url": "https://github.com/OpenGigantic/hachi/pull/721"
-    },
-    {
-      "date": "2026-12-20T18:00:41Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "CI",
-      "title": "CI — success",
-      "url": "https://github.com/OpenGigantic/hachi/actions/runs/50659596045"
-    },
-    {
-      "date": "2026-12-20T17:54:54Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "CI",
-      "title": "Pull request — success",
-      "url": "https://github.com/OpenGigantic/hachi/actions/runs/50659596015"
     }
   ],
   "experienceHighlights": [

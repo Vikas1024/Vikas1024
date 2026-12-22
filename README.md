@@ -168,10 +168,10 @@ _Updated 2026-12-22. Verified events from the last 7 days._
 - **OpenGigantic/hachi** · Merged PR — [fix(llm): preserve Gemini extra_content metadata on tool calls](https://github.com/OpenGigantic/hachi/pull/751)
 - **OpenGigantic/hachi** · Merged PR — [docs(testing): add suite guide](https://github.com/OpenGigantic/hachi/pull/718)
 - **OpenGigantic/hachi** · Merged PR — [fix(gateway): require auth token when building app](https://github.com/OpenGigantic/hachi/pull/721)
-- **OpenGigantic/hachi** · CI — [CI — failure](https://github.com/OpenGigantic/hachi/actions/runs/51020335600)
-- **OpenGigantic/hachi** · CI — [CI — failure](https://github.com/OpenGigantic/hachi/actions/runs/51021415128)
-- **OpenGigantic/hachi** · CI — [Pull request — success](https://github.com/OpenGigantic/hachi/actions/runs/51021415258)
-- **OpenGigantic/hachi** · CI — [CI — failure](https://github.com/OpenGigantic/hachi/actions/runs/51019923082)
+- **OpenGigantic/hachi** · CI — [CI — failure](https://github.com/OpenGigantic/hachi/actions/runs/51034592150)
+- **Vikas1024/vikas-portfolio** · CI — [Sync portfolio from profile README — success](https://github.com/Vikas1024/vikas-portfolio/actions/runs/51035432720)
+- **OpenGigantic/hachi** · CI — [Pull request — success](https://github.com/OpenGigantic/hachi/actions/runs/51034592051)
+- **OpenGigantic/hachi** · CI — [CI — failure](https://github.com/OpenGigantic/hachi/actions/runs/51030796665)
 <!-- DAILY_ACTIVITY:END -->
 
 ## Technology

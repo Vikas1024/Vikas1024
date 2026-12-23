@@ -59,11 +59,11 @@ jobs:
               return;
             }
 
-            const jsonStartIndex = current.indexOf("\\n", dataStartIndex) + 1;
+            const jsonStartIndex = current.indexOf("\n", dataStartIndex) + 1;
             const manifest = JSON.parse(current.slice(jsonStartIndex, dataEndIndex).trim());
             const hachi = manifest.projects?.find(project => project.slug === "hachi");
             const existingUrls = new Set();
-            for (const match of current.matchAll(/https:\\/\\/github\\.com\\/[^\\s)]+\\/pull\\/\\d+/g)) {
+            for (const match of current.matchAll(/https:\/\/github\.com\/[^\s)]+\/pull\/\d+/g)) {
               existingUrls.add(match[0].replace(/[.,;]+$/, ""));
             }
 
@@ -73,11 +73,11 @@ jobs:
               return;
             }
 
-            const clean = value => String(value || "").replace(/[\\r\\n]+/g, " ").replace(/[\\[\\]]/g, "").trim();
+            const clean = value => String(value || "").replace(/[\r\n]+/g, " ").replace(/[\[\]]/g, "").trim();
             const rows = newMerged.map(pr => {
               const repoName = pr.repository_url.replace("https://api.github.com/repos/", "");
               return "| [" + clean(pr.title) + "](" + pr.html_url + ") | Merged contribution in " + repoName + ". |";
-            }).join("\\n");
+            }).join("\n");
 
             // Add newly merged contributions to the selected contributions table.
             const tableAnchor = "| Contribution | Engineering scope |";
@@ -86,8 +86,8 @@ jobs:
               core.setFailed("Selected merged pull-request table not found; refusing to rewrite README.");
               return;
             }
-            const tableEnd = current.indexOf("\\n", current.indexOf("\\n", tableIndex) + 1);
-            const updatedTable = current.slice(0, tableEnd + 1) + rows + "\\n" + current.slice(tableEnd + 1);
+            const tableEnd = current.indexOf("\n", current.indexOf("\n", tableIndex) + 1);
+            const updatedTable = current.slice(0, tableEnd + 1) + rows + "\n" + current.slice(tableEnd + 1);
             const activityStart = updatedTable.indexOf(start);
             const activityEnd = updatedTable.indexOf(end, activityStart + start.length);
             const previousActivity = updatedTable.slice(activityStart + start.length, activityEnd);
@@ -95,9 +95,9 @@ jobs:
               const repoName = pr.repository_url.replace("https://api.github.com/repos/", "");
               return "- **" + repoName + "** · Merged PR — [" + clean(pr.title) + "](" + pr.html_url + ")";
             });
-            const activityBody = "\\n## Recent verified project activity\\n\\n" +
-              "_Updated " + new Date().toISOString().slice(0, 10) + ". Newly merged pull requests authored by Vikas1024._\\n\\n" +
-              activityLines.concat(previousActivity.split("\\n").filter(line => line.startsWith("- "))).slice(0, 12).join("\\n") + "\\n";
+            const activityBody = "\n## Recent verified project activity\n\n" +
+              "_Updated " + new Date().toISOString().slice(0, 10) + ". Newly merged pull requests authored by Vikas1024._\n\n" +
+              activityLines.concat(previousActivity.split("\n").filter(line => line.startsWith("- "))).slice(0, 12).join("\n") + "\n";
             const withActivity = updatedTable.slice(0, activityStart) + start + activityBody +
               updatedTable.slice(activityEnd);
 
@@ -125,7 +125,7 @@ jobs:
               }
             }
 
-            const dataReplacement = dataStart + "\\n" + JSON.stringify(manifest, null, 2) + "\\n" + dataEnd;
+            const dataReplacement = dataStart + "\n" + JSON.stringify(manifest, null, 2) + "\n" + dataEnd;
             const finalDataStartIndex = withActivity.indexOf(dataStart);
             const finalDataEndIndex = withActivity.indexOf(dataEnd, finalDataStartIndex);
             const finalContent = withActivity.slice(0, finalDataStartIndex) + dataReplacement +

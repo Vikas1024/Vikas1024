@@ -168,9 +168,9 @@ _Updated 2026-12-23. Verified events from the last 7 days._
 
 - **OpenGigantic/hachi** · Merged PR — [feat(web): show Hachi version in sidebar above operator view](https://github.com/OpenGigantic/hachi/pull/833)
 - **OpenGigantic/hachi** · Merged PR — [fix(dx): validate tool args, keyless setup, daemon XML, and logs](https://github.com/OpenGigantic/hachi/pull/779)
+- **Vikas1024/vikas-portfolio** · Merged PR — [chore/yolo-achievement](https://github.com/Vikas1024/vikas-portfolio/pull/3)
 - **OpenGigantic/hachi** · Merged PR — [fix(files): enforce per-caller ownership isolation on file routes](https://github.com/OpenGigantic/hachi/pull/789)
 - **OpenGigantic/hachi** · Merged PR — [fix(files): honor files.scan_hook policy and expose scan_status](https://github.com/OpenGigantic/hachi/pull/824)
-
 - **OpenGigantic/hachi** · Merged PR — [fix(gateway): bind approval inbox to originating session ownership](https://github.com/OpenGigantic/hachi/pull/781)
 - **OpenGigantic/hachi** · Merged PR — [fix(gateway): offload blocking calls in async stream and runtime routes](https://github.com/OpenGigantic/hachi/pull/822)
 - **OpenGigantic/hachi** · Merged PR — [fix(files): stream uploads through bounded spool without RAM copies](https://github.com/OpenGigantic/hachi/pull/791)
@@ -178,11 +178,6 @@ _Updated 2026-12-23. Verified events from the last 7 days._
 - **OpenGigantic/hachi** · Merged PR — [feat: add native GitHub and GitLab integrations](https://github.com/OpenGigantic/hachi/pull/750)
 - **OpenGigantic/hachi** · Merged PR — [fix(core): harden loop guards, memory locking, and resource cleanup](https://github.com/OpenGigantic/hachi/pull/757)
 - **OpenGigantic/hachi** · Merged PR — [fix(security): harden gateway config, session auth, and file guards](https://github.com/OpenGigantic/hachi/pull/755)
-- **OpenGigantic/hachi** · Merged PR — [fix(llm): preserve Gemini extra_content metadata on tool calls](https://github.com/OpenGigantic/hachi/pull/751)
-- **OpenGigantic/hachi** · Merged PR — [docs(testing): add suite guide](https://github.com/OpenGigantic/hachi/pull/718)
-- **Vikas1024/vikas-portfolio** · CI — [Sync portfolio from profile README — success](https://github.com/Vikas1024/vikas-portfolio/actions/runs/51310966586)
-- **OpenGigantic/hachi** · CI — [CI — success](https://github.com/OpenGigantic/hachi/actions/runs/51309004575)
-- **OpenGigantic/hachi** · CI — [CI — success](https://github.com/OpenGigantic/hachi/actions/runs/51308987547)
 <!-- DAILY_ACTIVITY:END -->
 
 ## Technology
@@ -223,7 +218,6 @@ Interested in product engineering environments building AI-enabled platforms, di
 </div>
 
 <!-- PORTFOLIO_DATA:START
-
 {
   "schemaVersion": 1,
   "profile": {
@@ -434,6 +428,13 @@ Interested in product engineering environments building AI-enabled platforms, di
       "url": "https://github.com/OpenGigantic/hachi/pull/779"
     },
     {
+      "date": "2026-12-23T11:55:52Z",
+      "repo": "Vikas1024/vikas-portfolio",
+      "kind": "Merged PR",
+      "title": "chore/yolo-achievement",
+      "url": "https://github.com/Vikas1024/vikas-portfolio/pull/3"
+    },
+    {
       "date": "2026-12-23T11:37:27Z",
       "repo": "OpenGigantic/hachi",
       "kind": "Merged PR",
@@ -467,13 +468,6 @@ Interested in product engineering environments building AI-enabled platforms, di
       "kind": "Merged PR",
       "title": "fix(files): stream uploads through bounded spool without RAM copies",
       "url": "https://github.com/OpenGigantic/hachi/pull/791"
-    },
-    {
-      "date": "2026-12-21T20:04:33Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(files): make file metadata and blob lifecycle failures recoverable",
-      "url": "https://github.com/OpenGigantic/hachi/pull/793"
     }
   ],
   "experienceHighlights": [

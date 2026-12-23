@@ -43,6 +43,10 @@ I contribute to the **upstream Hachi framework**. My merged work spans provider 
 | Contribution | Engineering scope |
 |---|---|
 | [#822 — Async gateway I/O offloading](https://github.com/OpenGigantic/hachi/pull/822) | Moved blocking SQLite, TOML, keyring, and control-plane calls off async gateway routes and SSE polling into worker threads; added event-loop regression tests. |
+| [#833 — Hachi version in sidebar](https://github.com/OpenGigantic/hachi/pull/833) | Added a typed status endpoint and frontend status loader to display the running Hachi version in the sidebar; added backend and frontend tests. |
+| [#824 — File scanning policy and status](https://github.com/OpenGigantic/hachi/pull/824) | Honoured configured upload-scanning policies (noop, ClamAV, reject), persisted scan status, and quarantined unsafe uploads. |
+| [#789 — File ownership isolation](https://github.com/OpenGigantic/hachi/pull/789) | Enforced per-caller ownership across file metadata, content, and message attachments, with batched ownership checks. |
+| [#779 — Developer-experience and platform fixes](https://github.com/OpenGigantic/hachi/pull/779) | Added tool-argument schema validation, keyless endpoint support, cross-platform daemon installer fixes, runtime version reporting, and JSON logging corrections. |
 | [#781 — Approval session ownership](https://github.com/OpenGigantic/hachi/pull/781) | Bound approval requests to originating sessions and enforced ownership checks on approval listing and resolution. |
 | [#793 — Recoverable file lifecycle](https://github.com/OpenGigantic/hachi/pull/793) | Made file metadata and blob transitions recoverable across scanner, storage, and SQLite failures; added rollback and temporary-file cleanup. |
 | [#791 — Bounded-memory file uploads](https://github.com/OpenGigantic/hachi/pull/791) | Replaced full-file RAM buffering with chunked hashing and spooled streams; enforced upload limits and HTTP 413 handling. |
@@ -162,6 +166,11 @@ _This section is maintained automatically from public commits, merged pull reque
 
 _Updated 2026-12-23. Verified events from the last 7 days._
 
+- **OpenGigantic/hachi** · Merged PR — [feat(web): show Hachi version in sidebar above operator view](https://github.com/OpenGigantic/hachi/pull/833)
+- **OpenGigantic/hachi** · Merged PR — [fix(dx): validate tool args, keyless setup, daemon XML, and logs](https://github.com/OpenGigantic/hachi/pull/779)
+- **OpenGigantic/hachi** · Merged PR — [fix(files): enforce per-caller ownership isolation on file routes](https://github.com/OpenGigantic/hachi/pull/789)
+- **OpenGigantic/hachi** · Merged PR — [fix(files): honor files.scan_hook policy and expose scan_status](https://github.com/OpenGigantic/hachi/pull/824)
+
 - **OpenGigantic/hachi** · Merged PR — [fix(gateway): bind approval inbox to originating session ownership](https://github.com/OpenGigantic/hachi/pull/781)
 - **OpenGigantic/hachi** · Merged PR — [fix(gateway): offload blocking calls in async stream and runtime routes](https://github.com/OpenGigantic/hachi/pull/822)
 - **OpenGigantic/hachi** · Merged PR — [fix(files): stream uploads through bounded spool without RAM copies](https://github.com/OpenGigantic/hachi/pull/791)
@@ -214,6 +223,7 @@ Interested in product engineering environments building AI-enabled platforms, di
 </div>
 
 <!-- PORTFOLIO_DATA:START
+
 {
   "schemaVersion": 1,
   "profile": {
@@ -257,10 +267,26 @@ Interested in product engineering environments building AI-enabled platforms, di
       "slug": "hachi",
       "name": "Hachi",
       "category": "Open-source agent framework · upstream contributions",
-      "description": "Engineering contributions across async gateway I/O reliability, session-bound approval security, bounded-memory file uploads, recoverable file lifecycle and storage integrity, GitHub/GitLab integrations, agent execution reliability, and CI quality infrastructure.",
+      "description": "Engineering contributions across Hachi version visibility, developer-experience and cross-platform reliability, file-scanning policy and ownership isolation, async gateway I/O, session-bound approval security, bounded-memory uploads, recoverable file lifecycle, GitHub/GitLab integrations, and agent execution reliability.",
       "stack": "Python · FastAPI · TypeScript · React · OAuth2 · SQLite · pytest",
       "href": "https://github.com/OpenGigantic/hachi",
       "links": [
+        {
+          "label": "Hachi version in sidebar · PR #833",
+          "href": "https://github.com/OpenGigantic/hachi/pull/833"
+        },
+        {
+          "label": "Developer experience and platform fixes · PR #779",
+          "href": "https://github.com/OpenGigantic/hachi/pull/779"
+        },
+        {
+          "label": "File ownership isolation · PR #789",
+          "href": "https://github.com/OpenGigantic/hachi/pull/789"
+        },
+        {
+          "label": "File scanning policy and status · PR #824",
+          "href": "https://github.com/OpenGigantic/hachi/pull/824"
+        },
         {
           "label": "Async gateway I/O offloading · PR #822",
           "href": "https://github.com/OpenGigantic/hachi/pull/822"
@@ -388,11 +414,39 @@ Interested in product engineering environments building AI-enabled platforms, di
       "label": "QA team members led"
     },
     {
-      "value": "10",
+      "value": "18",
       "label": "Merged upstream Hachi PRs"
     }
   ],
   "recentActivity": [
+    {
+      "date": "2026-12-23T14:00:05Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "feat(web): show Hachi version in sidebar above operator view",
+      "url": "https://github.com/OpenGigantic/hachi/pull/833"
+    },
+    {
+      "date": "2026-12-23T13:15:26Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(dx): validate tool args, keyless setup, daemon XML, and logs",
+      "url": "https://github.com/OpenGigantic/hachi/pull/779"
+    },
+    {
+      "date": "2026-12-23T11:37:27Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(files): enforce per-caller ownership isolation on file routes",
+      "url": "https://github.com/OpenGigantic/hachi/pull/789"
+    },
+    {
+      "date": "2026-12-23T11:23:21Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(files): honor files.scan_hook policy and expose scan_status",
+      "url": "https://github.com/OpenGigantic/hachi/pull/824"
+    },
     {
       "date": "2026-12-23T07:37:22Z",
       "repo": "OpenGigantic/hachi",
@@ -420,34 +474,6 @@ Interested in product engineering environments building AI-enabled platforms, di
       "kind": "Merged PR",
       "title": "fix(files): make file metadata and blob lifecycle failures recoverable",
       "url": "https://github.com/OpenGigantic/hachi/pull/793"
-    },
-    {
-      "date": "2026-12-19T17:05:31Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "feat: add native GitHub and GitLab integrations",
-      "url": "https://github.com/OpenGigantic/hachi/pull/750"
-    },
-    {
-      "date": "2026-12-19T16:58:54Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(core): harden loop guards, memory locking, and resource cleanup",
-      "url": "https://github.com/OpenGigantic/hachi/pull/757"
-    },
-    {
-      "date": "2026-12-19T16:58:27Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(security): harden gateway config, session auth, and file guards",
-      "url": "https://github.com/OpenGigantic/hachi/pull/755"
-    },
-    {
-      "date": "2026-12-19T16:57:53Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(llm): preserve Gemini extra_content metadata on tool calls",
-      "url": "https://github.com/OpenGigantic/hachi/pull/751"
     }
   ],
   "experienceHighlights": [

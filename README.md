@@ -42,6 +42,8 @@ I contribute to the **upstream Hachi framework**. My merged work spans provider 
 
 | Contribution | Engineering scope |
 |---|---|
+| [test(qa): complete M4 audit and strengthen QA reporting](https://github.com/OpenGigantic/hachi/pull/201) | Merged contribution in OpenGigantic/hachi. |
+| [feat(qa): add metrics persistence and automated reporting](https://github.com/OpenGigantic/hachi/pull/175) | Merged contribution in OpenGigantic/hachi. |
 | [#822 — Async gateway I/O offloading](https://github.com/OpenGigantic/hachi/pull/822) | Moved blocking SQLite, TOML, keyring, and control-plane calls off async gateway routes and SSE polling into worker threads; added event-loop regression tests. |
 | [#833 — Hachi version in sidebar](https://github.com/OpenGigantic/hachi/pull/833) | Added a typed status endpoint and frontend status loader to display the running Hachi version in the sidebar; added backend and frontend tests. |
 | [#824 — File scanning policy and status](https://github.com/OpenGigantic/hachi/pull/824) | Honoured configured upload-scanning policies (noop, ClamAV, reject), persisted scan status, and quarantined unsafe uploads. |
@@ -162,10 +164,10 @@ These repositories were created or extended as part of interview assignments and
 <!-- DAILY_ACTIVITY:START -->
 ## Recent verified project activity
 
-_This section is maintained automatically from public commits, merged pull requests, and completed CI runs._
+_Updated 2026-12-23. Newly merged pull requests authored by Vikas1024._
 
-_Updated 2026-12-23. Verified events from the last 7 days._
-
+- **OpenGigantic/hachi** · Merged PR — [test(qa): complete M4 audit and strengthen QA reporting](https://github.com/OpenGigantic/hachi/pull/201)
+- **OpenGigantic/hachi** · Merged PR — [feat(qa): add metrics persistence and automated reporting](https://github.com/OpenGigantic/hachi/pull/175)
 - **OpenGigantic/hachi** · Merged PR — [feat(web): show Hachi version in sidebar above operator view](https://github.com/OpenGigantic/hachi/pull/833)
 - **OpenGigantic/hachi** · Merged PR — [fix(dx): validate tool args, keyless setup, daemon XML, and logs](https://github.com/OpenGigantic/hachi/pull/779)
 - **Vikas1024/vikas-portfolio** · Merged PR — [chore/yolo-achievement](https://github.com/Vikas1024/vikas-portfolio/pull/3)
@@ -176,8 +178,6 @@ _Updated 2026-12-23. Verified events from the last 7 days._
 - **OpenGigantic/hachi** · Merged PR — [fix(files): stream uploads through bounded spool without RAM copies](https://github.com/OpenGigantic/hachi/pull/791)
 - **OpenGigantic/hachi** · Merged PR — [fix(files): make file metadata and blob lifecycle failures recoverable](https://github.com/OpenGigantic/hachi/pull/793)
 - **OpenGigantic/hachi** · Merged PR — [feat: add native GitHub and GitLab integrations](https://github.com/OpenGigantic/hachi/pull/750)
-- **OpenGigantic/hachi** · Merged PR — [fix(core): harden loop guards, memory locking, and resource cleanup](https://github.com/OpenGigantic/hachi/pull/757)
-- **OpenGigantic/hachi** · Merged PR — [fix(security): harden gateway config, session auth, and file guards](https://github.com/OpenGigantic/hachi/pull/755)
 <!-- DAILY_ACTIVITY:END -->
 
 ## Technology
@@ -265,6 +265,14 @@ Interested in product engineering environments building AI-enabled platforms, di
       "stack": "Python · FastAPI · TypeScript · React · OAuth2 · SQLite · pytest",
       "href": "https://github.com/OpenGigantic/hachi",
       "links": [
+        {
+          "label": "feat(qa): add metrics persistence and automated reporting · PR #175",
+          "href": "https://github.com/OpenGigantic/hachi/pull/175"
+        },
+        {
+          "label": "test(qa): complete M4 audit and strengthen QA reporting · PR #201",
+          "href": "https://github.com/OpenGigantic/hachi/pull/201"
+        },
         {
           "label": "Hachi version in sidebar · PR #833",
           "href": "https://github.com/OpenGigantic/hachi/pull/833"
@@ -414,6 +422,20 @@ Interested in product engineering environments building AI-enabled platforms, di
   ],
   "recentActivity": [
     {
+      "date": "2026-12-02T14:43:15Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "test(qa): complete M4 audit and strengthen QA reporting",
+      "url": "https://github.com/OpenGigantic/hachi/pull/201"
+    },
+    {
+      "date": "2026-11-29T22:16:03Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "feat(qa): add metrics persistence and automated reporting",
+      "url": "https://github.com/OpenGigantic/hachi/pull/175"
+    },
+    {
       "date": "2026-12-23T14:00:05Z",
       "repo": "OpenGigantic/hachi",
       "kind": "Merged PR",
@@ -454,20 +476,6 @@ Interested in product engineering environments building AI-enabled platforms, di
       "kind": "Merged PR",
       "title": "fix(gateway): bind approval inbox to originating session ownership",
       "url": "https://github.com/OpenGigantic/hachi/pull/781"
-    },
-    {
-      "date": "2026-12-22T20:14:34Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(gateway): offload blocking calls in async stream and runtime routes",
-      "url": "https://github.com/OpenGigantic/hachi/pull/822"
-    },
-    {
-      "date": "2026-12-21T20:17:09Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(files): stream uploads through bounded spool without RAM copies",
-      "url": "https://github.com/OpenGigantic/hachi/pull/791"
     }
   ],
   "experienceHighlights": [

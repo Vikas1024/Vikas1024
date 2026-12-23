@@ -126,8 +126,10 @@ jobs:
             }
 
             const dataReplacement = dataStart + "\\n" + JSON.stringify(manifest, null, 2) + "\\n" + dataEnd;
-            const finalContent = withActivity.slice(0, dataStartIndex) + dataReplacement +
-              withActivity.slice(dataEndIndex + dataEnd.length);
+            const finalDataStartIndex = withActivity.indexOf(dataStart);
+            const finalDataEndIndex = withActivity.indexOf(dataEnd, finalDataStartIndex);
+            const finalContent = withActivity.slice(0, finalDataStartIndex) + dataReplacement +
+              withActivity.slice(finalDataEndIndex + dataEnd.length);
 
             await github.rest.repos.createOrUpdateFileContents({
               owner, repo, path: "README.md",

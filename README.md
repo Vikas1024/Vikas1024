@@ -158,8 +158,10 @@ These repositories were created or extended as part of interview assignments and
 
 _This section is maintained automatically from public commits, merged pull requests, and completed CI runs._
 
-_Updated 2026-12-22. Verified events from the last 7 days._
+_Updated 2026-12-23. Verified events from the last 7 days._
 
+- **OpenGigantic/hachi** · Merged PR — [fix(gateway): bind approval inbox to originating session ownership](https://github.com/OpenGigantic/hachi/pull/781)
+- **OpenGigantic/hachi** · Merged PR — [fix(gateway): offload blocking calls in async stream and runtime routes](https://github.com/OpenGigantic/hachi/pull/822)
 - **OpenGigantic/hachi** · Merged PR — [fix(files): stream uploads through bounded spool without RAM copies](https://github.com/OpenGigantic/hachi/pull/791)
 - **OpenGigantic/hachi** · Merged PR — [fix(files): make file metadata and blob lifecycle failures recoverable](https://github.com/OpenGigantic/hachi/pull/793)
 - **OpenGigantic/hachi** · Merged PR — [feat: add native GitHub and GitLab integrations](https://github.com/OpenGigantic/hachi/pull/750)
@@ -167,11 +169,9 @@ _Updated 2026-12-22. Verified events from the last 7 days._
 - **OpenGigantic/hachi** · Merged PR — [fix(security): harden gateway config, session auth, and file guards](https://github.com/OpenGigantic/hachi/pull/755)
 - **OpenGigantic/hachi** · Merged PR — [fix(llm): preserve Gemini extra_content metadata on tool calls](https://github.com/OpenGigantic/hachi/pull/751)
 - **OpenGigantic/hachi** · Merged PR — [docs(testing): add suite guide](https://github.com/OpenGigantic/hachi/pull/718)
-- **OpenGigantic/hachi** · Merged PR — [fix(gateway): require auth token when building app](https://github.com/OpenGigantic/hachi/pull/721)
-- **OpenGigantic/hachi** · CI — [CI — failure](https://github.com/OpenGigantic/hachi/actions/runs/51034592150)
-- **Vikas1024/vikas-portfolio** · CI — [Sync portfolio from profile README — success](https://github.com/Vikas1024/vikas-portfolio/actions/runs/51035432720)
-- **OpenGigantic/hachi** · CI — [Pull request — success](https://github.com/OpenGigantic/hachi/actions/runs/51034592051)
-- **OpenGigantic/hachi** · CI — [CI — failure](https://github.com/OpenGigantic/hachi/actions/runs/51030796665)
+- **OpenGigantic/hachi** · CI — [CI — failure](https://github.com/OpenGigantic/hachi/actions/runs/51296297460)
+- **OpenGigantic/hachi** · CI — [CI — failure](https://github.com/OpenGigantic/hachi/actions/runs/51295368217)
+- **OpenGigantic/hachi** · CI — [Pull request — success](https://github.com/OpenGigantic/hachi/actions/runs/51296297476)
 <!-- DAILY_ACTIVITY:END -->
 
 ## Technology
@@ -384,6 +384,20 @@ Interested in product engineering environments building AI-enabled platforms, di
   ],
   "recentActivity": [
     {
+      "date": "2026-12-23T07:37:22Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(gateway): bind approval inbox to originating session ownership",
+      "url": "https://github.com/OpenGigantic/hachi/pull/781"
+    },
+    {
+      "date": "2026-12-22T20:14:34Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(gateway): offload blocking calls in async stream and runtime routes",
+      "url": "https://github.com/OpenGigantic/hachi/pull/822"
+    },
+    {
       "date": "2026-12-21T20:17:09Z",
       "repo": "OpenGigantic/hachi",
       "kind": "Merged PR",
@@ -424,20 +438,6 @@ Interested in product engineering environments building AI-enabled platforms, di
       "kind": "Merged PR",
       "title": "fix(llm): preserve Gemini extra_content metadata on tool calls",
       "url": "https://github.com/OpenGigantic/hachi/pull/751"
-    },
-    {
-      "date": "2026-12-17T21:10:01Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "docs(testing): add suite guide",
-      "url": "https://github.com/OpenGigantic/hachi/pull/718"
-    },
-    {
-      "date": "2026-12-16T19:49:10Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(gateway): require auth token when building app",
-      "url": "https://github.com/OpenGigantic/hachi/pull/721"
     }
   ],
   "experienceHighlights": [

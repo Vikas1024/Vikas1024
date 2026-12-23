@@ -42,6 +42,8 @@ I contribute to the **upstream Hachi framework**. My merged work spans provider 
 
 | Contribution | Engineering scope |
 |---|---|
+| [#822 — Async gateway I/O offloading](https://github.com/OpenGigantic/hachi/pull/822) | Moved blocking SQLite, TOML, keyring, and control-plane calls off async gateway routes and SSE polling into worker threads; added event-loop regression tests. |
+| [#781 — Approval session ownership](https://github.com/OpenGigantic/hachi/pull/781) | Bound approval requests to originating sessions and enforced ownership checks on approval listing and resolution. |
 | [#793 — Recoverable file lifecycle](https://github.com/OpenGigantic/hachi/pull/793) | Made file metadata and blob transitions recoverable across scanner, storage, and SQLite failures; added rollback and temporary-file cleanup. |
 | [#791 — Bounded-memory file uploads](https://github.com/OpenGigantic/hachi/pull/791) | Replaced full-file RAM buffering with chunked hashing and spooled streams; enforced upload limits and HTTP 413 handling. |
 | [#750 — GitHub/GitLab integrations](https://github.com/OpenGigantic/hachi/pull/750) | OAuth2 connectors, 14 GitHub read tools, 8 approval-gated GitHub write tools, and 6 GitLab read tools. |
@@ -255,10 +257,18 @@ Interested in product engineering environments building AI-enabled platforms, di
       "slug": "hachi",
       "name": "Hachi",
       "category": "Open-source agent framework · upstream contributions",
-      "description": "Engineering contributions across bounded-memory file uploads, recoverable file lifecycle and storage integrity, GitHub/GitLab integrations, agent execution reliability, gateway and filesystem security, and CI quality infrastructure.",
+      "description": "Engineering contributions across async gateway I/O reliability, session-bound approval security, bounded-memory file uploads, recoverable file lifecycle and storage integrity, GitHub/GitLab integrations, agent execution reliability, and CI quality infrastructure.",
       "stack": "Python · FastAPI · TypeScript · React · OAuth2 · SQLite · pytest",
       "href": "https://github.com/OpenGigantic/hachi",
       "links": [
+        {
+          "label": "Async gateway I/O offloading · PR #822",
+          "href": "https://github.com/OpenGigantic/hachi/pull/822"
+        },
+        {
+          "label": "Approval session ownership · PR #781",
+          "href": "https://github.com/OpenGigantic/hachi/pull/781"
+        },
         {
           "label": "Recoverable file lifecycle · PR #793",
           "href": "https://github.com/OpenGigantic/hachi/pull/793"

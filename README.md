@@ -42,6 +42,8 @@ I contribute to the **upstream Hachi framework**. My merged work spans provider 
 
 | Contribution | Engineering scope |
 |---|---|
+| [fix(security): wire RegistryApprover, AskBefore checks, and tier sync](https://github.com/OpenGigantic/hachi/pull/862) | Merged contribution in OpenGigantic/hachi. |
+| [fix(security): sanitize terminal env and harden shell script guard](https://github.com/OpenGigantic/hachi/pull/860) | Merged contribution in OpenGigantic/hachi. |
 | [test(qa): complete M4 audit and strengthen QA reporting](https://github.com/OpenGigantic/hachi/pull/201) | Merged contribution in OpenGigantic/hachi. |
 | [feat(qa): add metrics persistence and automated reporting](https://github.com/OpenGigantic/hachi/pull/175) | Merged contribution in OpenGigantic/hachi. |
 | [#822 — Async gateway I/O offloading](https://github.com/OpenGigantic/hachi/pull/822) | Moved blocking SQLite, TOML, keyring, and control-plane calls off async gateway routes and SSE polling into worker threads; added event-loop regression tests. |
@@ -164,8 +166,10 @@ These repositories were created or extended as part of interview assignments and
 <!-- DAILY_ACTIVITY:START -->
 ## Recent verified project activity
 
-_Updated 2026-12-23. Newly merged pull requests authored by Vikas1024._
+_Updated 2026-12-25. Newly merged pull requests authored by Vikas1024._
 
+- **OpenGigantic/hachi** · Merged PR — [fix(security): wire RegistryApprover, AskBefore checks, and tier sync](https://github.com/OpenGigantic/hachi/pull/862)
+- **OpenGigantic/hachi** · Merged PR — [fix(security): sanitize terminal env and harden shell script guard](https://github.com/OpenGigantic/hachi/pull/860)
 - **OpenGigantic/hachi** · Merged PR — [test(qa): complete M4 audit and strengthen QA reporting](https://github.com/OpenGigantic/hachi/pull/201)
 - **OpenGigantic/hachi** · Merged PR — [feat(qa): add metrics persistence and automated reporting](https://github.com/OpenGigantic/hachi/pull/175)
 - **OpenGigantic/hachi** · Merged PR — [feat(web): show Hachi version in sidebar above operator view](https://github.com/OpenGigantic/hachi/pull/833)
@@ -176,8 +180,6 @@ _Updated 2026-12-23. Newly merged pull requests authored by Vikas1024._
 - **OpenGigantic/hachi** · Merged PR — [fix(gateway): bind approval inbox to originating session ownership](https://github.com/OpenGigantic/hachi/pull/781)
 - **OpenGigantic/hachi** · Merged PR — [fix(gateway): offload blocking calls in async stream and runtime routes](https://github.com/OpenGigantic/hachi/pull/822)
 - **OpenGigantic/hachi** · Merged PR — [fix(files): stream uploads through bounded spool without RAM copies](https://github.com/OpenGigantic/hachi/pull/791)
-- **OpenGigantic/hachi** · Merged PR — [fix(files): make file metadata and blob lifecycle failures recoverable](https://github.com/OpenGigantic/hachi/pull/793)
-- **OpenGigantic/hachi** · Merged PR — [feat: add native GitHub and GitLab integrations](https://github.com/OpenGigantic/hachi/pull/750)
 <!-- DAILY_ACTIVITY:END -->
 
 ## Technology
@@ -265,6 +267,14 @@ Interested in product engineering environments building AI-enabled platforms, di
       "stack": "Python · FastAPI · TypeScript · React · OAuth2 · SQLite · pytest",
       "href": "https://github.com/OpenGigantic/hachi",
       "links": [
+        {
+          "label": "fix(security): sanitize terminal env and harden shell script guard · PR #860",
+          "href": "https://github.com/OpenGigantic/hachi/pull/860"
+        },
+        {
+          "label": "fix(security): wire RegistryApprover, AskBefore checks, and tier sync · PR #862",
+          "href": "https://github.com/OpenGigantic/hachi/pull/862"
+        },
         {
           "label": "feat(qa): add metrics persistence and automated reporting · PR #175",
           "href": "https://github.com/OpenGigantic/hachi/pull/175"
@@ -422,6 +432,20 @@ Interested in product engineering environments building AI-enabled platforms, di
   ],
   "recentActivity": [
     {
+      "date": "2026-12-24T21:34:38Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(security): wire RegistryApprover, AskBefore checks, and tier sync",
+      "url": "https://github.com/OpenGigantic/hachi/pull/862"
+    },
+    {
+      "date": "2026-12-24T21:25:52Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(security): sanitize terminal env and harden shell script guard",
+      "url": "https://github.com/OpenGigantic/hachi/pull/860"
+    },
+    {
       "date": "2026-12-02T14:43:15Z",
       "repo": "OpenGigantic/hachi",
       "kind": "Merged PR",
@@ -462,20 +486,6 @@ Interested in product engineering environments building AI-enabled platforms, di
       "kind": "Merged PR",
       "title": "fix(files): enforce per-caller ownership isolation on file routes",
       "url": "https://github.com/OpenGigantic/hachi/pull/789"
-    },
-    {
-      "date": "2026-12-23T11:23:21Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(files): honor files.scan_hook policy and expose scan_status",
-      "url": "https://github.com/OpenGigantic/hachi/pull/824"
-    },
-    {
-      "date": "2026-12-23T07:37:22Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(gateway): bind approval inbox to originating session ownership",
-      "url": "https://github.com/OpenGigantic/hachi/pull/781"
     }
   ],
   "experienceHighlights": [

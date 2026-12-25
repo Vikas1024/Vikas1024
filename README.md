@@ -42,6 +42,11 @@ I contribute to the **upstream Hachi framework**. My merged work spans provider 
 
 | Contribution | Engineering scope |
 |---|---|
+| [fix(security): redact stored secrets and pin outbound SSRF fetches](https://github.com/OpenGigantic/hachi/pull/879) | Merged contribution in OpenGigantic/hachi. |
+| [fix(mcp): fix SSE handshake, block tool hijacking, and guard MCP calls](https://github.com/OpenGigantic/hachi/pull/881) | Merged contribution in OpenGigantic/hachi. |
+| [fix(core): harden LLM streaming resilience, vision, memory, and OG RBAC](https://github.com/OpenGigantic/hachi/pull/893) | Merged contribution in OpenGigantic/hachi. |
+| [fix(gateway): close streamed sessions, coalesce retries, offload routes](https://github.com/OpenGigantic/hachi/pull/890) | Merged contribution in OpenGigantic/hachi. |
+| [fix(gateway): share process singletons and close SQLite connections](https://github.com/OpenGigantic/hachi/pull/888) | Merged contribution in OpenGigantic/hachi. |
 | [fix(security): wire RegistryApprover, AskBefore checks, and tier sync](https://github.com/OpenGigantic/hachi/pull/862) | Merged contribution in OpenGigantic/hachi. |
 | [fix(security): sanitize terminal env and harden shell script guard](https://github.com/OpenGigantic/hachi/pull/860) | Merged contribution in OpenGigantic/hachi. |
 | [test(qa): complete M4 audit and strengthen QA reporting](https://github.com/OpenGigantic/hachi/pull/201) | Merged contribution in OpenGigantic/hachi. |
@@ -168,6 +173,11 @@ These repositories were created or extended as part of interview assignments and
 
 _Updated 2026-12-25. Newly merged pull requests authored by Vikas1024._
 
+- **OpenGigantic/hachi** · Merged PR — [fix(security): redact stored secrets and pin outbound SSRF fetches](https://github.com/OpenGigantic/hachi/pull/879)
+- **OpenGigantic/hachi** · Merged PR — [fix(mcp): fix SSE handshake, block tool hijacking, and guard MCP calls](https://github.com/OpenGigantic/hachi/pull/881)
+- **OpenGigantic/hachi** · Merged PR — [fix(core): harden LLM streaming resilience, vision, memory, and OG RBAC](https://github.com/OpenGigantic/hachi/pull/893)
+- **OpenGigantic/hachi** · Merged PR — [fix(gateway): close streamed sessions, coalesce retries, offload routes](https://github.com/OpenGigantic/hachi/pull/890)
+- **OpenGigantic/hachi** · Merged PR — [fix(gateway): share process singletons and close SQLite connections](https://github.com/OpenGigantic/hachi/pull/888)
 - **OpenGigantic/hachi** · Merged PR — [fix(security): wire RegistryApprover, AskBefore checks, and tier sync](https://github.com/OpenGigantic/hachi/pull/862)
 - **OpenGigantic/hachi** · Merged PR — [fix(security): sanitize terminal env and harden shell script guard](https://github.com/OpenGigantic/hachi/pull/860)
 - **OpenGigantic/hachi** · Merged PR — [test(qa): complete M4 audit and strengthen QA reporting](https://github.com/OpenGigantic/hachi/pull/201)
@@ -175,11 +185,6 @@ _Updated 2026-12-25. Newly merged pull requests authored by Vikas1024._
 - **OpenGigantic/hachi** · Merged PR — [feat(web): show Hachi version in sidebar above operator view](https://github.com/OpenGigantic/hachi/pull/833)
 - **OpenGigantic/hachi** · Merged PR — [fix(dx): validate tool args, keyless setup, daemon XML, and logs](https://github.com/OpenGigantic/hachi/pull/779)
 - **Vikas1024/vikas-portfolio** · Merged PR — [chore/yolo-achievement](https://github.com/Vikas1024/vikas-portfolio/pull/3)
-- **OpenGigantic/hachi** · Merged PR — [fix(files): enforce per-caller ownership isolation on file routes](https://github.com/OpenGigantic/hachi/pull/789)
-- **OpenGigantic/hachi** · Merged PR — [fix(files): honor files.scan_hook policy and expose scan_status](https://github.com/OpenGigantic/hachi/pull/824)
-- **OpenGigantic/hachi** · Merged PR — [fix(gateway): bind approval inbox to originating session ownership](https://github.com/OpenGigantic/hachi/pull/781)
-- **OpenGigantic/hachi** · Merged PR — [fix(gateway): offload blocking calls in async stream and runtime routes](https://github.com/OpenGigantic/hachi/pull/822)
-- **OpenGigantic/hachi** · Merged PR — [fix(files): stream uploads through bounded spool without RAM copies](https://github.com/OpenGigantic/hachi/pull/791)
 <!-- DAILY_ACTIVITY:END -->
 
 ## Technology
@@ -267,6 +272,26 @@ Interested in product engineering environments building AI-enabled platforms, di
       "stack": "Python · FastAPI · TypeScript · React · OAuth2 · SQLite · pytest",
       "href": "https://github.com/OpenGigantic/hachi",
       "links": [
+        {
+          "label": "fix(gateway): share process singletons and close SQLite connections · PR #888",
+          "href": "https://github.com/OpenGigantic/hachi/pull/888"
+        },
+        {
+          "label": "fix(gateway): close streamed sessions, coalesce retries, offload routes · PR #890",
+          "href": "https://github.com/OpenGigantic/hachi/pull/890"
+        },
+        {
+          "label": "fix(core): harden LLM streaming resilience, vision, memory, and OG RBAC · PR #893",
+          "href": "https://github.com/OpenGigantic/hachi/pull/893"
+        },
+        {
+          "label": "fix(mcp): fix SSE handshake, block tool hijacking, and guard MCP calls · PR #881",
+          "href": "https://github.com/OpenGigantic/hachi/pull/881"
+        },
+        {
+          "label": "fix(security): redact stored secrets and pin outbound SSRF fetches · PR #879",
+          "href": "https://github.com/OpenGigantic/hachi/pull/879"
+        },
         {
           "label": "fix(security): sanitize terminal env and harden shell script guard · PR #860",
           "href": "https://github.com/OpenGigantic/hachi/pull/860"
@@ -432,6 +457,41 @@ Interested in product engineering environments building AI-enabled platforms, di
   ],
   "recentActivity": [
     {
+      "date": "2026-12-25T11:33:26Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(security): redact stored secrets and pin outbound SSRF fetches",
+      "url": "https://github.com/OpenGigantic/hachi/pull/879"
+    },
+    {
+      "date": "2026-12-25T11:23:56Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(mcp): fix SSE handshake, block tool hijacking, and guard MCP calls",
+      "url": "https://github.com/OpenGigantic/hachi/pull/881"
+    },
+    {
+      "date": "2026-12-25T11:16:54Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(core): harden LLM streaming resilience, vision, memory, and OG RBAC",
+      "url": "https://github.com/OpenGigantic/hachi/pull/893"
+    },
+    {
+      "date": "2026-12-25T11:09:21Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(gateway): close streamed sessions, coalesce retries, offload routes",
+      "url": "https://github.com/OpenGigantic/hachi/pull/890"
+    },
+    {
+      "date": "2026-12-25T11:01:38Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(gateway): share process singletons and close SQLite connections",
+      "url": "https://github.com/OpenGigantic/hachi/pull/888"
+    },
+    {
       "date": "2026-12-24T21:34:38Z",
       "repo": "OpenGigantic/hachi",
       "kind": "Merged PR",
@@ -451,41 +511,6 @@ Interested in product engineering environments building AI-enabled platforms, di
       "kind": "Merged PR",
       "title": "test(qa): complete M4 audit and strengthen QA reporting",
       "url": "https://github.com/OpenGigantic/hachi/pull/201"
-    },
-    {
-      "date": "2026-11-29T22:16:03Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "feat(qa): add metrics persistence and automated reporting",
-      "url": "https://github.com/OpenGigantic/hachi/pull/175"
-    },
-    {
-      "date": "2026-12-23T14:00:05Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "feat(web): show Hachi version in sidebar above operator view",
-      "url": "https://github.com/OpenGigantic/hachi/pull/833"
-    },
-    {
-      "date": "2026-12-23T13:15:26Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(dx): validate tool args, keyless setup, daemon XML, and logs",
-      "url": "https://github.com/OpenGigantic/hachi/pull/779"
-    },
-    {
-      "date": "2026-12-23T11:55:52Z",
-      "repo": "Vikas1024/vikas-portfolio",
-      "kind": "Merged PR",
-      "title": "chore/yolo-achievement",
-      "url": "https://github.com/Vikas1024/vikas-portfolio/pull/3"
-    },
-    {
-      "date": "2026-12-23T11:37:27Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(files): enforce per-caller ownership isolation on file routes",
-      "url": "https://github.com/OpenGigantic/hachi/pull/789"
     }
   ],
   "experienceHighlights": [

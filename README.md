@@ -42,17 +42,17 @@ I contribute to the **upstream Hachi framework**. My merged work spans provider 
 
 | Contribution | Engineering scope |
 |---|---|
-| [chore/yolo-achievement](https://github.com/Vikas1024/vikas-portfolio/pull/3) | Merged contribution in Vikas1024/vikas-portfolio. |
-| [perf(ci): run full pytest suite in parallel with bounded xdist workers](https://github.com/OpenGigantic/hachi/pull/900) | Merged contribution in OpenGigantic/hachi. |
-| [fix(security): redact stored secrets and pin outbound SSRF fetches](https://github.com/OpenGigantic/hachi/pull/879) | Merged contribution in OpenGigantic/hachi. |
-| [fix(mcp): fix SSE handshake, block tool hijacking, and guard MCP calls](https://github.com/OpenGigantic/hachi/pull/881) | Merged contribution in OpenGigantic/hachi. |
-| [fix(core): harden LLM streaming resilience, vision, memory, and OG RBAC](https://github.com/OpenGigantic/hachi/pull/893) | Merged contribution in OpenGigantic/hachi. |
-| [fix(gateway): close streamed sessions, coalesce retries, offload routes](https://github.com/OpenGigantic/hachi/pull/890) | Merged contribution in OpenGigantic/hachi. |
-| [fix(gateway): share process singletons and close SQLite connections](https://github.com/OpenGigantic/hachi/pull/888) | Merged contribution in OpenGigantic/hachi. |
-| [fix(security): wire RegistryApprover, AskBefore checks, and tier sync](https://github.com/OpenGigantic/hachi/pull/862) | Merged contribution in OpenGigantic/hachi. |
-| [fix(security): sanitize terminal env and harden shell script guard](https://github.com/OpenGigantic/hachi/pull/860) | Merged contribution in OpenGigantic/hachi. |
-| [test(qa): complete M4 audit and strengthen QA reporting](https://github.com/OpenGigantic/hachi/pull/201) | Merged contribution in OpenGigantic/hachi. |
-| [feat(qa): add metrics persistence and automated reporting](https://github.com/OpenGigantic/hachi/pull/175) | Merged contribution in OpenGigantic/hachi. |
+
+| [#900 — Bounded parallel pytest execution](https://github.com/OpenGigantic/hachi/pull/900) | Enabled capped pytest-xdist parallelism in CI and preflight, fixed a Linux memory-accounting regression under forked workers, and benchmarked up to ~4.5× faster local full-suite runs. |
+| [#879 — Secret redaction and SSRF-safe outbound fetches](https://github.com/OpenGigantic/hachi/pull/879) | Redacted secrets before storing session transcripts and JSON logs; validated and IP-pinned vision, community-pack, and remote MCP requests, disabled redirects, and added SSRF protections. |
+| [#881 — MCP transport and tool security](https://github.com/OpenGigantic/hachi/pull/881) | Fixed SSE endpoint-handshake parsing; prevented MCP tool-name collisions from replacing built-ins; sanitised tool schemas and routed destructive MCP operations through approval controls. |
+| [#893 — LLM resilience, vision adaptation and ObjectGraph RBAC](https://github.com/OpenGigantic/hachi/pull/893) | Improved streaming failover and bounded retries, preserved image blocks across provider adapters, corrected memory extraction configuration, and enforced visibility rules during ObjectGraph hot reload and graph queries. |
+| [#890 — Gateway session lifecycle and retry reliability](https://github.com/OpenGigantic/hachi/pull/890) | Added idle-session eviction and active-turn tracking, coalesced concurrent idempotent retries, closed ephemeral streaming sessions, and offloaded blocking control-plane work from async routes. |
+| [#888 — Shared gateway services and SQLite lifecycle](https://github.com/OpenGigantic/hachi/pull/888) | Reused shared MCP, session-store and job-queue services across sessions; added owned-resource shutdown paths and closed SQLite stores/queues to prevent duplicated subprocess pools and file-descriptor leaks. |
+| [#862 — Session-bound approvals and permission policy enforcement](https://github.com/OpenGigantic/hachi/pull/862) | Wired session-bound RegistryApprover into gateway sessions, enforced AskBefore rules for file deletion, network egress and spend thresholds, and reconciled configured permission tiers without overwriting custom paths. |
+| [#860 — Terminal environment and shell-command hardening](https://github.com/OpenGigantic/hachi/pull/860) | Restricted terminal processes to an allowlist of non-secret environment variables, enforced working-directory and blocked-command policies across shell scripts, and removed npm/npx from the default guided-tier allowlist. |
+| [#201 — M4 QA audit and reporting improvements](https://github.com/OpenGigantic/hachi/pull/201) | Completed inventory and audit evidence across 322 modules and 4,564 test records; strengthened metrics/reporting, parallel test execution, report validation, and duplicate pytest node-ID checks. |
+| [#175 — QA metrics persistence and automated reporting](https://github.com/OpenGigantic/hachi/pull/175) | Added SQLite-backed QA run persistence, pytest metrics collection, automated HTML report generation, and tests integrated into the pytest session lifecycle. |
 | [#822 — Async gateway I/O offloading](https://github.com/OpenGigantic/hachi/pull/822) | Moved blocking SQLite, TOML, keyring, and control-plane calls off async gateway routes and SSE polling into worker threads; added event-loop regression tests. |
 | [#833 — Hachi version in sidebar](https://github.com/OpenGigantic/hachi/pull/833) | Added a typed status endpoint and frontend status loader to display the running Hachi version in the sidebar; added backend and frontend tests. |
 | [#824 — File scanning policy and status](https://github.com/OpenGigantic/hachi/pull/824) | Honoured configured upload-scanning policies (noop, ClamAV, reject), persisted scan status, and quarantined unsafe uploads. |

@@ -58,15 +58,15 @@ jobs:
             const manifest = JSON.parse(original.slice(jsonStart, jsonEnd).trim());
 
             const clean = value => String(value || "")
-              .replace(/[\\r\\n]+/g, " ")
-              .replace(/[|\\[\\]]/g, " ")
-              .replace(/\\s+/g, " ")
+              .replace(/[\r\n]+/g, " ")
+              .replace(/[|\[\]]/g, " ")
+              .replace(/\s+/g, " ")
               .trim();
 
             // Convert the contributor's PR description into a compact, evidence-based scope.
             const scopeFromBody = (body, title) => {
               if (!body) return "The PR description contains no implementation summary; consult the linked PR for its changed files.";
-              const sections = body.split(/^##\\s+/m).slice(1).map(section => {
+              const sections = body.split(/^##\s+/m).slice(1).map(section => {
                 const lines = section.split("\n");
                 return { heading: (lines.shift() || "").trim().toLowerCase(), text: lines.join("\n") };
               });
@@ -74,8 +74,8 @@ jobs:
               const source = (preferred || sections[0] || { text: body }).text;
               const bullets = source.split("\n")
                 .map(line => line.trim())
-                .filter(line => /^[-*]\\s+/.test(line))
-                .map(line => line.replace(/^[-*]\\s+/, "").replace(/\\s+/g, " ").trim())
+                .filter(line => /^[-*]\s+/.test(line))
+                .map(line => line.replace(/^[-*]\s+/, "").replace(/\s+/g, " ").trim())
                 .filter(line => line && !/^(closes|fixes|resolves) #/i.test(line));
               let summary = bullets.slice(0, 3).join("; ");
               if (!summary) {
@@ -85,7 +85,7 @@ jobs:
               }
               summary = clean(summary);
               if (!summary) return "The PR description contains no implementation summary; consult the linked PR for its changed files.";
-              if (summary.length > 430) summary = summary.slice(0, 427).replace(/\\s+\\S*$/, "") + "...";
+              if (summary.length > 430) summary = summary.slice(0, 427).replace(/\s+\S*$/, "") + "...";
               return summary;
             };
 
@@ -106,7 +106,7 @@ jobs:
 
             let lines = original.split("\n");
             let repairedCount = 0;
-            const genericRow = /^\\| \\[([^\\]]+)\\]\\((https:\\/\\/github\\.com\\/([^/]+\\/[^/]+)\\/pull\\/(\\d+))\\) \\| Merged contribution in [^|]+\\. \\|$/;
+            const genericRow = /^\| \[([^\]]+)\]\((https:\/\/github\.com\/([^/]+\/[^/]+)\/pull\/(\d+))\) \| Merged contribution in [^|]+\. \|$/;
             for (let i = 0; i < lines.length; i++) {
               const match = lines[i].match(genericRow);
               if (!match) continue;
@@ -123,7 +123,7 @@ jobs:
 
             let updated = lines.join("\n");
             const existingUrls = new Set();
-            for (const match of updated.matchAll(/https:\\/\\/github\\.com\\/[^\\s)]+\\/pull\\/\\d+/g)) {
+            for (const match of updated.matchAll(/https:\/\/github\.com\/[^\s)]+\/pull\/\d+/g)) {
               existingUrls.add(match[0].replace(/[.,;]+$/, ""));
             }
 
@@ -137,7 +137,7 @@ jobs:
             for (const pr of newMerged) {
               const repositoryFullName = pr.repository_url.replace("https://api.github.com/repos/", "");
               const scope = await getScope(repositoryFullName, pr.number, pr.title);
-              newRows.push("| [" + clean(pr.title) + "]( " + pr.html_url + " ) | " + scope + " |".replace("]( ", "](").replace(" ) |", ") |"));
+              newRows.push("| [" + clean(pr.title) + "](" + pr.html_url + ") | " + scope + " |");
               newEvents.push({
                 date: pr.merged_at || pr.updated_at,
                 repo: repositoryFullName,

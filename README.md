@@ -42,7 +42,6 @@ I contribute to the **upstream Hachi framework**. My merged work spans provider 
 
 | Contribution | Engineering scope |
 |---|---|
-
 | [#900 — Bounded parallel pytest execution](https://github.com/OpenGigantic/hachi/pull/900) | Enabled capped pytest-xdist parallelism in CI and preflight, fixed a Linux memory-accounting regression under forked workers, and benchmarked up to ~4.5× faster local full-suite runs. |
 | [#879 — Secret redaction and SSRF-safe outbound fetches](https://github.com/OpenGigantic/hachi/pull/879) | Redacted secrets before storing session transcripts and JSON logs; validated and IP-pinned vision, community-pack, and remote MCP requests, disabled redirects, and added SSRF protections. |
 | [#881 — MCP transport and tool security](https://github.com/OpenGigantic/hachi/pull/881) | Fixed SSE endpoint-handshake parsing; prevented MCP tool-name collisions from replacing built-ins; sanitised tool schemas and routed destructive MCP operations through approval controls. |

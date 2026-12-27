@@ -42,6 +42,9 @@ I contribute to the **upstream Hachi framework**. My merged work spans provider 
 
 | Contribution | Engineering scope |
 |---|---|
+| [fix(gateway): wake every run waiting on a matching event](https://github.com/OpenGigantic/hachi/pull/924) | `WaitConditionRegistry` keeps every run armed on a key and resolves all runs on that key instead of overwriting one with the next, and arming a key again after a resolve starts a new wait.; `EventWaitBridge` in `src/hachi/gateway/run_wakes.py` listens to every `EventBus` that `boot_agent` creates, so events from sessions opened later are heard.; `_boot_gateway_durable_runs` starts the bridge at gateway boot when... |
+| [fix(agent): harden parallel delegation and stopped status](https://github.com/OpenGigantic/hachi/pull/930) | Pass `skill_engine` and `lease_manager` into `_make_delegate_parallel_tasks` so parallel sub-agents use role-scoped skill views and take write-target leases (BB-1454).; Add `write_targets` and `model` to `DELEGATE_PARALLEL_TASKS_SCHEMA`, and forward both through `_parallel_delegation.py` to each task.; Map ` CANCELLED ` replies (`TurnOutcome.CANCELLED`) to `SubAgentStatus.ERROR` in `SubAgentRuntime._finished_status`, so a... |
+| [perf(gateway): wait for quiet SSE turns on the running-turns bell](https://github.com/OpenGigantic/hachi/pull/928) | `session_event_stream` in `src/hachi/gateway/session_stream.py` waits on `RunningTurns.bell()` for up to `poll_interval` while a turn runs with no new events, instead of sleeping for `_BUSY_PAUSE_SECONDS` in a loop.; The stream yields to the event loop when `poll_interval <= 0`, and calls `_handle_disconnect` through `anyio.to_thread.run_sync`.; Dropped `EventBusWakeSignal`, the `mypy-strict-gate.ini` entry, the... |
 | [#900 — Bounded parallel pytest execution](https://github.com/OpenGigantic/hachi/pull/900) | Enabled capped pytest-xdist parallelism in CI and preflight, fixed a Linux memory-accounting regression under forked workers, and benchmarked up to ~4.5× faster local full-suite runs. |
 | [#879 — Secret redaction and SSRF-safe outbound fetches](https://github.com/OpenGigantic/hachi/pull/879) | Redacted secrets before storing session transcripts and JSON logs; validated and IP-pinned vision, community-pack, and remote MCP requests, disabled redirects, and added SSRF protections. |
 | [#881 — MCP transport and tool security](https://github.com/OpenGigantic/hachi/pull/881) | Fixed SSE endpoint-handshake parsing; prevented MCP tool-name collisions from replacing built-ins; sanitised tool schemas and routed destructive MCP operations through approval controls. |
@@ -172,8 +175,11 @@ These repositories were created or extended as part of interview assignments and
 <!-- DAILY_ACTIVITY:START -->
 ## Recent verified project activity
 
-_Updated 2026-12-25. Newly merged pull requests authored by Vikas1024._
+_Updated 2026-12-27. Newly merged pull requests authored by Vikas1024._
 
+- **OpenGigantic/hachi** · Merged PR — [fix(gateway): wake every run waiting on a matching event](https://github.com/OpenGigantic/hachi/pull/924)
+- **OpenGigantic/hachi** · Merged PR — [fix(agent): harden parallel delegation and stopped status](https://github.com/OpenGigantic/hachi/pull/930)
+- **OpenGigantic/hachi** · Merged PR — [perf(gateway): wait for quiet SSE turns on the running-turns bell](https://github.com/OpenGigantic/hachi/pull/928)
 - **Vikas1024/vikas-portfolio** · Merged PR — [chore/yolo-achievement](https://github.com/Vikas1024/vikas-portfolio/pull/3)
 - **OpenGigantic/hachi** · Merged PR — [perf(ci): run full pytest suite in parallel with bounded xdist workers](https://github.com/OpenGigantic/hachi/pull/900)
 - **OpenGigantic/hachi** · Merged PR — [fix(security): redact stored secrets and pin outbound SSRF fetches](https://github.com/OpenGigantic/hachi/pull/879)
@@ -183,9 +189,6 @@ _Updated 2026-12-25. Newly merged pull requests authored by Vikas1024._
 - **OpenGigantic/hachi** · Merged PR — [fix(gateway): share process singletons and close SQLite connections](https://github.com/OpenGigantic/hachi/pull/888)
 - **OpenGigantic/hachi** · Merged PR — [fix(security): wire RegistryApprover, AskBefore checks, and tier sync](https://github.com/OpenGigantic/hachi/pull/862)
 - **OpenGigantic/hachi** · Merged PR — [fix(security): sanitize terminal env and harden shell script guard](https://github.com/OpenGigantic/hachi/pull/860)
-- **OpenGigantic/hachi** · Merged PR — [test(qa): complete M4 audit and strengthen QA reporting](https://github.com/OpenGigantic/hachi/pull/201)
-- **OpenGigantic/hachi** · Merged PR — [feat(qa): add metrics persistence and automated reporting](https://github.com/OpenGigantic/hachi/pull/175)
-- **OpenGigantic/hachi** · Merged PR — [feat(web): show Hachi version in sidebar above operator view](https://github.com/OpenGigantic/hachi/pull/833)
 <!-- DAILY_ACTIVITY:END -->
 
 ## Technology
@@ -273,6 +276,18 @@ Interested in product engineering environments building AI-enabled platforms, di
       "stack": "Python · FastAPI · TypeScript · React · OAuth2 · SQLite · pytest",
       "href": "https://github.com/OpenGigantic/hachi",
       "links": [
+        {
+          "label": "perf(gateway): wait for quiet SSE turns on the running-turns bell · PR #928",
+          "href": "https://github.com/OpenGigantic/hachi/pull/928"
+        },
+        {
+          "label": "fix(agent): harden parallel delegation and stopped status · PR #930",
+          "href": "https://github.com/OpenGigantic/hachi/pull/930"
+        },
+        {
+          "label": "fix(gateway): wake every run waiting on a matching event · PR #924",
+          "href": "https://github.com/OpenGigantic/hachi/pull/924"
+        },
         {
           "label": "perf(ci): run full pytest suite in parallel with bounded xdist workers · PR #900",
           "href": "https://github.com/OpenGigantic/hachi/pull/900"
@@ -462,6 +477,27 @@ Interested in product engineering environments building AI-enabled platforms, di
   ],
   "recentActivity": [
     {
+      "date": "2026-12-27T17:59:53Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(gateway): wake every run waiting on a matching event",
+      "url": "https://github.com/OpenGigantic/hachi/pull/924"
+    },
+    {
+      "date": "2026-12-27T17:52:12Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(agent): harden parallel delegation and stopped status",
+      "url": "https://github.com/OpenGigantic/hachi/pull/930"
+    },
+    {
+      "date": "2026-12-27T17:43:02Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "perf(gateway): wait for quiet SSE turns on the running-turns bell",
+      "url": "https://github.com/OpenGigantic/hachi/pull/928"
+    },
+    {
       "date": "2026-12-23T11:55:52Z",
       "repo": "Vikas1024/vikas-portfolio",
       "kind": "Merged PR",
@@ -495,27 +531,6 @@ Interested in product engineering environments building AI-enabled platforms, di
       "kind": "Merged PR",
       "title": "fix(core): harden LLM streaming resilience, vision, memory, and OG RBAC",
       "url": "https://github.com/OpenGigantic/hachi/pull/893"
-    },
-    {
-      "date": "2026-12-25T11:09:21Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(gateway): close streamed sessions, coalesce retries, offload routes",
-      "url": "https://github.com/OpenGigantic/hachi/pull/890"
-    },
-    {
-      "date": "2026-12-25T11:01:38Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(gateway): share process singletons and close SQLite connections",
-      "url": "https://github.com/OpenGigantic/hachi/pull/888"
-    },
-    {
-      "date": "2026-12-24T21:34:38Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(security): wire RegistryApprover, AskBefore checks, and tier sync",
-      "url": "https://github.com/OpenGigantic/hachi/pull/862"
     }
   ],
   "experienceHighlights": [

@@ -42,6 +42,10 @@ I contribute to the **upstream Hachi framework**. My merged work spans provider 
 
 | Contribution | Engineering scope |
 |---|---|
+| [feat(storage): add SQLite retention pruning, WAL checkpoint, and vacuum](https://github.com/OpenGigantic/hachi/pull/937) | Add `src/hachi/core/storage/_retention.py` (exported through `src/hachi/core/storage/__init__.py`) with `MaintenancePolicy`, `MaintenanceReport`, `prune_terminal_runs`, `prune_dead_letter_jobs`, `prune_files_and_orphan_blobs`, and `checkpoint_and_compact_sqlite`.; Add `src/hachi/core/runtime/maintenance.py` with `prune_old_sessions` and `run_storage_maintenance` so `hachi.core.storage` stays independent of... |
+| [fix(agent): recover prompt overflows and honor Retry-After](https://github.com/OpenGigantic/hachi/pull/935) | Adds `is_context_overflow_error` and `generate_with_overflow_recovery` in `src/hachi/core/agent/_retry_policy.py`.; Adds `OverflowCompactionMixin` in `src/hachi/core/memory/_overflow_compaction.py` and mixes it into `MemoryManager`.; Applies HTTP `Retry-After` waits in `resilient_call` when the caller does not already own retry waits. |
+| [fix(backup): back up all durable stores and unify jobs.db path](https://github.com/OpenGigantic/hachi/pull/933) | `hachi backup` and `hachi restore` in `src/hachi/cli/commands/backup.py` cover `runs.db`, `jobs.db`, `files.db`, `blobs/`, `schedules.json`, `skills/`, and `brain.og` using SQLite online hot backups and atomic restores.; `HachiPaths` in `src/hachi/core/config/_paths.py` adds `jobs_db`, `runs_db`, and `legacy_jobs_db_candidates()`.; `jobs.db` resolves through `HachiPaths` in `src/hachi/jobs/queue/_sqlite.py`,... |
+| [perf(llm): pool ModelRouter clients with credential-aware eviction](https://github.com/OpenGigantic/hachi/pull/939) | `RouterClientPool` in `src/hachi/core/llm/_routing/_client_pool.py` keys clients by provider, model, token cap, and timeout, and stores a credential fingerprint beside each client.; `credential_fingerprint` hashes provider identity, effective endpoint, credential references, resolved key, headers, and stream usage through `resolve_provider_credentials` in `src/hachi/core/llm/_provider_credentials.py`, which... |
 | [fix(tls): require serverAuth EKU on leaf certificates (WebPKI)](https://github.com/Vikas1024/blood/pull/4) | Updates `x509_leaf_policy` (`pkg/tls/x509/verify.blood`) to fail closed with `CertError.ExtendedKeyUsage` when a leaf certificate omits the `extKeyUsage` extension (enforcing strict WebPKI / CA/B Forum 7.1.2.7.6 serverAuth EKU requirements).; Adds a regression assertion in `pkg/tls/x509_tests.blood`.; Updates `tools/tls-limbo/xfail.tsv` (resolves `false_accept` `webpki::eku::ee-without-eku`, records expected `false_reject`... |
 | [fix(pty): skip empty PATH segments instead of searching cwd](https://github.com/Vikas1024/blood/pull/11) | Updates `exec_with_path` in `pkg/pty/pty.c` to skip empty `PATH` segments (`:`, leading `:`, trailing `:`, or `::`) instead of rewriting `seg_len == 0` to `"."` (current working directory).; Eliminates unintended current-directory binary execution on POSIX when `PATH` contains an empty segment, matching the existing Windows ConPTY policy (`pkg/pty/win_conpty.blood` already skips empty `PATH` entries and never searches... |
 | [fix(quic): replace unseeded Map with BTreeMap for server CID demux](https://github.com/Vikas1024/blood/pull/1) | Implements total-order `std.Ord` for `quic.ConnectionId` (`pkg/quic/types.blood`), ordering by length and then lexicographically over active bytes.; Replaces `Server.cid_to_slot: Map<ConnectionId, u64>` with `std.BTreeMap<ConnectionId, u64>` (`pkg/quic/endpoint.blood`).; Adds a unit test in `pkg/quic/server_policy_tests.blood` covering `ConnectionId` ordering and `BTreeMap` insert/lookup/remove behavior. |
@@ -188,6 +192,10 @@ These repositories were created or extended as part of interview assignments and
 
 _Updated 2026-12-29. Newly merged pull requests authored by Vikas1024._
 
+- **OpenGigantic/hachi** · Merged PR — [feat(storage): add SQLite retention pruning, WAL checkpoint, and vacuum](https://github.com/OpenGigantic/hachi/pull/937)
+- **OpenGigantic/hachi** · Merged PR — [fix(agent): recover prompt overflows and honor Retry-After](https://github.com/OpenGigantic/hachi/pull/935)
+- **OpenGigantic/hachi** · Merged PR — [fix(backup): back up all durable stores and unify jobs.db path](https://github.com/OpenGigantic/hachi/pull/933)
+- **OpenGigantic/hachi** · Merged PR — [perf(llm): pool ModelRouter clients with credential-aware eviction](https://github.com/OpenGigantic/hachi/pull/939)
 - **Vikas1024/blood** · Merged PR — [fix(tls): require serverAuth EKU on leaf certificates (WebPKI)](https://github.com/Vikas1024/blood/pull/4)
 - **Vikas1024/blood** · Merged PR — [fix(pty): skip empty PATH segments instead of searching cwd](https://github.com/Vikas1024/blood/pull/11)
 - **Vikas1024/blood** · Merged PR — [fix(quic): replace unseeded Map with BTreeMap for server CID demux](https://github.com/Vikas1024/blood/pull/1)
@@ -196,10 +204,6 @@ _Updated 2026-12-29. Newly merged pull requests authored by Vikas1024._
 - **Vikas1024/blood** · Merged PR — [fix(ui): block intermediate symlinks on t=f and scope t=t marker to suffix](https://github.com/Vikas1024/blood/pull/2)
 - **Vikas1024/blood** · Merged PR — [fix(tls): reject multi-label public-suffix wildcard SANs](https://github.com/Vikas1024/blood/pull/3)
 - **Vikas1024/blood** · Merged PR — [fix(bterm): default clipboard_write policy to ask instead of allow](https://github.com/Vikas1024/blood/pull/8)
-- **Vikas1024/blood** · Merged PR — [fix(ui): use ThisDeviceOnly Keychain accessibility on Darwin](https://github.com/Vikas1024/blood/pull/9)
-- **Vikas1024/blood** · Merged PR — [fix(grpc): replace unseeded Map with BTreeMap for stream call_index](https://github.com/Vikas1024/blood/pull/5)
-- **Vikas1024/blood** · Merged PR — [fix(pg): default Config.sslmode to SslMode.Require to prevent silent TLS downgrade](https://github.com/Vikas1024/blood/pull/6)
-- **OpenGigantic/hachi** · Merged PR — [fix(gateway): wake every run waiting on a matching event](https://github.com/OpenGigantic/hachi/pull/924)
 <!-- DAILY_ACTIVITY:END -->
 
 ## Technology
@@ -287,6 +291,22 @@ Interested in product engineering environments building AI-enabled platforms, di
       "stack": "Python · FastAPI · TypeScript · React · OAuth2 · SQLite · pytest",
       "href": "https://github.com/OpenGigantic/hachi",
       "links": [
+        {
+          "label": "perf(llm): pool ModelRouter clients with credential-aware eviction · PR #939",
+          "href": "https://github.com/OpenGigantic/hachi/pull/939"
+        },
+        {
+          "label": "fix(backup): back up all durable stores and unify jobs.db path · PR #933",
+          "href": "https://github.com/OpenGigantic/hachi/pull/933"
+        },
+        {
+          "label": "fix(agent): recover prompt overflows and honor Retry-After · PR #935",
+          "href": "https://github.com/OpenGigantic/hachi/pull/935"
+        },
+        {
+          "label": "feat(storage): add SQLite retention pruning, WAL checkpoint, and vacuum · PR #937",
+          "href": "https://github.com/OpenGigantic/hachi/pull/937"
+        },
         {
           "label": "perf(gateway): wait for quiet SSE turns on the running-turns bell · PR #928",
           "href": "https://github.com/OpenGigantic/hachi/pull/928"
@@ -488,6 +508,34 @@ Interested in product engineering environments building AI-enabled platforms, di
   ],
   "recentActivity": [
     {
+      "date": "2026-12-29T18:20:10Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "feat(storage): add SQLite retention pruning, WAL checkpoint, and vacuum",
+      "url": "https://github.com/OpenGigantic/hachi/pull/937"
+    },
+    {
+      "date": "2026-12-29T18:16:49Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(agent): recover prompt overflows and honor Retry-After",
+      "url": "https://github.com/OpenGigantic/hachi/pull/935"
+    },
+    {
+      "date": "2026-12-29T17:57:14Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "fix(backup): back up all durable stores and unify jobs.db path",
+      "url": "https://github.com/OpenGigantic/hachi/pull/933"
+    },
+    {
+      "date": "2026-12-29T17:53:46Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged PR",
+      "title": "perf(llm): pool ModelRouter clients with credential-aware eviction",
+      "url": "https://github.com/OpenGigantic/hachi/pull/939"
+    },
+    {
       "date": "2026-12-29T16:19:41Z",
       "repo": "Vikas1024/blood",
       "kind": "Merged PR",
@@ -514,34 +562,6 @@ Interested in product engineering environments building AI-enabled platforms, di
       "kind": "Merged PR",
       "title": "fix(git): refuse symlinked refs in loose ref and packed-refs reads",
       "url": "https://github.com/Vikas1024/blood/pull/7"
-    },
-    {
-      "date": "2026-12-29T15:56:43Z",
-      "repo": "Vikas1024/blood",
-      "kind": "Merged PR",
-      "title": "fix(jwt): use BTreeSet for KeyTracker duplicate-key spill",
-      "url": "https://github.com/Vikas1024/blood/pull/10"
-    },
-    {
-      "date": "2026-12-29T15:56:21Z",
-      "repo": "Vikas1024/blood",
-      "kind": "Merged PR",
-      "title": "fix(ui): block intermediate symlinks on t=f and scope t=t marker to suffix",
-      "url": "https://github.com/Vikas1024/blood/pull/2"
-    },
-    {
-      "date": "2026-12-29T15:54:50Z",
-      "repo": "Vikas1024/blood",
-      "kind": "Merged PR",
-      "title": "fix(tls): reject multi-label public-suffix wildcard SANs",
-      "url": "https://github.com/Vikas1024/blood/pull/3"
-    },
-    {
-      "date": "2026-12-29T15:54:35Z",
-      "repo": "Vikas1024/blood",
-      "kind": "Merged PR",
-      "title": "fix(bterm): default clipboard_write policy to ask instead of allow",
-      "url": "https://github.com/Vikas1024/blood/pull/8"
     }
   ],
   "experienceHighlights": [

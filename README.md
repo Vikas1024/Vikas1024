@@ -42,6 +42,17 @@ I contribute to the **upstream Hachi framework**. My merged work spans provider 
 
 | Contribution | Engineering scope |
 |---|---|
+| [fix(tls): require serverAuth EKU on leaf certificates (WebPKI)](https://github.com/Vikas1024/blood/pull/4) | Updates `x509_leaf_policy` (`pkg/tls/x509/verify.blood`) to fail closed with `CertError.ExtendedKeyUsage` when a leaf certificate omits the `extKeyUsage` extension (enforcing strict WebPKI / CA/B Forum 7.1.2.7.6 serverAuth EKU requirements).; Adds a regression assertion in `pkg/tls/x509_tests.blood`.; Updates `tools/tls-limbo/xfail.tsv` (resolves `false_accept` `webpki::eku::ee-without-eku`, records expected `false_reject`... |
+| [fix(pty): skip empty PATH segments instead of searching cwd](https://github.com/Vikas1024/blood/pull/11) | Updates `exec_with_path` in `pkg/pty/pty.c` to skip empty `PATH` segments (`:`, leading `:`, trailing `:`, or `::`) instead of rewriting `seg_len == 0` to `"."` (current working directory).; Eliminates unintended current-directory binary execution on POSIX when `PATH` contains an empty segment, matching the existing Windows ConPTY policy (`pkg/pty/win_conpty.blood` already skips empty `PATH` entries and never searches... |
+| [fix(quic): replace unseeded Map with BTreeMap for server CID demux](https://github.com/Vikas1024/blood/pull/1) | Implements total-order `std.Ord` for `quic.ConnectionId` (`pkg/quic/types.blood`), ordering by length and then lexicographically over active bytes.; Replaces `Server.cid_to_slot: Map<ConnectionId, u64>` with `std.BTreeMap<ConnectionId, u64>` (`pkg/quic/endpoint.blood`).; Adds a unit test in `pkg/quic/server_policy_tests.blood` covering `ConnectionId` ordering and `BTreeMap` insert/lookup/remove behavior. |
+| [fix(git): refuse symlinked refs in loose ref and packed-refs reads](https://github.com/Vikas1024/blood/pull/7) | Hardens `pkg/git/refs.blood` against trailing symlinks in `read_regular_prefix` (`FETCH_HEAD` / `MERGE_HEAD`), `read_loose_ref_bytes` (including the Windows verbatim fallback), `read_packed_refs_file`, and `walk_loose_refs` (closing the TOCTOU window between `Fs.list` and file open).; Switches those open calls from `.ReadNonBlock` / `read_regular_bounded` to `.ReadNonBlockNoFollow` / `read_regular_bounded_nofollow`,... |
+| [fix(jwt): use BTreeSet for KeyTracker duplicate-key spill](https://github.com/Vikas1024/blood/pull/10) | Replaces the unseeded `Set<str>` spill table in `KeyTracker` (`pkg/jwt/verify.blood`) with `std.BTreeSet<str>`.; Eliminates worst-case O(n^2) unseeded hash-collision lookups when verifying JWT headers or payloads with >16 keys or escaped keys, while preserving `caps: ` (no RNG capability needed) and the zero-allocation <=16 inline span fast path.; Simplifies `insert_owned` and `insert_span` to use `std.BTreeSet.insert(move... |
+| [fix(ui): block intermediate symlinks on t=f and scope t=t marker to suffix](https://github.com/Vikas1024/blood/pull/2) | Hardens `blood_ui_terminal_kt_file_take` (`pkg/ui/terminal/kitty_transfer.c`) with `kt_is_blocked_open_fd` to reject opened descriptors backed by blocked kernel pseudo-filesystems (`fstatfs` for procfs/sysfs/devpts/debugfs/securityfs/tracefs/cgroup/etc. on Linux, `devfs` on macOS) or resolving under `/dev`, `/proc`, or `/sys` (`/proc/self/fd/<fd>` `readlink` with `realpath` fallback on Linux; `fcntl(F_GETPATH)` on macOS).;... |
+| [fix(tls): reject multi-label public-suffix wildcard SANs](https://github.com/Vikas1024/blood/pull/3) | Adds a zero-allocation `X509_PUBLIC_SUFFIXES` table (135 verified unique multi-label ICANN ccTLD and major multi-tenant hosting suffixes) and `x509_is_public_suffix` check in `pkg/tls/x509/name.blood` so `dns_name_matches` rejects public-suffix wildcards (`*.co.uk`, `*.com.au`, `*.co.jp`, `*.github.io`, `*.s3.amazonaws.com`, etc.) while keeping ordinary wildcards (`*.example.co.uk`) and exact SAN matches intact.; Adds... |
+| [fix(bterm): default clipboard_write policy to ask instead of allow](https://github.com/Vikas1024/blood/pull/8) | Changes `BtConfig.clipboard_write` default in `apps/bterm/config.blood` from `.Allow` to `.Ask`.; Prevents silent OSC 52 / iTerm2 `Copy=` clipboard writes from untrusted terminal output (such as remote SSH sessions or untrusted command output) by default:; Interactive multi-pane mode prompts via the existing `BtConfirmKind.ClipboardWrite` confirmation dialog. |
+| [fix(ui): use ThisDeviceOnly Keychain accessibility on Darwin](https://github.com/Vikas1024/blood/pull/9) | Changes Keychain item accessibility in `pkg/ui/desktop/darwin/keychain_darwin.m` (`update_attrs` and `add_dict`) from `kSecAttrAccessibleAfterFirstUnlock` to `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`.; Prevents locally stored credentials from migrating to other devices via device backups while preserving post-first-unlock availability on the originating device. |
+| [fix(grpc): replace unseeded Map with BTreeMap for stream call_index](https://github.com/Vikas1024/blood/pull/5) | Replaces `call_index: Map<u32, u64>` with `std.BTreeMap<u32, u64>` in `pkg/grpc/server.blood` (`ServerConnection`) and `pkg/grpc/channel.blood` (`Channel`, `call_index_record_push`, `call_index_record_swap_remove`). |
+| [fix(pg): default Config.sslmode to SslMode.Require to prevent silent TLS downgrade](https://github.com/Vikas1024/blood/pull/6) | Changes the default `sslmode` in `pg.Config` and `pg.Config.from_url` (`pkg/pg/config.blood`) from `SslMode.Prefer` to `SslMode.Require`.; Updates `pkg/pg/scram_config_tests.blood` and `pkg/pg/README.md` accordingly (and adds an explicit `?sslmode=prefer` parse assertion). |
 | [fix(gateway): wake every run waiting on a matching event](https://github.com/OpenGigantic/hachi/pull/924) | `WaitConditionRegistry` keeps every run armed on a key and resolves all runs on that key instead of overwriting one with the next, and arming a key again after a resolve starts a new wait.; `EventWaitBridge` in `src/hachi/gateway/run_wakes.py` listens to every `EventBus` that `boot_agent` creates, so events from sessions opened later are heard.; `_boot_gateway_durable_runs` starts the bridge at gateway boot when... |
 | [fix(agent): harden parallel delegation and stopped status](https://github.com/OpenGigantic/hachi/pull/930) | Pass `skill_engine` and `lease_manager` into `_make_delegate_parallel_tasks` so parallel sub-agents use role-scoped skill views and take write-target leases (BB-1454).; Add `write_targets` and `model` to `DELEGATE_PARALLEL_TASKS_SCHEMA`, and forward both through `_parallel_delegation.py` to each task.; Map ` CANCELLED ` replies (`TurnOutcome.CANCELLED`) to `SubAgentStatus.ERROR` in `SubAgentRuntime._finished_status`, so a... |
 | [perf(gateway): wait for quiet SSE turns on the running-turns bell](https://github.com/OpenGigantic/hachi/pull/928) | `session_event_stream` in `src/hachi/gateway/session_stream.py` waits on `RunningTurns.bell()` for up to `poll_interval` while a turn runs with no new events, instead of sleeping for `_BUSY_PAUSE_SECONDS` in a loop.; The stream yields to the event loop when `poll_interval <= 0`, and calls `_handle_disconnect` through `anyio.to_thread.run_sync`.; Dropped `EventBusWakeSignal`, the `mypy-strict-gate.ini` entry, the... |
@@ -175,20 +186,20 @@ These repositories were created or extended as part of interview assignments and
 <!-- DAILY_ACTIVITY:START -->
 ## Recent verified project activity
 
-_Updated 2026-12-27. Newly merged pull requests authored by Vikas1024._
+_Updated 2026-12-29. Newly merged pull requests authored by Vikas1024._
 
+- **Vikas1024/blood** · Merged PR — [fix(tls): require serverAuth EKU on leaf certificates (WebPKI)](https://github.com/Vikas1024/blood/pull/4)
+- **Vikas1024/blood** · Merged PR — [fix(pty): skip empty PATH segments instead of searching cwd](https://github.com/Vikas1024/blood/pull/11)
+- **Vikas1024/blood** · Merged PR — [fix(quic): replace unseeded Map with BTreeMap for server CID demux](https://github.com/Vikas1024/blood/pull/1)
+- **Vikas1024/blood** · Merged PR — [fix(git): refuse symlinked refs in loose ref and packed-refs reads](https://github.com/Vikas1024/blood/pull/7)
+- **Vikas1024/blood** · Merged PR — [fix(jwt): use BTreeSet for KeyTracker duplicate-key spill](https://github.com/Vikas1024/blood/pull/10)
+- **Vikas1024/blood** · Merged PR — [fix(ui): block intermediate symlinks on t=f and scope t=t marker to suffix](https://github.com/Vikas1024/blood/pull/2)
+- **Vikas1024/blood** · Merged PR — [fix(tls): reject multi-label public-suffix wildcard SANs](https://github.com/Vikas1024/blood/pull/3)
+- **Vikas1024/blood** · Merged PR — [fix(bterm): default clipboard_write policy to ask instead of allow](https://github.com/Vikas1024/blood/pull/8)
+- **Vikas1024/blood** · Merged PR — [fix(ui): use ThisDeviceOnly Keychain accessibility on Darwin](https://github.com/Vikas1024/blood/pull/9)
+- **Vikas1024/blood** · Merged PR — [fix(grpc): replace unseeded Map with BTreeMap for stream call_index](https://github.com/Vikas1024/blood/pull/5)
+- **Vikas1024/blood** · Merged PR — [fix(pg): default Config.sslmode to SslMode.Require to prevent silent TLS downgrade](https://github.com/Vikas1024/blood/pull/6)
 - **OpenGigantic/hachi** · Merged PR — [fix(gateway): wake every run waiting on a matching event](https://github.com/OpenGigantic/hachi/pull/924)
-- **OpenGigantic/hachi** · Merged PR — [fix(agent): harden parallel delegation and stopped status](https://github.com/OpenGigantic/hachi/pull/930)
-- **OpenGigantic/hachi** · Merged PR — [perf(gateway): wait for quiet SSE turns on the running-turns bell](https://github.com/OpenGigantic/hachi/pull/928)
-- **Vikas1024/vikas-portfolio** · Merged PR — [chore/yolo-achievement](https://github.com/Vikas1024/vikas-portfolio/pull/3)
-- **OpenGigantic/hachi** · Merged PR — [perf(ci): run full pytest suite in parallel with bounded xdist workers](https://github.com/OpenGigantic/hachi/pull/900)
-- **OpenGigantic/hachi** · Merged PR — [fix(security): redact stored secrets and pin outbound SSRF fetches](https://github.com/OpenGigantic/hachi/pull/879)
-- **OpenGigantic/hachi** · Merged PR — [fix(mcp): fix SSE handshake, block tool hijacking, and guard MCP calls](https://github.com/OpenGigantic/hachi/pull/881)
-- **OpenGigantic/hachi** · Merged PR — [fix(core): harden LLM streaming resilience, vision, memory, and OG RBAC](https://github.com/OpenGigantic/hachi/pull/893)
-- **OpenGigantic/hachi** · Merged PR — [fix(gateway): close streamed sessions, coalesce retries, offload routes](https://github.com/OpenGigantic/hachi/pull/890)
-- **OpenGigantic/hachi** · Merged PR — [fix(gateway): share process singletons and close SQLite connections](https://github.com/OpenGigantic/hachi/pull/888)
-- **OpenGigantic/hachi** · Merged PR — [fix(security): wire RegistryApprover, AskBefore checks, and tier sync](https://github.com/OpenGigantic/hachi/pull/862)
-- **OpenGigantic/hachi** · Merged PR — [fix(security): sanitize terminal env and harden shell script guard](https://github.com/OpenGigantic/hachi/pull/860)
 <!-- DAILY_ACTIVITY:END -->
 
 ## Technology
@@ -477,60 +488,60 @@ Interested in product engineering environments building AI-enabled platforms, di
   ],
   "recentActivity": [
     {
-      "date": "2026-12-27T17:59:53Z",
-      "repo": "OpenGigantic/hachi",
+      "date": "2026-12-29T16:19:41Z",
+      "repo": "Vikas1024/blood",
       "kind": "Merged PR",
-      "title": "fix(gateway): wake every run waiting on a matching event",
-      "url": "https://github.com/OpenGigantic/hachi/pull/924"
+      "title": "fix(tls): require serverAuth EKU on leaf certificates (WebPKI)",
+      "url": "https://github.com/Vikas1024/blood/pull/4"
     },
     {
-      "date": "2026-12-27T17:52:12Z",
-      "repo": "OpenGigantic/hachi",
+      "date": "2026-12-29T16:15:01Z",
+      "repo": "Vikas1024/blood",
       "kind": "Merged PR",
-      "title": "fix(agent): harden parallel delegation and stopped status",
-      "url": "https://github.com/OpenGigantic/hachi/pull/930"
+      "title": "fix(pty): skip empty PATH segments instead of searching cwd",
+      "url": "https://github.com/Vikas1024/blood/pull/11"
     },
     {
-      "date": "2026-12-27T17:43:02Z",
-      "repo": "OpenGigantic/hachi",
+      "date": "2026-12-29T16:00:50Z",
+      "repo": "Vikas1024/blood",
       "kind": "Merged PR",
-      "title": "perf(gateway): wait for quiet SSE turns on the running-turns bell",
-      "url": "https://github.com/OpenGigantic/hachi/pull/928"
+      "title": "fix(quic): replace unseeded Map with BTreeMap for server CID demux",
+      "url": "https://github.com/Vikas1024/blood/pull/1"
     },
     {
-      "date": "2026-12-23T11:55:52Z",
-      "repo": "Vikas1024/vikas-portfolio",
+      "date": "2026-12-29T16:00:08Z",
+      "repo": "Vikas1024/blood",
       "kind": "Merged PR",
-      "title": "chore/yolo-achievement",
-      "url": "https://github.com/Vikas1024/vikas-portfolio/pull/3"
+      "title": "fix(git): refuse symlinked refs in loose ref and packed-refs reads",
+      "url": "https://github.com/Vikas1024/blood/pull/7"
     },
     {
-      "date": "2026-12-25T13:06:29Z",
-      "repo": "OpenGigantic/hachi",
+      "date": "2026-12-29T15:56:43Z",
+      "repo": "Vikas1024/blood",
       "kind": "Merged PR",
-      "title": "perf(ci): run full pytest suite in parallel with bounded xdist workers",
-      "url": "https://github.com/OpenGigantic/hachi/pull/900"
+      "title": "fix(jwt): use BTreeSet for KeyTracker duplicate-key spill",
+      "url": "https://github.com/Vikas1024/blood/pull/10"
     },
     {
-      "date": "2026-12-25T11:33:26Z",
-      "repo": "OpenGigantic/hachi",
+      "date": "2026-12-29T15:56:21Z",
+      "repo": "Vikas1024/blood",
       "kind": "Merged PR",
-      "title": "fix(security): redact stored secrets and pin outbound SSRF fetches",
-      "url": "https://github.com/OpenGigantic/hachi/pull/879"
+      "title": "fix(ui): block intermediate symlinks on t=f and scope t=t marker to suffix",
+      "url": "https://github.com/Vikas1024/blood/pull/2"
     },
     {
-      "date": "2026-12-25T11:23:56Z",
-      "repo": "OpenGigantic/hachi",
+      "date": "2026-12-29T15:54:50Z",
+      "repo": "Vikas1024/blood",
       "kind": "Merged PR",
-      "title": "fix(mcp): fix SSE handshake, block tool hijacking, and guard MCP calls",
-      "url": "https://github.com/OpenGigantic/hachi/pull/881"
+      "title": "fix(tls): reject multi-label public-suffix wildcard SANs",
+      "url": "https://github.com/Vikas1024/blood/pull/3"
     },
     {
-      "date": "2026-12-25T11:16:54Z",
-      "repo": "OpenGigantic/hachi",
+      "date": "2026-12-29T15:54:35Z",
+      "repo": "Vikas1024/blood",
       "kind": "Merged PR",
-      "title": "fix(core): harden LLM streaming resilience, vision, memory, and OG RBAC",
-      "url": "https://github.com/OpenGigantic/hachi/pull/893"
+      "title": "fix(bterm): default clipboard_write policy to ask instead of allow",
+      "url": "https://github.com/Vikas1024/blood/pull/8"
     }
   ],
   "experienceHighlights": [

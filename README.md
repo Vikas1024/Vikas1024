@@ -46,17 +46,6 @@ I contribute to the **upstream Hachi framework**. My merged work spans provider 
 | [fix(agent): recover prompt overflows and honor Retry-After](https://github.com/OpenGigantic/hachi/pull/935) | Adds `is_context_overflow_error` and `generate_with_overflow_recovery` in `src/hachi/core/agent/_retry_policy.py`.; Adds `OverflowCompactionMixin` in `src/hachi/core/memory/_overflow_compaction.py` and mixes it into `MemoryManager`.; Applies HTTP `Retry-After` waits in `resilient_call` when the caller does not already own retry waits. |
 | [fix(backup): back up all durable stores and unify jobs.db path](https://github.com/OpenGigantic/hachi/pull/933) | `hachi backup` and `hachi restore` in `src/hachi/cli/commands/backup.py` cover `runs.db`, `jobs.db`, `files.db`, `blobs/`, `schedules.json`, `skills/`, and `brain.og` using SQLite online hot backups and atomic restores.; `HachiPaths` in `src/hachi/core/config/_paths.py` adds `jobs_db`, `runs_db`, and `legacy_jobs_db_candidates()`.; `jobs.db` resolves through `HachiPaths` in `src/hachi/jobs/queue/_sqlite.py`,... |
 | [perf(llm): pool ModelRouter clients with credential-aware eviction](https://github.com/OpenGigantic/hachi/pull/939) | `RouterClientPool` in `src/hachi/core/llm/_routing/_client_pool.py` keys clients by provider, model, token cap, and timeout, and stores a credential fingerprint beside each client.; `credential_fingerprint` hashes provider identity, effective endpoint, credential references, resolved key, headers, and stream usage through `resolve_provider_credentials` in `src/hachi/core/llm/_provider_credentials.py`, which... |
-| [fix(tls): require serverAuth EKU on leaf certificates (WebPKI)](https://github.com/Vikas1024/blood/pull/4) | Updates `x509_leaf_policy` (`pkg/tls/x509/verify.blood`) to fail closed with `CertError.ExtendedKeyUsage` when a leaf certificate omits the `extKeyUsage` extension (enforcing strict WebPKI / CA/B Forum 7.1.2.7.6 serverAuth EKU requirements).; Adds a regression assertion in `pkg/tls/x509_tests.blood`.; Updates `tools/tls-limbo/xfail.tsv` (resolves `false_accept` `webpki::eku::ee-without-eku`, records expected `false_reject`... |
-| [fix(pty): skip empty PATH segments instead of searching cwd](https://github.com/Vikas1024/blood/pull/11) | Updates `exec_with_path` in `pkg/pty/pty.c` to skip empty `PATH` segments (`:`, leading `:`, trailing `:`, or `::`) instead of rewriting `seg_len == 0` to `"."` (current working directory).; Eliminates unintended current-directory binary execution on POSIX when `PATH` contains an empty segment, matching the existing Windows ConPTY policy (`pkg/pty/win_conpty.blood` already skips empty `PATH` entries and never searches... |
-| [fix(quic): replace unseeded Map with BTreeMap for server CID demux](https://github.com/Vikas1024/blood/pull/1) | Implements total-order `std.Ord` for `quic.ConnectionId` (`pkg/quic/types.blood`), ordering by length and then lexicographically over active bytes.; Replaces `Server.cid_to_slot: Map<ConnectionId, u64>` with `std.BTreeMap<ConnectionId, u64>` (`pkg/quic/endpoint.blood`).; Adds a unit test in `pkg/quic/server_policy_tests.blood` covering `ConnectionId` ordering and `BTreeMap` insert/lookup/remove behavior. |
-| [fix(git): refuse symlinked refs in loose ref and packed-refs reads](https://github.com/Vikas1024/blood/pull/7) | Hardens `pkg/git/refs.blood` against trailing symlinks in `read_regular_prefix` (`FETCH_HEAD` / `MERGE_HEAD`), `read_loose_ref_bytes` (including the Windows verbatim fallback), `read_packed_refs_file`, and `walk_loose_refs` (closing the TOCTOU window between `Fs.list` and file open).; Switches those open calls from `.ReadNonBlock` / `read_regular_bounded` to `.ReadNonBlockNoFollow` / `read_regular_bounded_nofollow`,... |
-| [fix(jwt): use BTreeSet for KeyTracker duplicate-key spill](https://github.com/Vikas1024/blood/pull/10) | Replaces the unseeded `Set<str>` spill table in `KeyTracker` (`pkg/jwt/verify.blood`) with `std.BTreeSet<str>`.; Eliminates worst-case O(n^2) unseeded hash-collision lookups when verifying JWT headers or payloads with >16 keys or escaped keys, while preserving `caps: ` (no RNG capability needed) and the zero-allocation <=16 inline span fast path.; Simplifies `insert_owned` and `insert_span` to use `std.BTreeSet.insert(move... |
-| [fix(ui): block intermediate symlinks on t=f and scope t=t marker to suffix](https://github.com/Vikas1024/blood/pull/2) | Hardens `blood_ui_terminal_kt_file_take` (`pkg/ui/terminal/kitty_transfer.c`) with `kt_is_blocked_open_fd` to reject opened descriptors backed by blocked kernel pseudo-filesystems (`fstatfs` for procfs/sysfs/devpts/debugfs/securityfs/tracefs/cgroup/etc. on Linux, `devfs` on macOS) or resolving under `/dev`, `/proc`, or `/sys` (`/proc/self/fd/<fd>` `readlink` with `realpath` fallback on Linux; `fcntl(F_GETPATH)` on macOS).;... |
-| [fix(tls): reject multi-label public-suffix wildcard SANs](https://github.com/Vikas1024/blood/pull/3) | Adds a zero-allocation `X509_PUBLIC_SUFFIXES` table (135 verified unique multi-label ICANN ccTLD and major multi-tenant hosting suffixes) and `x509_is_public_suffix` check in `pkg/tls/x509/name.blood` so `dns_name_matches` rejects public-suffix wildcards (`*.co.uk`, `*.com.au`, `*.co.jp`, `*.github.io`, `*.s3.amazonaws.com`, etc.) while keeping ordinary wildcards (`*.example.co.uk`) and exact SAN matches intact.; Adds... |
-| [fix(bterm): default clipboard_write policy to ask instead of allow](https://github.com/Vikas1024/blood/pull/8) | Changes `BtConfig.clipboard_write` default in `apps/bterm/config.blood` from `.Allow` to `.Ask`.; Prevents silent OSC 52 / iTerm2 `Copy=` clipboard writes from untrusted terminal output (such as remote SSH sessions or untrusted command output) by default:; Interactive multi-pane mode prompts via the existing `BtConfirmKind.ClipboardWrite` confirmation dialog. |
-| [fix(ui): use ThisDeviceOnly Keychain accessibility on Darwin](https://github.com/Vikas1024/blood/pull/9) | Changes Keychain item accessibility in `pkg/ui/desktop/darwin/keychain_darwin.m` (`update_attrs` and `add_dict`) from `kSecAttrAccessibleAfterFirstUnlock` to `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`.; Prevents locally stored credentials from migrating to other devices via device backups while preserving post-first-unlock availability on the originating device. |
-| [fix(grpc): replace unseeded Map with BTreeMap for stream call_index](https://github.com/Vikas1024/blood/pull/5) | Replaces `call_index: Map<u32, u64>` with `std.BTreeMap<u32, u64>` in `pkg/grpc/server.blood` (`ServerConnection`) and `pkg/grpc/channel.blood` (`Channel`, `call_index_record_push`, `call_index_record_swap_remove`). |
-| [fix(pg): default Config.sslmode to SslMode.Require to prevent silent TLS downgrade](https://github.com/Vikas1024/blood/pull/6) | Changes the default `sslmode` in `pg.Config` and `pg.Config.from_url` (`pkg/pg/config.blood`) from `SslMode.Prefer` to `SslMode.Require`.; Updates `pkg/pg/scram_config_tests.blood` and `pkg/pg/README.md` accordingly (and adds an explicit `?sslmode=prefer` parse assertion). |
 | [fix(gateway): wake every run waiting on a matching event](https://github.com/OpenGigantic/hachi/pull/924) | `WaitConditionRegistry` keeps every run armed on a key and resolves all runs on that key instead of overwriting one with the next, and arming a key again after a resolve starts a new wait.; `EventWaitBridge` in `src/hachi/gateway/run_wakes.py` listens to every `EventBus` that `boot_agent` creates, so events from sessions opened later are heard.; `_boot_gateway_durable_runs` starts the bridge at gateway boot when... |
 | [fix(agent): harden parallel delegation and stopped status](https://github.com/OpenGigantic/hachi/pull/930) | Pass `skill_engine` and `lease_manager` into `_make_delegate_parallel_tasks` so parallel sub-agents use role-scoped skill views and take write-target leases (BB-1454).; Add `write_targets` and `model` to `DELEGATE_PARALLEL_TASKS_SCHEMA`, and forward both through `_parallel_delegation.py` to each task.; Map ` CANCELLED ` replies (`TurnOutcome.CANCELLED`) to `SubAgentStatus.ERROR` in `SubAgentRuntime._finished_status`, so a... |
 | [perf(gateway): wait for quiet SSE turns on the running-turns bell](https://github.com/OpenGigantic/hachi/pull/928) | `session_event_stream` in `src/hachi/gateway/session_stream.py` waits on `RunningTurns.bell()` for up to `poll_interval` while a turn runs with no new events, instead of sleeping for `_BUSY_PAUSE_SECONDS` in a loop.; The stream yields to the event loop when `poll_interval <= 0`, and calls `_handle_disconnect` through `anyio.to_thread.run_sync`.; Dropped `EventBusWakeSignal`, the `mypy-strict-gate.ini` entry, the... |
@@ -102,7 +91,33 @@ flowchart LR
 
 *Python · FastAPI · TypeScript · React · OAuth2 · GitHub/GitLab APIs · SQLite · pytest · Vitest · MCP*
 
-### 2. AI Support Quality Gate — AI-assisted workflow validation
+### 2. Blood — Systems programming and security engineering
+
+[![Blood](https://img.shields.io/badge/Systems_Language-Blood-181717?style=flat&logo=github)](https://github.com/anomalyco/blood)
+
+Contributions to the Blood programming language ecosystem, focused on secure defaults, networking, cryptographic verification, operating-system boundaries, runtime reliability, and regression testing. This project is tracked separately from Hachi.
+
+**Tracking distinction:** the 11 pull requests below are merged into my fork, [Vikas1024/blood](https://github.com/Vikas1024/blood). They are not represented as upstream merges. Upstream PR acceptance is tracked separately against [anomalyco/blood](https://github.com/anomalyco/blood).
+
+**Merged pull requests in my fork (11)**
+
+| Contribution | Engineering scope |
+|---|---|
+| [fix(quic): replace unseeded Map with BTreeMap for server CID demux](https://github.com/Vikas1024/blood/pull/1) | Replace predictable unseeded hashing for attacker-controlled QUIC connection IDs with ordered BTreeMap lookups; add ConnectionId ordering and regression coverage. |
+| [fix(ui): block intermediate symlinks on t=f and scope t=t marker to suffix](https://github.com/Vikas1024/blood/pull/2) | Harden Kitty file transfer against intermediate symlinks and blocked kernel pseudo-filesystems; constrain deletion-marker checks to the relative suffix. |
+| [fix(tls): reject multi-label public-suffix wildcard SANs](https://github.com/Vikas1024/blood/pull/3) | Reject wildcard certificate SANs over multi-label public suffixes while preserving ordinary wildcard and exact-name matching; add regression coverage. |
+| [fix(tls): require serverAuth EKU on leaf certificates (WebPKI)](https://github.com/Vikas1024/blood/pull/4) | Fail closed when TLS leaf certificates omit serverAuth Extended Key Usage; update WebPKI test expectations and regression assertions. |
+| [fix(grpc): replace unseeded Map with BTreeMap for stream call_index](https://github.com/Vikas1024/blood/pull/5) | Use BTreeMap for gRPC stream call-index tracking to bound operations under attacker-controlled stream identifiers. |
+| [fix(pg): default Config.sslmode to SslMode.Require to prevent silent TLS downgrade](https://github.com/Vikas1024/blood/pull/6) | Default PostgreSQL connections to required TLS to prevent silent plaintext downgrade; preserve explicit opt-in for weaker modes. |
+| [fix(git): refuse symlinked refs in loose ref and packed-refs reads](https://github.com/Vikas1024/blood/pull/7) | Reject symlinked Git metadata reads using no-follow file operations and map unsafe references to BadRef; add regression tests. |
+| [fix(bterm): default clipboard_write policy to ask instead of allow](https://github.com/Vikas1024/blood/pull/8) | Change terminal clipboard writes to Ask by default, preventing untrusted terminal output from silently writing to the system clipboard. |
+| [fix(ui): use ThisDeviceOnly Keychain accessibility on Darwin](https://github.com/Vikas1024/blood/pull/9) | Use ThisDeviceOnly Keychain accessibility for Darwin credentials to prevent migration to other devices through backups. |
+| [fix(jwt): use BTreeSet for KeyTracker duplicate-key spill](https://github.com/Vikas1024/blood/pull/10) | Replace unseeded JWT duplicate-key spill storage with BTreeSet to avoid collision-driven worst-case behavior while retaining the inline fast path. |
+| [fix(pty): skip empty PATH segments instead of searching cwd](https://github.com/Vikas1024/blood/pull/11) | Skip empty POSIX PATH segments instead of searching the current directory; add regression coverage against unintended local executable lookup. |
+
+*Blood · C · TLS/X.509 · QUIC · gRPC · JWT · PostgreSQL · Git · PTY · terminal security · macOS Keychain · regression testing*
+
+### 3. AI Support Quality Gate — AI-assisted workflow validation
 
 [![AI Support Quality Gate](https://img.shields.io/badge/Project-AI_Support_Quality_Gate-6f42c1?style=flat)](https://github.com/Vikas1024/ai-support-quality-gate)
 
@@ -129,7 +144,7 @@ flowchart TD
 
 *Playwright · TypeScript · API testing · Domain validation · CI/CD*
 
-### 3. AI-Driven Predictive Auto-Scaling — M.Tech research
+### 4. AI-Driven Predictive Auto-Scaling — M.Tech research
 
 [![Predictive Autoscaler](https://img.shields.io/badge/Research-Predictive_Autoscaling-0A7B83?style=flat)](https://github.com/Vikas1024/ai-predictive-autoscaler)
 
@@ -156,7 +171,7 @@ flowchart LR
 
 *Python · scikit-learn · Kubernetes · Prometheus · Docker · Flask · Locust*
 
-### 4. AI Translation Evaluation — translation regression tooling
+### 5. AI Translation Evaluation — translation regression tooling
 
 [![AI Translation Evaluation](https://img.shields.io/badge/Project-AI_Translation_Evaluation-6f42c1?style=flat)](https://github.com/Vikas1024/ai-translation-eval)
 
@@ -287,7 +302,7 @@ Interested in product engineering environments building AI-enabled platforms, di
       "slug": "hachi",
       "name": "Hachi",
       "category": "Open-source agent framework · upstream contributions",
-      "description": "Engineering contributions across Hachi version visibility, developer-experience and cross-platform reliability, file-scanning policy and ownership isolation, async gateway I/O, session-bound approval security, bounded-memory uploads, recoverable file lifecycle, GitHub/GitLab integrations, and agent execution reliability.",
+      "description": "Engineering contributions to the Hachi agent framework across provider integrations, agent execution reliability, security hardening, storage integrity, and QA infrastructure.",
       "stack": "Python · FastAPI · TypeScript · React · OAuth2 · SQLite · pytest",
       "href": "https://github.com/OpenGigantic/hachi",
       "links": [
@@ -418,6 +433,64 @@ Interested in product engineering environments building AI-enabled platforms, di
     },
     {
       "number": "02",
+      "slug": "blood",
+      "name": "Blood — Systems Programming & Security",
+      "category": "Systems programming · secure language engineering · open-source contributions",
+      "description": "Security-focused engineering contributions to Blood across TLS/X.509 validation, QUIC and gRPC data structures, PostgreSQL TLS defaults, Git reference handling, terminal/PTY security, JWT verification, and OS credential handling. The 11 listed PRs are merged into the author's fork; upstream acceptance is tracked separately.",
+      "stack": "Blood · C · TLS/X.509 · QUIC · gRPC · JWT · PostgreSQL · Git · POSIX · macOS · regression testing",
+      "href": "https://github.com/Vikas1024/blood",
+      "links": [
+        {
+          "label": "fix(quic): replace unseeded Map with BTreeMap for server CID demux · PR #1 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/1"
+        },
+        {
+          "label": "fix(ui): block intermediate symlinks on t=f and scope t=t marker to suffix · PR #2 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/2"
+        },
+        {
+          "label": "fix(tls): reject multi-label public-suffix wildcard SANs · PR #3 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/3"
+        },
+        {
+          "label": "fix(tls): require serverAuth EKU on leaf certificates (WebPKI) · PR #4 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/4"
+        },
+        {
+          "label": "fix(grpc): replace unseeded Map with BTreeMap for stream call_index · PR #5 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/5"
+        },
+        {
+          "label": "fix(pg): default Config.sslmode to SslMode.Require to prevent silent TLS downgrade · PR #6 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/6"
+        },
+        {
+          "label": "fix(git): refuse symlinked refs in loose ref and packed-refs reads · PR #7 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/7"
+        },
+        {
+          "label": "fix(bterm): default clipboard_write policy to ask instead of allow · PR #8 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/8"
+        },
+        {
+          "label": "fix(ui): use ThisDeviceOnly Keychain accessibility on Darwin · PR #9 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/9"
+        },
+        {
+          "label": "fix(jwt): use BTreeSet for KeyTracker duplicate-key spill · PR #10 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/10"
+        },
+        {
+          "label": "fix(pty): skip empty PATH segments instead of searching cwd · PR #11 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/11"
+        }
+      ],
+      "status": "11 merged in personal fork · upstream acceptance tracked separately",
+      "maturity": "Open-source systems/security contribution",
+      "featured": true
+    },
+    {
+      "number": "03",
       "slug": "ai-support-quality-gate",
       "name": "AI Support Quality Gate",
       "category": "AI quality engineering · reference implementation",
@@ -430,7 +503,7 @@ Interested in product engineering environments building AI-enabled platforms, di
       "featured": true
     },
     {
-      "number": "03",
+      "number": "04",
       "slug": "predictive-autoscaler",
       "name": "Predictive Autoscaler",
       "category": "Cloud-native ML research · IIT Patna",
@@ -452,7 +525,7 @@ Interested in product engineering environments building AI-enabled platforms, di
       "featured": true
     },
     {
-      "number": "04",
+      "number": "05",
       "slug": "ai-translation-evaluation",
       "name": "AI Translation Evaluation",
       "category": "LLM evaluation · translation regression tooling",
@@ -502,8 +575,8 @@ Interested in product engineering environments building AI-enabled platforms, di
       "label": "QA team members led"
     },
     {
-      "value": "18",
-      "label": "Merged upstream Hachi PRs"
+      "value": "11",
+      "label": "Blood PRs merged in personal fork"
     }
   ],
   "recentActivity": [
@@ -538,30 +611,58 @@ Interested in product engineering environments building AI-enabled platforms, di
     {
       "date": "2026-12-29T16:19:41Z",
       "repo": "Vikas1024/blood",
-      "kind": "Merged PR",
+      "kind": "Fork-merged PR",
       "title": "fix(tls): require serverAuth EKU on leaf certificates (WebPKI)",
       "url": "https://github.com/Vikas1024/blood/pull/4"
     },
     {
       "date": "2026-12-29T16:15:01Z",
       "repo": "Vikas1024/blood",
-      "kind": "Merged PR",
+      "kind": "Fork-merged PR",
       "title": "fix(pty): skip empty PATH segments instead of searching cwd",
       "url": "https://github.com/Vikas1024/blood/pull/11"
     },
     {
       "date": "2026-12-29T16:00:50Z",
       "repo": "Vikas1024/blood",
-      "kind": "Merged PR",
+      "kind": "Fork-merged PR",
       "title": "fix(quic): replace unseeded Map with BTreeMap for server CID demux",
       "url": "https://github.com/Vikas1024/blood/pull/1"
     },
     {
       "date": "2026-12-29T16:00:08Z",
       "repo": "Vikas1024/blood",
-      "kind": "Merged PR",
+      "kind": "Fork-merged PR",
       "title": "fix(git): refuse symlinked refs in loose ref and packed-refs reads",
       "url": "https://github.com/Vikas1024/blood/pull/7"
+    },
+    {
+      "date": "2026-12-29T15:56:43Z",
+      "repo": "Vikas1024/blood",
+      "kind": "Fork-merged PR",
+      "title": "fix(jwt): use BTreeSet for KeyTracker duplicate-key spill",
+      "url": "https://github.com/Vikas1024/blood/pull/10"
+    },
+    {
+      "date": "2026-12-29T15:56:21Z",
+      "repo": "Vikas1024/blood",
+      "kind": "Fork-merged PR",
+      "title": "fix(ui): block intermediate symlinks on t=f and scope t=t marker to suffix",
+      "url": "https://github.com/Vikas1024/blood/pull/2"
+    },
+    {
+      "date": "2026-12-29T15:54:50Z",
+      "repo": "Vikas1024/blood",
+      "kind": "Fork-merged PR",
+      "title": "fix(tls): reject multi-label public-suffix wildcard SANs",
+      "url": "https://github.com/Vikas1024/blood/pull/3"
+    },
+    {
+      "date": "2026-12-29T15:54:35Z",
+      "repo": "Vikas1024/blood",
+      "kind": "Fork-merged PR",
+      "title": "fix(bterm): default clipboard_write policy to ask instead of allow",
+      "url": "https://github.com/Vikas1024/blood/pull/8"
     }
   ],
   "experienceHighlights": [

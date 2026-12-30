@@ -223,7 +223,9 @@ _Updated 2026-12-29. Newly merged pull requests authored by Vikas1024._
 
 ## Technology
 
-**Languages:** TypeScript · JavaScript · Python · Java · SQL
+**Programming languages:** C · TypeScript · JavaScript · Python · Java · SQL
+
+**Systems programming & security:** POSIX · TLS/X.509 · QUIC · gRPC · JWT · PostgreSQL · Git internals · macOS Keychain · secure defaults · regression testing
 
 **Quality & automation:** Playwright · Selenium · Appium · pytest · TestNG · REST APIs · CI quality gates
 
@@ -285,11 +287,14 @@ Interested in product engineering environments building AI-enabled platforms, di
     "capabilities": [
       "Quality engineering strategy",
       "Test architecture and platform design",
+      "Programming in C, Python, Java, TypeScript and JavaScript",
+      "Systems programming and security-focused engineering",
       "Playwright and TypeScript",
       "Python and Java automation",
       "API and distributed-system testing",
       "LLM and agentic AI evaluation",
       "MCP and Git provider integrations",
+      "TLS/X.509, QUIC, gRPC, JWT and secure systems",
       "Docker, Kubernetes and cloud",
       "CI/CD and release quality gates",
       "Reliability, security and observability"

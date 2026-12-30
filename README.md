@@ -195,12 +195,12 @@ An early-stage Python framework for validating translation datasets, running pro
 
 These repositories were created or extended as part of interview assignments and technical evaluations. They are retained as supporting evidence, not positioned as flagship products.
 
-- [Sycamore Automation](https://github.com/Vikas1024/sycamore_automation) — Playwright/TypeScript UI and API automation framework with CI execution.
-- [SatSure assignment](https://github.com/Vikas1024/satsure-assignment)
-- [Aspire Senior QA assignment](https://github.com/Vikas1024/aspire-senior-qa-assignment)
-- [goQuant Automation Suite](https://github.com/Vikas1024/goQuant-Automation-Suite)
-- [Novum Automation Suite](https://github.com/Vikas1024/Novum-Automation-Suite)
-- [HighLevel Playwright Framework](https://github.com/Vikas1024/highlevel-playwright-framework)
+- [Sycamore Automation](https://github.com/Vikas1024/sycamore_automation) — Playwright/TypeScript UI and API automation framework.
+- [SatSure assignment](https://github.com/Vikas1024/satsure-assignment) — SDET assessment covering UI, API, schema, and accessibility testing.
+- [Aspire Senior QA assignment](https://github.com/Vikas1024/aspire-senior-qa-assignment) — Flaky-test classification and resilient retry implementation.
+- [goQuant Automation Suite](https://github.com/Vikas1024/goQuant-Automation-Suite) — TypeScript UI automation with Playwright and WebdriverIO.
+- [Novum Automation Suite](https://github.com/Vikas1024/Novum-Automation-Suite) — Python API automation with multi-environment support and Allure reports.
+- [HighLevel Playwright Framework](https://github.com/Vikas1024/highlevel-playwright-framework) — Playwright UI/API framework with parallel execution and diagnostics.
 
 <!-- DAILY_ACTIVITY:START -->
 ## Recent verified project activity
@@ -567,27 +567,32 @@ Interested in product engineering environments building AI-enabled platforms, di
     {
       "name": "Sycamore Automation",
       "href": "https://github.com/Vikas1024/sycamore_automation",
-      "description": "Playwright/TypeScript UI and API automation framework with CI execution."
+      "description": "Playwright/TypeScript UI and API automation framework."
     },
     {
       "name": "SatSure assignment",
-      "href": "https://github.com/Vikas1024/satsure-assignment"
+      "href": "https://github.com/Vikas1024/satsure-assignment",
+      "description": "SDET assessment covering UI, API, schema, and accessibility testing."
     },
     {
       "name": "Aspire Senior QA assignment",
-      "href": "https://github.com/Vikas1024/aspire-senior-qa-assignment"
+      "href": "https://github.com/Vikas1024/aspire-senior-qa-assignment",
+      "description": "Flaky-test classification and resilient retry implementation."
     },
     {
       "name": "goQuant Automation Suite",
-      "href": "https://github.com/Vikas1024/goQuant-Automation-Suite"
+      "href": "https://github.com/Vikas1024/goQuant-Automation-Suite",
+      "description": "TypeScript UI automation with Playwright and WebdriverIO."
     },
     {
       "name": "Novum Automation Suite",
-      "href": "https://github.com/Vikas1024/Novum-Automation-Suite"
+      "href": "https://github.com/Vikas1024/Novum-Automation-Suite",
+      "description": "Python API automation with multi-environment support and Allure reports."
     },
     {
       "name": "HighLevel Playwright Framework",
-      "href": "https://github.com/Vikas1024/highlevel-playwright-framework"
+      "href": "https://github.com/Vikas1024/highlevel-playwright-framework",
+      "description": "Playwright UI/API framework with parallel execution and diagnostics."
     }
   ],
   "metrics": [

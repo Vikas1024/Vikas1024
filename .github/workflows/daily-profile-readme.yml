@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Add verified scopes for newly merged PRs
+      - name: Sync merged PRs by project repository
         uses: actions/github-script@v7
         with:
           github-token: ${{ github.token }}
@@ -31,176 +31,95 @@ jobs:
             const { owner, repo } = context.repo;
             const file = await github.rest.repos.getContent({ owner, repo, path: "README.md" });
             const original = Buffer.from(file.data.content, "base64").toString("utf8");
-
-            const search = await github.rest.search.issuesAndPullRequests({
-              q: "author:" + username + " is:pr is:merged",
-              sort: "updated",
-              order: "desc",
-              per_page: 100
-            });
-            const prs = search.data.items
-              .filter(item => item.pull_request && item.user?.login?.toLowerCase() === username.toLowerCase())
-              .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
-
             const dataStart = "<!-- PORTFOLIO_DATA:START";
             const dataEnd = "PORTFOLIO_DATA:END -->";
             const activityStart = "<!-- DAILY_ACTIVITY:START -->";
             const activityEnd = "<!-- DAILY_ACTIVITY:END -->";
-            for (const marker of [dataStart, dataEnd, activityStart, activityEnd]) {
-              if (!original.includes(marker)) {
-                core.setFailed("Missing README marker " + marker + "; refusing to rewrite the file.");
-                return;
-              }
+            for (const marker of [dataStart,dataEnd,activityStart,activityEnd]) {
+              if (!original.includes(marker)) { core.setFailed("Missing marker " + marker); return; }
             }
-
-            const jsonStart = original.indexOf("\n", original.indexOf(dataStart)) + 1;
-            const jsonEnd = original.indexOf(dataEnd, jsonStart);
-            const manifest = JSON.parse(original.slice(jsonStart, jsonEnd).trim());
-
-            const clean = value => String(value || "")
-              .replace(/[\r\n]+/g, " ")
-              .replace(/[|\[\]]/g, " ")
-              .replace(/\s+/g, " ")
-              .trim();
-
-            // Convert the contributor's PR description into a compact, evidence-based scope.
-            const scopeFromBody = (body, title) => {
-              if (!body) return "The PR description contains no implementation summary; consult the linked PR for its changed files.";
-              const sections = body.split(/^##\s+/m).slice(1).map(section => {
-                const lines = section.split("\n");
-                return { heading: (lines.shift() || "").trim().toLowerCase(), text: lines.join("\n") };
-              });
-              const preferred = sections.find(s => /what and why|summary|changes|implementation|scope/.test(s.heading));
-              const source = (preferred || sections[0] || { text: body }).text;
-              const bullets = source.split("\n")
-                .map(line => line.trim())
-                .filter(line => /^[-*]\s+/.test(line))
-                .map(line => line.replace(/^[-*]\s+/, "").replace(/\s+/g, " ").trim())
-                .filter(line => line && !/^(closes|fixes|resolves) #/i.test(line));
-              let summary = bullets.slice(0, 3).join("; ");
-              if (!summary) {
-                summary = source.split("\n").map(line => line.trim())
-                  .filter(line => line && !line.startsWith("#") && !/^closes #/i.test(line))
-                  .slice(0, 2).join(" ");
-              }
-              summary = clean(summary);
-              if (!summary) return "The PR description contains no implementation summary; consult the linked PR for its changed files.";
-              if (summary.length > 430) summary = summary.slice(0, 427).replace(/\s+\S*$/, "") + "...";
-              return summary;
+            const jsonStart = original.indexOf("\n",original.indexOf(dataStart))+1;
+            const jsonEnd = original.indexOf(dataEnd,jsonStart);
+            const manifest = JSON.parse(original.slice(jsonStart,jsonEnd).trim());
+            const clean = value => String(value||"").replace(/[\r\n]+/g," ").replace(/[|\[\]]/g," ").replace(/\s+/g," ").trim();
+            const scopeFromBody = body => {
+              if(!body) return "No implementation summary supplied; consult the linked PR.";
+              const sections=body.split(/^##\s+/m).slice(1).map(section=>{const lines=section.split("\n");return{heading:(lines.shift()||"").trim().toLowerCase(),text:lines.join("\n")};});
+              const preferred=sections.find(s=>/what and why|summary|changes|implementation|scope/.test(s.heading));
+              const source=(preferred||sections[0]||{text:body}).text;
+              const bullets=source.split("\n").map(line=>line.trim()).filter(line=>/^[-*]\s+/.test(line)).map(line=>line.replace(/^[-*]\s+/,"").replace(/\s+/g," ").trim()).filter(Boolean);
+              let summary=bullets.slice(0,3).join("; ");
+              if(!summary) summary=source.split("\n").map(line=>line.trim()).filter(line=>line&&!line.startsWith("#")).slice(0,2).join(" ");
+              summary=clean(summary);
+              if(!summary) return "No implementation summary supplied; consult the linked PR.";
+              return summary.length>430?summary.slice(0,427).replace(/\s+\S*$/,"")+"...":summary;
             };
-
-            const getScope = async (repositoryFullName, number, title) => {
-              const [prOwner, prRepo] = repositoryFullName.split("/");
-              const response = await github.rest.pulls.get({ owner: prOwner, repo: prRepo, pull_number: number });
-              return scopeFromBody(response.data.body, title);
+            const fetchPR=async(fullName,number)=>{const [prOwner,prRepo]=fullName.split("/");return(await github.rest.pulls.get({owner:prOwner,repo:prRepo,pull_number:number})).data;};
+            const search=await github.rest.search.issuesAndPullRequests({q:"author:"+username+" is:pr is:merged",sort:"updated",order:"desc",per_page:100});
+            const merged=search.data.items.filter(item=>item.pull_request&&item.user?.login?.toLowerCase()===username.toLowerCase()).map(item=>({...item,repositoryFullName:item.repository_url.replace("https://api.github.com/repos/","")}));
+            const configs={
+              "OpenGigantic/hachi":{slug:"hachi",start:"### 1. Hachi",end:"### 2. Blood",kind:"Merged upstream PR"},
+              "Vikas1024/blood":{slug:"blood",start:"### 2. Blood",end:"### 3. AI Support Quality Gate",kind:"Fork-merged PR"}
             };
-
-            // Do not advertise the one-line achievement-badge housekeeping PR as engineering work.
-            const excluded = new Set(["Vikas1024/vikas-portfolio#3"]);
-            const tableAnchor = "| Contribution | Engineering scope |";
-            const tableIndex = original.indexOf(tableAnchor);
-            if (tableIndex < 0) {
-              core.setFailed("Selected merged pull-request table not found; refusing to rewrite README.");
-              return;
-            }
-
-            let lines = original.split("\n");
-            let repairedCount = 0;
-            const genericRow = /^\| \[([^\]]+)\]\((https:\/\/github\.com\/([^/]+\/[^/]+)\/pull\/(\d+))\) \| Merged contribution in [^|]+\. \|$/;
-            for (let i = 0; i < lines.length; i++) {
-              const match = lines[i].match(genericRow);
-              if (!match) continue;
-              const [, title, url, repositoryFullName, number] = match;
-              if (excluded.has(repositoryFullName + "#" + number)) continue;
-              try {
-                const scope = await getScope(repositoryFullName, Number(number), title);
-                lines[i] = "| [" + clean(title) + "](" + url + ") | " + scope + " |";
-                repairedCount++;
-              } catch (error) {
-                core.warning("Could not enrich " + url + ": " + error.message);
+            const excluded=new Set(["Vikas1024/vikas-portfolio#3"]);
+            const bounds=(text,a,b)=>{const start=text.indexOf(a);const end=text.indexOf(b,start);return{start,end,body:text.slice(start,end)};};
+            let updated=original;
+            const events=[];
+            let repaired=0;
+            const oldHachi=bounds(updated,configs["OpenGigantic/hachi"].start,configs["OpenGigantic/hachi"].end);
+            if(oldHachi.start<0||oldHachi.end<0){core.setFailed("Hachi/Blood anchors missing");return;}
+            const cleanHachi=oldHachi.body.split("\n").filter(line=>!/https:\/\/github\.com\/Vikas1024\/blood\/pull\/\d+/.test(line)).join("\n");
+            updated=updated.slice(0,oldHachi.start)+cleanHachi+updated.slice(oldHachi.end);
+            for(const[fullName,cfg]of Object.entries(configs)){
+              const section=bounds(updated,cfg.start,cfg.end);
+              if(section.start<0||section.end<0){core.setFailed("Missing section "+cfg.slug);return;}
+              const known=new Set([...section.body.matchAll(/https:\/\/github\.com\/[^\s)]+\/pull\/\d+/g)].map(m=>m[0].replace(/[.,;]+$/,"")));
+              const relevant=merged.filter(pr=>pr.repositoryFullName===fullName&&!excluded.has(fullName+"#"+pr.number));
+              const missing=relevant.filter(pr=>!known.has(pr.html_url));
+              const rows=[];
+              for(const pr of missing){
+                const full=await fetchPR(fullName,pr.number);
+                rows.push("| ["+clean(pr.title)+"]("+pr.html_url+") | "+scopeFromBody(full.body)+" |");
+                events.push({date:full.merged_at||full.updated_at,repo:fullName,kind:cfg.kind,title:pr.title,url:pr.html_url});
+              }
+              if(rows.length){
+                const anchor=section.body.indexOf("| Contribution | Engineering scope |");
+                if(anchor<0){core.setFailed("Table missing "+cfg.slug);return;}
+                const headerEnd=section.body.indexOf("\n",section.body.indexOf("\n",anchor)+1);
+                const body=section.body.slice(0,headerEnd+1)+rows.join("\n")+"\n"+section.body.slice(headerEnd+1);
+                updated=updated.slice(0,section.start)+body+updated.slice(section.end);
               }
             }
-
-            let updated = lines.join("\n");
-            const existingUrls = new Set();
-            for (const match of updated.matchAll(/https:\/\/github\.com\/[^\s)]+\/pull\/\d+/g)) {
-              existingUrls.add(match[0].replace(/[.,;]+$/, ""));
-            }
-
-            const newMerged = prs.filter(pr => {
-              const repoName = pr.repository_url.replace("https://api.github.com/repos/", "");
-              return !existingUrls.has(pr.html_url) && !excluded.has(repoName + "#" + pr.number);
-            });
-
-            const newRows = [];
-            const newEvents = [];
-            for (const pr of newMerged) {
-              const repositoryFullName = pr.repository_url.replace("https://api.github.com/repos/", "");
-              const scope = await getScope(repositoryFullName, pr.number, pr.title);
-              newRows.push("| [" + clean(pr.title) + "](" + pr.html_url + ") | " + scope + " |");
-              newEvents.push({
-                date: pr.merged_at || pr.updated_at,
-                repo: repositoryFullName,
-                kind: "Merged PR",
-                title: pr.title,
-                url: pr.html_url
-              });
-            }
-
-            if (newRows.length) {
-              const currentTableIndex = updated.indexOf(tableAnchor);
-              const headerLineEnd = updated.indexOf("\n", updated.indexOf("\n", currentTableIndex) + 1);
-              updated = updated.slice(0, headerLineEnd + 1) + newRows.join("\n") + "\n" + updated.slice(headerLineEnd + 1);
-            }
-
-            if (newEvents.length) {
-              const startIndex = updated.indexOf(activityStart);
-              const endIndex = updated.indexOf(activityEnd, startIndex + activityStart.length);
-              const previousLines = updated.slice(startIndex + activityStart.length, endIndex)
-                .split("\n").filter(line => line.startsWith("- "));
-              const newLines = newEvents.map(event =>
-                "- **" + event.repo + "** · Merged PR — [" + clean(event.title) + "](" + event.url + ")"
-              );
-              const activityBody = "\n## Recent verified project activity\n\n" +
-                "_Updated " + new Date().toISOString().slice(0, 10) + ". Newly merged pull requests authored by Vikas1024._\n\n" +
-                newLines.concat(previousLines).slice(0, 12).join("\n") + "\n";
-              updated = updated.slice(0, startIndex) + activityStart + activityBody + updated.slice(endIndex);
-            }
-
-            if (newEvents.length) {
-              manifest.recentActivity = [
-                ...newEvents,
-                ...(manifest.recentActivity || []).filter(event => !newEvents.some(pr => pr.url === event.url))
-              ].slice(0, 8);
-
-              const hachi = manifest.projects?.find(project => project.slug === "hachi");
-              if (hachi) {
-                const known = new Set((hachi.links || []).map(link => link.href));
-                for (const event of newEvents.filter(item => item.repo === "OpenGigantic/hachi")) {
-                  if (!known.has(event.url)) {
-                    hachi.links.unshift({
-                      label: clean(event.title) + " · PR #" + event.url.split("/").pop(),
-                      href: event.url
-                    });
-                  }
-                }
+            for(const[fullName,cfg]of Object.entries(configs)){
+              const section=bounds(updated,cfg.start,cfg.end);
+              const lines=section.body.split("\n");
+              for(let i=0;i<lines.length;i++){
+                const match=lines[i].match(/^\| \[([^\]]+)\]\((https:\/\/github\.com\/([^/]+\/[^/]+)\/pull\/(\d+))\) \| Merged contribution in [^|]+\. \|$/);
+                if(!match||match[3]!==fullName)continue;
+                const full=await fetchPR(fullName,Number(match[4]));
+                lines[i]="| ["+clean(match[1])+"]("+match[2]+") | "+scopeFromBody(full.body)+" |";
+                repaired++;
               }
+              updated=updated.slice(0,section.start)+lines.join("\n")+updated.slice(section.end);
             }
-
-            if (newEvents.length || repairedCount) {
-              const replacement = dataStart + "\n" + JSON.stringify(manifest, null, 2) + "\n" + dataEnd;
-              const dataStartIndex = updated.indexOf(dataStart);
-              const dataEndIndex = updated.indexOf(dataEnd, dataStartIndex);
-              updated = updated.slice(0, dataStartIndex) + replacement + updated.slice(dataEndIndex + dataEnd.length);
-
-              if (updated !== original) {
-                await github.rest.repos.createOrUpdateFileContents({
-                  owner, repo, path: "README.md",
-                  message: "chore(profile): document merged PR engineering scope",
-                  content: Buffer.from(updated, "utf8").toString("base64"),
-                  sha: file.data.sha
-                });
-              }
+            for(const[fullName,cfg]of Object.entries(configs)){
+              const project=manifest.projects?.find(item=>item.slug===cfg.slug);
+              if(!project)continue;
+              const relevant=merged.filter(pr=>pr.repositoryFullName===fullName&&!excluded.has(fullName+"#"+pr.number));
+              project.links=relevant.map(pr=>({label:clean(pr.title)+" · PR #"+pr.number+(fullName==="Vikas1024/blood"?" (fork merge)":""),href:pr.html_url}));
+              project.status=fullName==="Vikas1024/blood"?relevant.length+" merged in personal fork · upstream acceptance tracked separately":"Merged upstream contributions";
             }
-
-            core.info("Scope repairs: " + repairedCount + "; newly merged PRs added: " + newEvents.length + ".");
+            manifest.recentActivity=[...events,...(manifest.recentActivity||[]).filter(item=>!events.some(event=>event.url===item.url))].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,12);
+            if(events.length){
+              const start=updated.indexOf(activityStart),end=updated.indexOf(activityEnd,start+activityStart.length);
+              const fresh=events.map(event=>"- **"+event.repo+"** · "+event.kind+" — ["+clean(event.title)+"]("+event.url+")");
+              const old=updated.slice(start+activityStart.length,end).split("\n").filter(line=>line.startsWith("- "));
+              const body="\n## Recent verified project activity\n\n_Updated "+new Date().toISOString().slice(0,10)+". PR entries grouped by merge repository._\n\n"+fresh.concat(old).filter((line,i,all)=>all.indexOf(line)===i).slice(0,12).join("\n")+"\n";
+              updated=updated.slice(0,start)+activityStart+body+updated.slice(end);
+            }
+            const start=updated.indexOf(dataStart),end=updated.indexOf(dataEnd,start+dataStart.length);
+            updated=updated.slice(0,start)+dataStart+"\n"+JSON.stringify(manifest,null,2)+"\n"+updated.slice(end+dataEnd.length);
+            if(updated!==original){
+              await github.rest.repos.createOrUpdateFileContents({owner,repo,path:"README.md",message:"chore(profile): track Hachi and Blood separately",content:Buffer.from(updated,"utf8").toString("base64"),sha:file.data.sha});
+            }
+            core.info("New PR events: "+events.length+"; repaired scopes: "+repaired+".");

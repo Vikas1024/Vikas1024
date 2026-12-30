@@ -307,124 +307,144 @@ Interested in product engineering environments building AI-enabled platforms, di
       "href": "https://github.com/OpenGigantic/hachi",
       "links": [
         {
-          "label": "perf(llm): pool ModelRouter clients with credential-aware eviction · PR #939",
-          "href": "https://github.com/OpenGigantic/hachi/pull/939"
-        },
-        {
-          "label": "fix(backup): back up all durable stores and unify jobs.db path · PR #933",
-          "href": "https://github.com/OpenGigantic/hachi/pull/933"
+          "label": "feat(storage): add SQLite retention pruning, WAL checkpoint, and vacuum · PR #937",
+          "href": "https://github.com/OpenGigantic/hachi/pull/937"
         },
         {
           "label": "fix(agent): recover prompt overflows and honor Retry-After · PR #935",
           "href": "https://github.com/OpenGigantic/hachi/pull/935"
         },
         {
-          "label": "feat(storage): add SQLite retention pruning, WAL checkpoint, and vacuum · PR #937",
-          "href": "https://github.com/OpenGigantic/hachi/pull/937"
+          "label": "fix(backup): back up all durable stores and unify jobs.db path · PR #933",
+          "href": "https://github.com/OpenGigantic/hachi/pull/933"
         },
         {
-          "label": "perf(gateway): wait for quiet SSE turns on the running-turns bell · PR #928",
-          "href": "https://github.com/OpenGigantic/hachi/pull/928"
-        },
-        {
-          "label": "fix(agent): harden parallel delegation and stopped status · PR #930",
-          "href": "https://github.com/OpenGigantic/hachi/pull/930"
+          "label": "perf(llm): pool ModelRouter clients with credential-aware eviction · PR #939",
+          "href": "https://github.com/OpenGigantic/hachi/pull/939"
         },
         {
           "label": "fix(gateway): wake every run waiting on a matching event · PR #924",
           "href": "https://github.com/OpenGigantic/hachi/pull/924"
         },
         {
+          "label": "fix(agent): harden parallel delegation and stopped status · PR #930",
+          "href": "https://github.com/OpenGigantic/hachi/pull/930"
+        },
+        {
+          "label": "perf(gateway): wait for quiet SSE turns on the running-turns bell · PR #928",
+          "href": "https://github.com/OpenGigantic/hachi/pull/928"
+        },
+        {
           "label": "perf(ci): run full pytest suite in parallel with bounded xdist workers · PR #900",
           "href": "https://github.com/OpenGigantic/hachi/pull/900"
-        },
-        {
-          "label": "fix(gateway): share process singletons and close SQLite connections · PR #888",
-          "href": "https://github.com/OpenGigantic/hachi/pull/888"
-        },
-        {
-          "label": "fix(gateway): close streamed sessions, coalesce retries, offload routes · PR #890",
-          "href": "https://github.com/OpenGigantic/hachi/pull/890"
-        },
-        {
-          "label": "fix(core): harden LLM streaming resilience, vision, memory, and OG RBAC · PR #893",
-          "href": "https://github.com/OpenGigantic/hachi/pull/893"
-        },
-        {
-          "label": "fix(mcp): fix SSE handshake, block tool hijacking, and guard MCP calls · PR #881",
-          "href": "https://github.com/OpenGigantic/hachi/pull/881"
         },
         {
           "label": "fix(security): redact stored secrets and pin outbound SSRF fetches · PR #879",
           "href": "https://github.com/OpenGigantic/hachi/pull/879"
         },
         {
-          "label": "fix(security): sanitize terminal env and harden shell script guard · PR #860",
-          "href": "https://github.com/OpenGigantic/hachi/pull/860"
+          "label": "fix(mcp): fix SSE handshake, block tool hijacking, and guard MCP calls · PR #881",
+          "href": "https://github.com/OpenGigantic/hachi/pull/881"
+        },
+        {
+          "label": "fix(core): harden LLM streaming resilience, vision, memory, and OG RBAC · PR #893",
+          "href": "https://github.com/OpenGigantic/hachi/pull/893"
+        },
+        {
+          "label": "fix(gateway): close streamed sessions, coalesce retries, offload routes · PR #890",
+          "href": "https://github.com/OpenGigantic/hachi/pull/890"
+        },
+        {
+          "label": "fix(gateway): share process singletons and close SQLite connections · PR #888",
+          "href": "https://github.com/OpenGigantic/hachi/pull/888"
         },
         {
           "label": "fix(security): wire RegistryApprover, AskBefore checks, and tier sync · PR #862",
           "href": "https://github.com/OpenGigantic/hachi/pull/862"
         },
         {
-          "label": "feat(qa): add metrics persistence and automated reporting · PR #175",
-          "href": "https://github.com/OpenGigantic/hachi/pull/175"
+          "label": "fix(security): sanitize terminal env and harden shell script guard · PR #860",
+          "href": "https://github.com/OpenGigantic/hachi/pull/860"
+        },
+        {
+          "label": "feat(web): show Hachi version in sidebar above operator view · PR #833",
+          "href": "https://github.com/OpenGigantic/hachi/pull/833"
+        },
+        {
+          "label": "fix(dx): validate tool args, keyless setup, daemon XML, and logs · PR #779",
+          "href": "https://github.com/OpenGigantic/hachi/pull/779"
+        },
+        {
+          "label": "fix(files): enforce per-caller ownership isolation on file routes · PR #789",
+          "href": "https://github.com/OpenGigantic/hachi/pull/789"
+        },
+        {
+          "label": "fix(files): honor files.scan_hook policy and expose scan_status · PR #824",
+          "href": "https://github.com/OpenGigantic/hachi/pull/824"
+        },
+        {
+          "label": "fix(gateway): bind approval inbox to originating session ownership · PR #781",
+          "href": "https://github.com/OpenGigantic/hachi/pull/781"
+        },
+        {
+          "label": "fix(gateway): offload blocking calls in async stream and runtime routes · PR #822",
+          "href": "https://github.com/OpenGigantic/hachi/pull/822"
+        },
+        {
+          "label": "fix(files): stream uploads through bounded spool without RAM copies · PR #791",
+          "href": "https://github.com/OpenGigantic/hachi/pull/791"
+        },
+        {
+          "label": "fix(files): make file metadata and blob lifecycle failures recoverable · PR #793",
+          "href": "https://github.com/OpenGigantic/hachi/pull/793"
+        },
+        {
+          "label": "feat: add native GitHub and GitLab integrations · PR #750",
+          "href": "https://github.com/OpenGigantic/hachi/pull/750"
+        },
+        {
+          "label": "fix(core): harden loop guards, memory locking, and resource cleanup · PR #757",
+          "href": "https://github.com/OpenGigantic/hachi/pull/757"
+        },
+        {
+          "label": "fix(security): harden gateway config, session auth, and file guards · PR #755",
+          "href": "https://github.com/OpenGigantic/hachi/pull/755"
+        },
+        {
+          "label": "fix(llm): preserve Gemini extra_content metadata on tool calls · PR #751",
+          "href": "https://github.com/OpenGigantic/hachi/pull/751"
+        },
+        {
+          "label": "docs(testing): add suite guide · PR #718",
+          "href": "https://github.com/OpenGigantic/hachi/pull/718"
+        },
+        {
+          "label": "fix(gateway): require auth token when building app · PR #721",
+          "href": "https://github.com/OpenGigantic/hachi/pull/721"
+        },
+        {
+          "label": "feat(qa): publish QA dashboard on GitHub Pages · PR #702",
+          "href": "https://github.com/OpenGigantic/hachi/pull/702"
+        },
+        {
+          "label": "test(storage): add SQLite concurrency and crash recovery coverage · PR #633",
+          "href": "https://github.com/OpenGigantic/hachi/pull/633"
+        },
+        {
+          "label": "fix(gateway): prevent session lifecycle races · PR #469",
+          "href": "https://github.com/OpenGigantic/hachi/pull/469"
+        },
+        {
+          "label": "ci: add a required quality gate for main · PR #638",
+          "href": "https://github.com/OpenGigantic/hachi/pull/638"
         },
         {
           "label": "test(qa): complete M4 audit and strengthen QA reporting · PR #201",
           "href": "https://github.com/OpenGigantic/hachi/pull/201"
         },
         {
-          "label": "Hachi version in sidebar · PR #833",
-          "href": "https://github.com/OpenGigantic/hachi/pull/833"
-        },
-        {
-          "label": "Developer experience and platform fixes · PR #779",
-          "href": "https://github.com/OpenGigantic/hachi/pull/779"
-        },
-        {
-          "label": "File ownership isolation · PR #789",
-          "href": "https://github.com/OpenGigantic/hachi/pull/789"
-        },
-        {
-          "label": "File scanning policy and status · PR #824",
-          "href": "https://github.com/OpenGigantic/hachi/pull/824"
-        },
-        {
-          "label": "Async gateway I/O offloading · PR #822",
-          "href": "https://github.com/OpenGigantic/hachi/pull/822"
-        },
-        {
-          "label": "Approval session ownership · PR #781",
-          "href": "https://github.com/OpenGigantic/hachi/pull/781"
-        },
-        {
-          "label": "Recoverable file lifecycle · PR #793",
-          "href": "https://github.com/OpenGigantic/hachi/pull/793"
-        },
-        {
-          "label": "Bounded-memory file uploads · PR #791",
-          "href": "https://github.com/OpenGigantic/hachi/pull/791"
-        },
-        {
-          "label": "GitHub/GitLab integrations · PR #750",
-          "href": "https://github.com/OpenGigantic/hachi/pull/750"
-        },
-        {
-          "label": "Execution reliability · PR #757",
-          "href": "https://github.com/OpenGigantic/hachi/pull/757"
-        },
-        {
-          "label": "Gateway security · PR #755",
-          "href": "https://github.com/OpenGigantic/hachi/pull/755"
-        },
-        {
-          "label": "Gemini tool metadata · PR #751",
-          "href": "https://github.com/OpenGigantic/hachi/pull/751"
-        },
-        {
-          "label": "Session lifecycle · PR #469",
-          "href": "https://github.com/OpenGigantic/hachi/pull/469"
+          "label": "feat(qa): add metrics persistence and automated reporting · PR #175",
+          "href": "https://github.com/OpenGigantic/hachi/pull/175"
         }
       ],
       "status": "Merged upstream contributions",
@@ -441,8 +461,24 @@ Interested in product engineering environments building AI-enabled platforms, di
       "href": "https://github.com/Vikas1024/blood",
       "links": [
         {
+          "label": "fix(tls): require serverAuth EKU on leaf certificates (WebPKI) · PR #4 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/4"
+        },
+        {
+          "label": "fix(pty): skip empty PATH segments instead of searching cwd · PR #11 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/11"
+        },
+        {
           "label": "fix(quic): replace unseeded Map with BTreeMap for server CID demux · PR #1 (fork merge)",
           "href": "https://github.com/Vikas1024/blood/pull/1"
+        },
+        {
+          "label": "fix(git): refuse symlinked refs in loose ref and packed-refs reads · PR #7 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/7"
+        },
+        {
+          "label": "fix(jwt): use BTreeSet for KeyTracker duplicate-key spill · PR #10 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/10"
         },
         {
           "label": "fix(ui): block intermediate symlinks on t=f and scope t=t marker to suffix · PR #2 (fork merge)",
@@ -453,22 +489,6 @@ Interested in product engineering environments building AI-enabled platforms, di
           "href": "https://github.com/Vikas1024/blood/pull/3"
         },
         {
-          "label": "fix(tls): require serverAuth EKU on leaf certificates (WebPKI) · PR #4 (fork merge)",
-          "href": "https://github.com/Vikas1024/blood/pull/4"
-        },
-        {
-          "label": "fix(grpc): replace unseeded Map with BTreeMap for stream call_index · PR #5 (fork merge)",
-          "href": "https://github.com/Vikas1024/blood/pull/5"
-        },
-        {
-          "label": "fix(pg): default Config.sslmode to SslMode.Require to prevent silent TLS downgrade · PR #6 (fork merge)",
-          "href": "https://github.com/Vikas1024/blood/pull/6"
-        },
-        {
-          "label": "fix(git): refuse symlinked refs in loose ref and packed-refs reads · PR #7 (fork merge)",
-          "href": "https://github.com/Vikas1024/blood/pull/7"
-        },
-        {
           "label": "fix(bterm): default clipboard_write policy to ask instead of allow · PR #8 (fork merge)",
           "href": "https://github.com/Vikas1024/blood/pull/8"
         },
@@ -477,12 +497,12 @@ Interested in product engineering environments building AI-enabled platforms, di
           "href": "https://github.com/Vikas1024/blood/pull/9"
         },
         {
-          "label": "fix(jwt): use BTreeSet for KeyTracker duplicate-key spill · PR #10 (fork merge)",
-          "href": "https://github.com/Vikas1024/blood/pull/10"
+          "label": "fix(grpc): replace unseeded Map with BTreeMap for stream call_index · PR #5 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/5"
         },
         {
-          "label": "fix(pty): skip empty PATH segments instead of searching cwd · PR #11 (fork merge)",
-          "href": "https://github.com/Vikas1024/blood/pull/11"
+          "label": "fix(pg): default Config.sslmode to SslMode.Require to prevent silent TLS downgrade · PR #6 (fork merge)",
+          "href": "https://github.com/Vikas1024/blood/pull/6"
         }
       ],
       "status": "11 merged in personal fork · upstream acceptance tracked separately",
@@ -700,4 +720,4 @@ Interested in product engineering environments building AI-enabled platforms, di
   "careerSpan": "June 2015 – Present",
   "careerSummary": "From mission-critical aerospace and defence systems to enterprise SaaS, supply-chain platforms, logistics, and AI-enabled products, my career has centred on making complex systems dependable."
 }
-PORTFOLIO_DATA:END -->
+

@@ -62,20 +62,20 @@ Supporting evidence from technical evaluations. These are separate from the flag
 <!-- DAILY_ACTIVITY:START -->
 ## Recent verified project activity
 
-_Updated 2026-12-29. Newly merged pull requests authored by Vikas1024._
+_Updated 2026-12-31. PR entries grouped by merge repository._
 
+- **OpenGigantic/hachi** · Merged upstream PR — [fix(web): return 404 for missing gateway API subpaths](https://github.com/OpenGigantic/hachi/pull/1124)
+- **OpenGigantic/hachi** · Merged upstream PR — [fix(skills): stage .ogpack installs and serialize metadata with tomlkit](https://github.com/OpenGigantic/hachi/pull/1120)
+- **OpenGigantic/hachi** · Merged upstream PR — [feat(eval): capture tool calls, tokens, and cost in replay](https://github.com/OpenGigantic/hachi/pull/1118)
+- **OpenGigantic/hachi** · Merged upstream PR — [perf(memory): add incremental MemoryIndex refresh and clean graph recall](https://github.com/OpenGigantic/hachi/pull/1116)
+- **OpenGigantic/hachi** · Merged upstream PR — [feat(obs): wire OTel metrics, GenAI SemConv, and feature spend](https://github.com/OpenGigantic/hachi/pull/1114)
+- **OpenGigantic/hachi** · Merged upstream PR — [feat(sdk): expand public exports and fix major-version semver check](https://github.com/OpenGigantic/hachi/pull/1126)
 - **OpenGigantic/hachi** · Merged PR — [feat(storage): add SQLite retention pruning, WAL checkpoint, and vacuum](https://github.com/OpenGigantic/hachi/pull/937)
 - **OpenGigantic/hachi** · Merged PR — [fix(agent): recover prompt overflows and honor Retry-After](https://github.com/OpenGigantic/hachi/pull/935)
 - **OpenGigantic/hachi** · Merged PR — [fix(backup): back up all durable stores and unify jobs.db path](https://github.com/OpenGigantic/hachi/pull/933)
 - **OpenGigantic/hachi** · Merged PR — [perf(llm): pool ModelRouter clients with credential-aware eviction](https://github.com/OpenGigantic/hachi/pull/939)
 - **Vikas1024/blood** · Merged PR — [fix(tls): require serverAuth EKU on leaf certificates (WebPKI)](https://github.com/Vikas1024/blood/pull/4)
 - **Vikas1024/blood** · Merged PR — [fix(pty): skip empty PATH segments instead of searching cwd](https://github.com/Vikas1024/blood/pull/11)
-- **Vikas1024/blood** · Merged PR — [fix(quic): replace unseeded Map with BTreeMap for server CID demux](https://github.com/Vikas1024/blood/pull/1)
-- **Vikas1024/blood** · Merged PR — [fix(git): refuse symlinked refs in loose ref and packed-refs reads](https://github.com/Vikas1024/blood/pull/7)
-- **Vikas1024/blood** · Merged PR — [fix(jwt): use BTreeSet for KeyTracker duplicate-key spill](https://github.com/Vikas1024/blood/pull/10)
-- **Vikas1024/blood** · Merged PR — [fix(ui): block intermediate symlinks on t=f and scope t=t marker to suffix](https://github.com/Vikas1024/blood/pull/2)
-- **Vikas1024/blood** · Merged PR — [fix(tls): reject multi-label public-suffix wildcard SANs](https://github.com/Vikas1024/blood/pull/3)
-- **Vikas1024/blood** · Merged PR — [fix(bterm): default clipboard_write policy to ask instead of allow](https://github.com/Vikas1024/blood/pull/8)
 <!-- DAILY_ACTIVITY:END -->
 
 ## Experience & education
@@ -286,6 +286,30 @@ _Updated 2026-12-29. Newly merged pull requests authored by Vikas1024._
         {
           "label": "feat(qa): add metrics persistence and automated reporting · PR #175",
           "href": "https://github.com/OpenGigantic/hachi/pull/175"
+        },
+        {
+          "label": "fix(web): return 404 for missing gateway API subpaths · PR #1124",
+          "href": "https://github.com/OpenGigantic/hachi/pull/1124"
+        },
+        {
+          "label": "fix(skills): stage .ogpack installs and serialize metadata with tomlkit · PR #1120",
+          "href": "https://github.com/OpenGigantic/hachi/pull/1120"
+        },
+        {
+          "label": "feat(eval): capture tool calls, tokens, and cost in replay · PR #1118",
+          "href": "https://github.com/OpenGigantic/hachi/pull/1118"
+        },
+        {
+          "label": "perf(memory): add incremental MemoryIndex refresh and clean graph recall · PR #1116",
+          "href": "https://github.com/OpenGigantic/hachi/pull/1116"
+        },
+        {
+          "label": "feat(obs): wire OTel metrics, GenAI SemConv, and feature spend · PR #1114",
+          "href": "https://github.com/OpenGigantic/hachi/pull/1114"
+        },
+        {
+          "label": "feat(sdk): expand public exports and fix major-version semver check · PR #1126",
+          "href": "https://github.com/OpenGigantic/hachi/pull/1126"
         }
       ],
       "status": "Merged upstream contributions",
@@ -447,6 +471,54 @@ _Updated 2026-12-29. Newly merged pull requests authored by Vikas1024._
   ],
   "recentActivity": [
     {
+      "date": "2026-12-30T23:21:08Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged upstream PR",
+      "title": "fix(web): return 404 for missing gateway API subpaths",
+      "url": "https://github.com/OpenGigantic/hachi/pull/1124",
+      "summary": "pytest on the four routing and middleware test files: 159 passed.; ruff check, mypy strict gate, lint-imports, check_prose, check_docstrings, check_bug_bank, check_standard (python and frontend), and frontend typecheck passed.; x Tests added or updated and verified failing before the fix"
+    },
+    {
+      "date": "2026-12-30T23:08:25Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged upstream PR",
+      "title": "fix(skills): stage .ogpack installs and serialize metadata with tomlkit",
+      "url": "https://github.com/OpenGigantic/hachi/pull/1120",
+      "summary": "Stages `.ogpack` files in a temporary sibling directory in `install_ogpack_from_dir()` and verifies `sha256s` before moving them into `skills/packs/<id>/`, so a failed integrity check leaves no unverified `.og` files behind (`BB-1515`).; Serializes `.installed.toml` in `_write_installed_meta()` with `tomlkit` instead of f-strings, so quotes, backslashes, and newlines in pack metadata produce valid TOML (`BB-1515`).; Merged `main` into the branch and dropped `PackGovernancePolicy` and `PackPolicyDecision`, its exports, its `mypy-strict-gate.ini` entry, and its tests, because the class had no production callers."
+    },
+    {
+      "date": "2026-12-30T22:53:55Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged upstream PR",
+      "title": "feat(eval): capture tool calls, tokens, and cost in replay",
+      "url": "https://github.com/OpenGigantic/hachi/pull/1118",
+      "summary": "Extended `TurnTrajectory` in `src/hachi/core/eval/runner.py` with `ToolCallRecord` (`tool_events`), `latency_ms`, `input_tokens`, `output_tokens`, and `cache_read_tokens`, and added `tool_not_called`, `tool_arg_contains`, and `max_latency_ms` assertions.; Updated `make_replay_turn_fn` in `src/hachi/core/eval/replay.py` to capture tool arguments, tool and turn latency, token usage, and `CostTracker` spend, and to shut down the loop worker pool in `finally`.; Updated exports and docstrings in `src/hachi/core/eval/__init__.py` and `src/hachi/core/eval/replay.py`, and added the eval modules to `mypy-strict-gate.ini`."
+    },
+    {
+      "date": "2026-12-30T22:53:45Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged upstream PR",
+      "title": "perf(memory): add incremental MemoryIndex refresh and clean graph recall",
+      "url": "https://github.com/OpenGigantic/hachi/pull/1116",
+      "summary": "Added `src/hachi/core/memory/_incremental.py` (strictly typed and gated in `mypy-strict-gate.ini`) and updated `MemoryIndex.refresh(force=False)` to track per-file `mtime_ns`, byte size, and `valid_until` presence in `mem_files`. Unchanged `.og` files skip disk reads, parsing, and FTS5 rewrites, and `refreshed_at` advances only when files changed.; Updated `build_graph_recall_section()` in `src/hachi/core/memory/_graph_recall.py` to tokenize on word boundaries in any script, strip English stopwords and short tokens (< 3 chars), and return `\"\"` instead of injecting 5 arbitrary recent nodes when nothing matches.; Wired `MemoryGardener` into `run_storage_maintenance()` (`src/hachi/core/runtime/maintenance.py`) so `pending_diffs.json` is kept fresh and surfaced `gardener_auto_applied` and `gardener_pending_review` on `MaintenanceReport`."
+    },
+    {
+      "date": "2026-12-30T22:53:35Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged upstream PR",
+      "title": "feat(obs): wire OTel metrics, GenAI SemConv, and feature spend",
+      "url": "https://github.com/OpenGigantic/hachi/pull/1114",
+      "summary": "Added `src/hachi/core/obs/instrumentation.py` (strictly typed and gated in `mypy-strict-gate.ini`) with zero-overhead wrappers for LLM calls, tool calls, permission checks, delegated sub-agents, memory recall, token/cache/cost metrics, and the `hachi.jobs.queue_depth` gauge.; Added OTel GenAI Semantic Convention attribute keys (`gen_ai.*`) to `src/hachi/core/obs/spans.py` while keeping legacy `llm_*` span attributes intact.; Wired `ObservabilitySink` to route event enrichment through `TelemetryEnvelope` (`from_runtime_event`), enforcing the PII deny list."
+    },
+    {
+      "date": "2026-12-30T22:50:52Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged upstream PR",
+      "title": "feat(sdk): expand public exports and fix major-version semver check",
+      "url": "https://github.com/OpenGigantic/hachi/pull/1126",
+      "summary": "Export `BootDeps`, `ToolRegistrar`, `HachiError`, `SDKVersionError`, `GatewayClient`, `GatewayError`, `RuntimeEvent`, `StreamQuery`, and `stream_events` from `hachi.sdk` (`__all__`) without loading tool or channel modules at import time (BB-168), and bump `SDK_VERSION` to `0.2.0`.; Fix `hachi.sdk.is_compatible()` to enforce equal major versions (`current 0 == required 0 and current 1: >= required 1: `), support an optional `current_sdk_version` keyword argument for deterministic checks, and validate `MAJOR.MINOR .PATCH ` format by raising `SDKVersionError` (a `HachiError` and `ValueError` subclass).; Record `BB-1514` in `docs/bug-bank.md` and add failing-first regression tests in `tests/test_sdk_completeness.py`."
+    },
+    {
       "date": "2026-12-29T18:20:10Z",
       "repo": "OpenGigantic/hachi",
       "kind": "Merged PR",
@@ -487,48 +559,6 @@ _Updated 2026-12-29. Newly merged pull requests authored by Vikas1024._
       "kind": "Fork-merged PR",
       "title": "fix(pty): skip empty PATH segments instead of searching cwd",
       "url": "https://github.com/Vikas1024/blood/pull/11"
-    },
-    {
-      "date": "2026-12-29T16:00:50Z",
-      "repo": "Vikas1024/blood",
-      "kind": "Fork-merged PR",
-      "title": "fix(quic): replace unseeded Map with BTreeMap for server CID demux",
-      "url": "https://github.com/Vikas1024/blood/pull/1"
-    },
-    {
-      "date": "2026-12-29T16:00:08Z",
-      "repo": "Vikas1024/blood",
-      "kind": "Fork-merged PR",
-      "title": "fix(git): refuse symlinked refs in loose ref and packed-refs reads",
-      "url": "https://github.com/Vikas1024/blood/pull/7"
-    },
-    {
-      "date": "2026-12-29T15:56:43Z",
-      "repo": "Vikas1024/blood",
-      "kind": "Fork-merged PR",
-      "title": "fix(jwt): use BTreeSet for KeyTracker duplicate-key spill",
-      "url": "https://github.com/Vikas1024/blood/pull/10"
-    },
-    {
-      "date": "2026-12-29T15:56:21Z",
-      "repo": "Vikas1024/blood",
-      "kind": "Fork-merged PR",
-      "title": "fix(ui): block intermediate symlinks on t=f and scope t=t marker to suffix",
-      "url": "https://github.com/Vikas1024/blood/pull/2"
-    },
-    {
-      "date": "2026-12-29T15:54:50Z",
-      "repo": "Vikas1024/blood",
-      "kind": "Fork-merged PR",
-      "title": "fix(tls): reject multi-label public-suffix wildcard SANs",
-      "url": "https://github.com/Vikas1024/blood/pull/3"
-    },
-    {
-      "date": "2026-12-29T15:54:35Z",
-      "repo": "Vikas1024/blood",
-      "kind": "Fork-merged PR",
-      "title": "fix(bterm): default clipboard_write policy to ask instead of allow",
-      "url": "https://github.com/Vikas1024/blood/pull/8"
     }
   ],
   "experienceHighlights": [
@@ -566,4 +596,4 @@ _Updated 2026-12-29. Newly merged pull requests authored by Vikas1024._
   "careerSpan": "June 2015 – Present",
   "careerSummary": "From mission-critical aerospace and defence systems to enterprise SaaS, supply-chain platforms, logistics, and AI-enabled products, my career has centred on making complex systems dependable."
 }
-PORTFOLIO_DATA:END -->
+

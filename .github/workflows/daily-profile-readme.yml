@@ -139,3 +139,4 @@ jobs:
               core.info("No new merged PRs. README is already current.");
             }
             core.info("New PR events: " + events.length + ".");
+# README marker contract: keep PORTFOLIO_DATA and DAILY_ACTIVITY start/end markers intact.

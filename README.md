@@ -76,7 +76,7 @@ _Updated 2026-12-29. Newly merged pull requests authored by Vikas1024._
 - **Vikas1024/blood** · Merged PR — [fix(ui): block intermediate symlinks on t=f and scope t=t marker to suffix](https://github.com/Vikas1024/blood/pull/2)
 - **Vikas1024/blood** · Merged PR — [fix(tls): reject multi-label public-suffix wildcard SANs](https://github.com/Vikas1024/blood/pull/3)
 - **Vikas1024/blood** · Merged PR — [fix(bterm): default clipboard_write policy to ask instead of allow](https://github.com/Vikas1024/blood/pull/8)
-<!-- DAILY_ACTIVITY:END
+<!-- DAILY_ACTIVITY:END -->
 
 ## Experience & education
 

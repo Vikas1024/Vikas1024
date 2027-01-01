@@ -48,6 +48,17 @@ A focused set of projects showing engineering depth across open-source contribut
 
 See the [Hachi contribution history](https://github.com/OpenGigantic/hachi/pulls?q=is%3Apr+author%3AVikas1024) · [Blood fork PRs](https://github.com/Vikas1024/blood/pulls).
 
+### Blood — upstream security advisories
+
+Reported security vulnerabilities accepted by the Blood maintainers. These are tracked separately from the 11 pull requests merged into my personal fork.
+
+- [GHSA-7qv5-jpmr-g9fp](https://github.com/anomalyco/blood/security/advisories/GHSA-7qv5-jpmr-g9fp)
+- [GHSA-v4h7-698w-4cjg](https://github.com/anomalyco/blood/security/advisories/GHSA-v4h7-698w-4cjg)
+- [GHSA-rm38-fhmf-3vqg](https://github.com/anomalyco/blood/security/advisories/GHSA-rm38-fhmf-3vqg)
+- [GHSA-jpqr-4mjq-xf7r](https://github.com/anomalyco/blood/security/advisories/GHSA-jpqr-4mjq-xf7r)
+- [GHSA-g8fj-h9pw-wf75](https://github.com/anomalyco/blood/security/advisories/GHSA-g8fj-h9pw-wf75)
+
+
 ## Interview projects & technical assessments
 
 Supporting evidence from technical evaluations. These are separate from the flagship projects above.
@@ -337,7 +348,7 @@ _Updated 2027-01-01. PR entries grouped by merge repository._
       "slug": "blood",
       "name": "Blood — Systems Programming & Security",
       "category": "Systems programming · secure language engineering · open-source contributions",
-      "description": "Security-focused engineering contributions to Blood across TLS/X.509 validation, QUIC and gRPC data structures, PostgreSQL TLS defaults, Git reference handling, terminal/PTY security, JWT verification, and OS credential handling. The 11 listed PRs are merged into the author's fork; upstream acceptance is tracked separately.",
+      "description": "Security-focused engineering contributions to Blood across TLS/X.509 validation, QUIC and gRPC data structures, PostgreSQL TLS defaults, Git reference handling, terminal/PTY security, JWT verification, and OS credential handling. Includes five upstream security advisories accepted by maintainers, tracked separately from 11 PRs merged into the author's personal fork.",
       "stack": "Blood · C · TLS/X.509 · QUIC · gRPC · JWT · PostgreSQL · Git · POSIX · macOS · regression testing",
       "href": "https://github.com/Vikas1024/blood",
       "links": [
@@ -386,9 +397,36 @@ _Updated 2027-01-01. PR entries grouped by merge repository._
           "href": "https://github.com/Vikas1024/blood/pull/6"
         }
       ],
-      "status": "11 merged in personal fork · upstream acceptance tracked separately",
+      "status": "5 upstream security advisories accepted · 11 PRs merged in personal fork",
       "maturity": "Open-source systems/security contribution",
-      "featured": true
+      "featured": true,
+      "securityAdvisories": [
+        {
+          "id": "GHSA-7qv5-jpmr-g9fp",
+          "url": "https://github.com/anomalyco/blood/security/advisories/GHSA-7qv5-jpmr-g9fp",
+          "status": "Upstream advisory"
+        },
+        {
+          "id": "GHSA-v4h7-698w-4cjg",
+          "url": "https://github.com/anomalyco/blood/security/advisories/GHSA-v4h7-698w-4cjg",
+          "status": "Upstream advisory"
+        },
+        {
+          "id": "GHSA-rm38-fhmf-3vqg",
+          "url": "https://github.com/anomalyco/blood/security/advisories/GHSA-rm38-fhmf-3vqg",
+          "status": "Upstream advisory"
+        },
+        {
+          "id": "GHSA-jpqr-4mjq-xf7r",
+          "url": "https://github.com/anomalyco/blood/security/advisories/GHSA-jpqr-4mjq-xf7r",
+          "status": "Upstream advisory"
+        },
+        {
+          "id": "GHSA-g8fj-h9pw-wf75",
+          "url": "https://github.com/anomalyco/blood/security/advisories/GHSA-g8fj-h9pw-wf75",
+          "status": "Upstream advisory"
+        }
+      ]
     },
     {
       "number": "03",

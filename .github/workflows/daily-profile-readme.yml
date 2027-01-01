@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   pull-requests: read
+  security-events: read
 
 concurrency:
   group: daily-profile-readme
@@ -153,7 +154,7 @@ jobs:
             const advisories = (response.data || []).filter(a =>
               a.ghsa_id && a.published_at && (a.credits || []).some(c =>
                 c.user?.login?.toLowerCase() === username.toLowerCase() &&
-                (!c.type || c.type.toLowerCase() === "reporter")
+                (!c.type || c.type.toLowerCase() === "finder" || c.type.toLowerCase() === "reporter")
               )
             ).map(a => ({
               id: a.ghsa_id,
@@ -185,7 +186,13 @@ jobs:
             project.securityAdvisories = advisories;
             project.status = advisories.length + " published upstream security advisories credited · 11 PRs merged in personal fork";
             const withSection = original.slice(0, sectionStart) + section + original.slice(sectionEnd);
-            const updated = withSection.slice(0, jsonStart) + JSON.stringify(manifest, null, 2) + "\n" + withSection.slice(jsonEnd + endMarker.length);
+            const refreshedJsonStart = withSection.indexOf("\n", withSection.indexOf(startMarker)) + 1;
+            const refreshedJsonEnd = withSection.indexOf(endMarker, refreshedJsonStart);
+            if (refreshedJsonStart < 1 || refreshedJsonEnd < refreshedJsonStart) {
+              throw new Error("Portfolio data markers became invalid after advisory section update");
+            }
+            const updated = withSection.slice(0, refreshedJsonStart) + JSON.stringify(manifest, null, 2) + "\n" +
+              withSection.slice(refreshedJsonEnd);
             if (updated !== original) {
               await github.rest.repos.createOrUpdateFileContents({
                 owner, repo, path: "README.md", message: "chore(profile): sync published Blood security advisories",

@@ -200,3 +200,4 @@ jobs:
               });
             }
             core.info("Published Blood advisories credited to " + username + ": " + advisories.length);
+# Advisory sync validation checkpoint.

@@ -48,16 +48,11 @@ A focused set of projects showing engineering depth across open-source contribut
 
 See the [Hachi contribution history](https://github.com/OpenGigantic/hachi/pulls?q=is%3Apr+author%3AVikas1024) · [Blood fork PRs](https://github.com/Vikas1024/blood/pulls).
 
-### Blood — upstream security advisories
+### Blood — published upstream security advisories
 
-Reported security vulnerabilities accepted by the Blood maintainers. These are tracked separately from the 11 pull requests merged into my personal fork.
+Security vulnerabilities publicly disclosed by Blood maintainers and credited to me as a reporter. Pending/private reports are excluded until publication.
 
-- [GHSA-7qv5-jpmr-g9fp](https://github.com/anomalyco/blood/security/advisories/GHSA-7qv5-jpmr-g9fp) — One-line summary pending direct advisory verification.
-- [GHSA-v4h7-698w-4cjg](https://github.com/anomalyco/blood/security/advisories/GHSA-v4h7-698w-4cjg) — One-line summary pending direct advisory verification.
-- [GHSA-rm38-fhmf-3vqg](https://github.com/anomalyco/blood/security/advisories/GHSA-rm38-fhmf-3vqg) — One-line summary pending direct advisory verification.
-- [GHSA-jpqr-4mjq-xf7r](https://github.com/anomalyco/blood/security/advisories/GHSA-jpqr-4mjq-xf7r) — One-line summary pending direct advisory verification.
-- [GHSA-g8fj-h9pw-wf75](https://github.com/anomalyco/blood/security/advisories/GHSA-g8fj-h9pw-wf75) — Unseeded Map/Set lookups in gRPC stream handling and JWT key tracking could enable algorithmic-complexity CPU exhaustion (CWE-407).
-
+- [GHSA-g8fj-h9pw-wf75](https://github.com/anomalyco/blood/security/advisories/GHSA-g8fj-h9pw-wf75) — Unseeded hash-based lookups for untrusted gRPC stream IDs and JWT JSON keys could enable algorithmic-complexity CPU exhaustion (CWE-407); fixed in Blood 0.0.29.
 
 ## Interview projects & technical assessments
 
@@ -397,34 +392,18 @@ _Updated 2027-01-01. PR entries grouped by merge repository._
           "href": "https://github.com/Vikas1024/blood/pull/6"
         }
       ],
-      "status": "5 upstream security advisories accepted · 11 PRs merged in personal fork",
+      "status": "1 published upstream security advisory credited · 11 PRs merged in personal fork",
       "maturity": "Open-source systems/security contribution",
       "featured": true,
       "securityAdvisories": [
         {
-          "id": "GHSA-7qv5-jpmr-g9fp",
-          "url": "https://github.com/anomalyco/blood/security/advisories/GHSA-7qv5-jpmr-g9fp",
-          "status": "Upstream advisory"
-        },
-        {
-          "id": "GHSA-v4h7-698w-4cjg",
-          "url": "https://github.com/anomalyco/blood/security/advisories/GHSA-v4h7-698w-4cjg",
-          "status": "Upstream advisory"
-        },
-        {
-          "id": "GHSA-rm38-fhmf-3vqg",
-          "url": "https://github.com/anomalyco/blood/security/advisories/GHSA-rm38-fhmf-3vqg",
-          "status": "Upstream advisory"
-        },
-        {
-          "id": "GHSA-jpqr-4mjq-xf7r",
-          "url": "https://github.com/anomalyco/blood/security/advisories/GHSA-jpqr-4mjq-xf7r",
-          "status": "Upstream advisory"
-        },
-        {
           "id": "GHSA-g8fj-h9pw-wf75",
+          "title": "pkg/grpc and pkg/jwt index untrusted stream IDs and JSON keys in unseeded Map/Set",
+          "summary": "Unseeded hash-based lookups for untrusted gRPC stream IDs and JWT JSON keys could enable algorithmic-complexity CPU exhaustion (CWE-407); fixed in Blood 0.0.29.",
           "url": "https://github.com/anomalyco/blood/security/advisories/GHSA-g8fj-h9pw-wf75",
-          "status": "Upstream advisory"
+          "publishedAt": "2026-12-31",
+          "severity": "moderate",
+          "reporter": "Vikas1024"
         }
       ]
     },

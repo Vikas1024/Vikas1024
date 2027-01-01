@@ -153,8 +153,8 @@ jobs:
             });
             const advisories = (response.data || []).filter(a =>
               a.ghsa_id && a.published_at && (a.credits || []).some(c =>
-                c.user?.login?.toLowerCase() === username.toLowerCase() &&
-                (!c.type || c.type.toLowerCase() === "finder" || c.type.toLowerCase() === "reporter")
+                c.login?.toLowerCase() === username.toLowerCase() &&
+                c.type?.toLowerCase() === "reporter"
               )
             ).map(a => ({
               id: a.ghsa_id,

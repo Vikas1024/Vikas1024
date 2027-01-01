@@ -616,4 +616,4 @@ _Updated 2027-01-01. PR entries grouped by merge repository._
   "careerSpan": "June 2015 – Present",
   "careerSummary": "From mission-critical aerospace and defence systems to enterprise SaaS, supply-chain platforms, logistics, and AI-enabled products, my career has centred on making complex systems dependable."
 }
-
+<!-- PORTFOLIO_DATA:END -->

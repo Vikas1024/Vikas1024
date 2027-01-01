@@ -52,7 +52,7 @@ See the [Hachi contribution history](https://github.com/OpenGigantic/hachi/pulls
 
 Security vulnerabilities publicly disclosed by Blood maintainers and credited to me as a reporter. Pending/private reports are excluded until publication.
 
-- [GHSA-g8fj-h9pw-wf75](https://github.com/anomalyco/blood/security/advisories/GHSA-g8fj-h9pw-wf75) — Unseeded hash-based lookups for untrusted gRPC stream IDs and JWT JSON keys could enable algorithmic-complexity CPU exhaustion (CWE-407); fixed in Blood 0.0.29.
+_No publicly published advisories currently found._
 
 ## Interview projects & technical assessments
 
@@ -104,6 +104,11 @@ _Updated 2027-01-01. PR entries grouped by merge repository._
 
 <!-- PORTFOLIO_DATA:START
 {
+  "schemaVersion": 1,
+  "profile": {
+    "name": "Vikas Bhat",
+    "headline": "Senior QA Lead | QA Architect | AI Quality Engineering",
+    "summary": "I lead quality engineering across enterprise platforms, {
   "schemaVersion": 1,
   "profile": {
     "name": "Vikas Bhat",
@@ -392,20 +397,10 @@ _Updated 2027-01-01. PR entries grouped by merge repository._
           "href": "https://github.com/Vikas1024/blood/pull/6"
         }
       ],
-      "status": "1 published upstream security advisory credited · 11 PRs merged in personal fork",
+      "status": "0 published upstream security advisories credited · 11 PRs merged in personal fork",
       "maturity": "Open-source systems/security contribution",
       "featured": true,
-      "securityAdvisories": [
-        {
-          "id": "GHSA-g8fj-h9pw-wf75",
-          "title": "pkg/grpc and pkg/jwt index untrusted stream IDs and JSON keys in unseeded Map/Set",
-          "summary": "Unseeded hash-based lookups for untrusted gRPC stream IDs and JWT JSON keys could enable algorithmic-complexity CPU exhaustion (CWE-407); fixed in Blood 0.0.29.",
-          "url": "https://github.com/anomalyco/blood/security/advisories/GHSA-g8fj-h9pw-wf75",
-          "publishedAt": "2026-12-31",
-          "severity": "moderate",
-          "reporter": "Vikas1024"
-        }
-      ]
+      "securityAdvisories": []
     },
     {
       "number": "03",
@@ -633,4 +628,3 @@ _Updated 2027-01-01. PR entries grouped by merge repository._
   "careerSpan": "June 2015 – Present",
   "careerSummary": "From mission-critical aerospace and defence systems to enterprise SaaS, supply-chain platforms, logistics, and AI-enabled products, my career has centred on making complex systems dependable."
 }
-<!-- PORTFOLIO_DATA:END -->

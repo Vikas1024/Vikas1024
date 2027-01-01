@@ -32,7 +32,7 @@ jobs:
             const file = await github.rest.repos.getContent({ owner, repo, path: "README.md" });
             const original = Buffer.from(file.data.content, "base64").toString("utf8");
             const dataStart = "<!-- PORTFOLIO_DATA:START";
-            const dataEnd = "PORTFOLIO_DATA:END -->";
+            const dataEnd = "<!-- PORTFOLIO_DATA:END -->";
             const activityStart = "<!-- DAILY_ACTIVITY:START -->";
             const activityEnd = "<!-- DAILY_ACTIVITY:END -->";
             for (const marker of [dataStart, dataEnd, activityStart, activityEnd]) {

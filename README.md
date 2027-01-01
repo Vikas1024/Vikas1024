@@ -52,7 +52,8 @@ See the [Hachi contribution history](https://github.com/OpenGigantic/hachi/pulls
 
 Security vulnerabilities publicly disclosed by Blood maintainers and credited to me as a reporter. Pending/private reports are excluded until publication.
 
-_No publicly published advisories currently found._
+- [GHSA-g8fj-h9pw-wf75](https://github.com/anomalyco/blood/security/advisories/GHSA-g8fj-h9pw-wf75) — pkg/grpc and pkg/jwt index untrusted stream IDs and JSON keys in unseeded Map/Set (medium).
+- [GHSA-v33x-2cfc-g365](https://github.com/anomalyco/blood/security/advisories/GHSA-v33x-2cfc-g365) — pkg/quic indexes peer-chosen connection IDs in an unseeded std.Map (low).
 
 ## Interview projects & technical assessments
 
@@ -392,10 +393,29 @@ _Updated 2027-01-01. PR entries grouped by merge repository._
           "href": "https://github.com/Vikas1024/blood/pull/6"
         }
       ],
-      "status": "0 published upstream security advisories credited · 11 PRs merged in personal fork",
+      "status": "2 published upstream security advisories credited · 11 PRs merged in personal fork",
       "maturity": "Open-source systems/security contribution",
       "featured": true,
-      "securityAdvisories": []
+      "securityAdvisories": [
+        {
+          "id": "GHSA-g8fj-h9pw-wf75",
+          "title": "pkg/grpc and pkg/jwt index untrusted stream IDs and JSON keys in unseeded Map/Set",
+          "summary": "pkg/grpc and pkg/jwt index untrusted stream IDs and JSON keys in unseeded Map/Set",
+          "url": "https://github.com/anomalyco/blood/security/advisories/GHSA-g8fj-h9pw-wf75",
+          "publishedAt": "2026-12-31T21:08:06Z",
+          "severity": "medium",
+          "reporter": "Vikas1024"
+        },
+        {
+          "id": "GHSA-v33x-2cfc-g365",
+          "title": "pkg/quic indexes peer-chosen connection IDs in an unseeded std.Map",
+          "summary": "pkg/quic indexes peer-chosen connection IDs in an unseeded std.Map",
+          "url": "https://github.com/anomalyco/blood/security/advisories/GHSA-v33x-2cfc-g365",
+          "publishedAt": "2026-12-31T21:08:02Z",
+          "severity": "low",
+          "reporter": "Vikas1024"
+        }
+      ]
     },
     {
       "number": "03",

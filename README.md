@@ -62,8 +62,12 @@ Supporting evidence from technical evaluations. These are separate from the flag
 <!-- DAILY_ACTIVITY:START -->
 ## Recent verified project activity
 
-_Updated 2026-12-31. PR entries grouped by merge repository._
+_Updated 2027-01-01. PR entries grouped by merge repository._
 
+- **OpenGigantic/hachi** · Merged upstream PR — [fix(security): cap container sandbox stdout and stderr at 64 KiB](https://github.com/OpenGigantic/hachi/pull/1143)
+- **OpenGigantic/hachi** · Merged upstream PR — [perf(web): split React and TanStack Router into vendor chunks](https://github.com/OpenGigantic/hachi/pull/1149)
+- **OpenGigantic/hachi** · Merged upstream PR — [feat(og): wire top_k and qualified_id into search_skills and CLI](https://github.com/OpenGigantic/hachi/pull/1145)
+- **OpenGigantic/hachi** · Merged upstream PR — [perf(ci): shard PR pytest suite across 4 runners and merge coverage](https://github.com/OpenGigantic/hachi/pull/1151)
 - **OpenGigantic/hachi** · Merged upstream PR — [fix(web): return 404 for missing gateway API subpaths](https://github.com/OpenGigantic/hachi/pull/1124)
 - **OpenGigantic/hachi** · Merged upstream PR — [fix(skills): stage .ogpack installs and serialize metadata with tomlkit](https://github.com/OpenGigantic/hachi/pull/1120)
 - **OpenGigantic/hachi** · Merged upstream PR — [feat(eval): capture tool calls, tokens, and cost in replay](https://github.com/OpenGigantic/hachi/pull/1118)
@@ -72,10 +76,6 @@ _Updated 2026-12-31. PR entries grouped by merge repository._
 - **OpenGigantic/hachi** · Merged upstream PR — [feat(sdk): expand public exports and fix major-version semver check](https://github.com/OpenGigantic/hachi/pull/1126)
 - **OpenGigantic/hachi** · Merged PR — [feat(storage): add SQLite retention pruning, WAL checkpoint, and vacuum](https://github.com/OpenGigantic/hachi/pull/937)
 - **OpenGigantic/hachi** · Merged PR — [fix(agent): recover prompt overflows and honor Retry-After](https://github.com/OpenGigantic/hachi/pull/935)
-- **OpenGigantic/hachi** · Merged PR — [fix(backup): back up all durable stores and unify jobs.db path](https://github.com/OpenGigantic/hachi/pull/933)
-- **OpenGigantic/hachi** · Merged PR — [perf(llm): pool ModelRouter clients with credential-aware eviction](https://github.com/OpenGigantic/hachi/pull/939)
-- **Vikas1024/blood** · Merged PR — [fix(tls): require serverAuth EKU on leaf certificates (WebPKI)](https://github.com/Vikas1024/blood/pull/4)
-- **Vikas1024/blood** · Merged PR — [fix(pty): skip empty PATH segments instead of searching cwd](https://github.com/Vikas1024/blood/pull/11)
 <!-- DAILY_ACTIVITY:END -->
 
 ## Experience & education
@@ -310,6 +310,22 @@ _Updated 2026-12-31. PR entries grouped by merge repository._
         {
           "label": "feat(sdk): expand public exports and fix major-version semver check · PR #1126",
           "href": "https://github.com/OpenGigantic/hachi/pull/1126"
+        },
+        {
+          "label": "fix(security): cap container sandbox stdout and stderr at 64 KiB · PR #1143",
+          "href": "https://github.com/OpenGigantic/hachi/pull/1143"
+        },
+        {
+          "label": "perf(web): split React and TanStack Router into vendor chunks · PR #1149",
+          "href": "https://github.com/OpenGigantic/hachi/pull/1149"
+        },
+        {
+          "label": "feat(og): wire top_k and qualified_id into search_skills and CLI · PR #1145",
+          "href": "https://github.com/OpenGigantic/hachi/pull/1145"
+        },
+        {
+          "label": "perf(ci): shard PR pytest suite across 4 runners and merge coverage · PR #1151",
+          "href": "https://github.com/OpenGigantic/hachi/pull/1151"
         }
       ],
       "status": "Merged upstream contributions",
@@ -471,6 +487,38 @@ _Updated 2026-12-31. PR entries grouped by merge repository._
   ],
   "recentActivity": [
     {
+      "date": "2026-12-31T22:50:27Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged upstream PR",
+      "title": "fix(security): cap container sandbox stdout and stderr at 64 KiB",
+      "url": "https://github.com/OpenGigantic/hachi/pull/1143",
+      "summary": "Cap `stdout` and `stderr` in `ContainerSandboxExecutor.execute()` (`src/hachi/core/security/_sandbox.py`) at 64 KiB (`_MAX_CONTAINER_OUTPUT_CHARS`) via `_cap_output()`, appending an explicit omission notice when output is truncated.; Add failing-first regression test `test_large_stdout_and_stderr_are_capped` in `tests/test_sandbox_backend.py` exercising `ContainerSandboxExecutor.execute()`.; Record `BB-1521` in `docs/bug-bank.md`."
+    },
+    {
+      "date": "2026-12-31T22:43:33Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged upstream PR",
+      "title": "perf(web): split React and TanStack Router into vendor chunks",
+      "url": "https://github.com/OpenGigantic/hachi/pull/1149",
+      "summary": "Split React (`react`, `react-dom`, `scheduler`) into `vendor-react` and TanStack Router (`@tanstack/react-router`, `@tanstack/router-core`, `@tanstack/history`) into `vendor-router` via `build.rollupOptions.output.manualChunks` in `frontend/vite.config.ts`.; Normalize path separators (`id.replaceAll(\"\\\\\", \"/\")`) so chunk splitting behaves identically on Windows and POSIX builds.; Shrinks the main application entry chunk from ~460 kB (~148 kB gzip) to 227.88 kB (72.52 kB gzip), keeping `vendor-react` (142.96 kB) and `vendor-router` (88.16 kB) cached across application updates."
+    },
+    {
+      "date": "2026-12-31T22:43:26Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged upstream PR",
+      "title": "feat(og): wire top_k and qualified_id into search_skills and CLI",
+      "url": "https://github.com/OpenGigantic/hachi/pull/1145",
+      "summary": "Add optional `top_k: int None = None` truncation and an always-present `qualified_id` field to `SkillEngine.search()` (`src/hachi/og_engine/engine/_search.py`).; Wire `top_k` into the agent `search_skills` tool (`src/hachi/tools/og_tools.py`) with `DEFAULT_SEARCH_TOP_K = 15` and an optional `top_k` parameter in `SEARCH_SKILLS_SCHEMA`, so Pass-1 results stay bounded for the agent.; Wire `--top-k` into `hachi skill search` (`src/hachi/cli/commands/skill/_library.py`)."
+    },
+    {
+      "date": "2026-12-31T22:43:17Z",
+      "repo": "OpenGigantic/hachi",
+      "kind": "Merged upstream PR",
+      "title": "perf(ci): shard PR pytest suite across 4 runners and merge coverage",
+      "url": "https://github.com/OpenGigantic/hachi/pull/1151",
+      "summary": "The default Python suite has grown to **13,531 test cases** (`13,468 passed, 63 skipped`) across **831 test files** (up 2.4x since xdist was added in #900).; `pytest-xdist` only parallelizes within a single VM, and GitHub Actions `ubuntu-latest` runners have **4 vCPUs**. With `-n auto --maxprocesses=6`, CI never exceeded **4 workers on 1 VM**, taking `11m 33s` to `12m 38s` with Python 3.11 `coverage.py` line tracing.; Running 4 matrix shards launches **4 parallel `ubuntu-latest` VMs x 4 workers = 16 parallel workers across 16 vCPUs**, and each runner collects only ~208 files instead of all 831."
+    },
+    {
       "date": "2026-12-30T23:21:08Z",
       "repo": "OpenGigantic/hachi",
       "kind": "Merged upstream PR",
@@ -531,34 +579,6 @@ _Updated 2026-12-31. PR entries grouped by merge repository._
       "kind": "Merged PR",
       "title": "fix(agent): recover prompt overflows and honor Retry-After",
       "url": "https://github.com/OpenGigantic/hachi/pull/935"
-    },
-    {
-      "date": "2026-12-29T17:57:14Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "fix(backup): back up all durable stores and unify jobs.db path",
-      "url": "https://github.com/OpenGigantic/hachi/pull/933"
-    },
-    {
-      "date": "2026-12-29T17:53:46Z",
-      "repo": "OpenGigantic/hachi",
-      "kind": "Merged PR",
-      "title": "perf(llm): pool ModelRouter clients with credential-aware eviction",
-      "url": "https://github.com/OpenGigantic/hachi/pull/939"
-    },
-    {
-      "date": "2026-12-29T16:19:41Z",
-      "repo": "Vikas1024/blood",
-      "kind": "Fork-merged PR",
-      "title": "fix(tls): require serverAuth EKU on leaf certificates (WebPKI)",
-      "url": "https://github.com/Vikas1024/blood/pull/4"
-    },
-    {
-      "date": "2026-12-29T16:15:01Z",
-      "repo": "Vikas1024/blood",
-      "kind": "Fork-merged PR",
-      "title": "fix(pty): skip empty PATH segments instead of searching cwd",
-      "url": "https://github.com/Vikas1024/blood/pull/11"
     }
   ],
   "experienceHighlights": [
@@ -596,4 +616,4 @@ _Updated 2026-12-31. PR entries grouped by merge repository._
   "careerSpan": "June 2015 – Present",
   "careerSummary": "From mission-critical aerospace and defence systems to enterprise SaaS, supply-chain platforms, logistics, and AI-enabled products, my career has centred on making complex systems dependable."
 }
-PORTFOLIO_DATA:END -->
+

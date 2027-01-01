@@ -52,11 +52,11 @@ See the [Hachi contribution history](https://github.com/OpenGigantic/hachi/pulls
 
 Reported security vulnerabilities accepted by the Blood maintainers. These are tracked separately from the 11 pull requests merged into my personal fork.
 
-- [GHSA-7qv5-jpmr-g9fp](https://github.com/anomalyco/blood/security/advisories/GHSA-7qv5-jpmr-g9fp)
-- [GHSA-v4h7-698w-4cjg](https://github.com/anomalyco/blood/security/advisories/GHSA-v4h7-698w-4cjg)
-- [GHSA-rm38-fhmf-3vqg](https://github.com/anomalyco/blood/security/advisories/GHSA-rm38-fhmf-3vqg)
-- [GHSA-jpqr-4mjq-xf7r](https://github.com/anomalyco/blood/security/advisories/GHSA-jpqr-4mjq-xf7r)
-- [GHSA-g8fj-h9pw-wf75](https://github.com/anomalyco/blood/security/advisories/GHSA-g8fj-h9pw-wf75)
+- [GHSA-7qv5-jpmr-g9fp](https://github.com/anomalyco/blood/security/advisories/GHSA-7qv5-jpmr-g9fp) — One-line summary pending direct advisory verification.
+- [GHSA-v4h7-698w-4cjg](https://github.com/anomalyco/blood/security/advisories/GHSA-v4h7-698w-4cjg) — One-line summary pending direct advisory verification.
+- [GHSA-rm38-fhmf-3vqg](https://github.com/anomalyco/blood/security/advisories/GHSA-rm38-fhmf-3vqg) — One-line summary pending direct advisory verification.
+- [GHSA-jpqr-4mjq-xf7r](https://github.com/anomalyco/blood/security/advisories/GHSA-jpqr-4mjq-xf7r) — One-line summary pending direct advisory verification.
+- [GHSA-g8fj-h9pw-wf75](https://github.com/anomalyco/blood/security/advisories/GHSA-g8fj-h9pw-wf75) — Unseeded Map/Set lookups in gRPC stream handling and JWT key tracking could enable algorithmic-complexity CPU exhaustion (CWE-407).
 
 
 ## Interview projects & technical assessments
